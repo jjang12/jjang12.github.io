@@ -101,6 +101,8 @@ const SITE = {
     top: '',
     right: 'NEWS',
     /* 12-03 쿠팡 파트너스 배너(짱봇과 같은 캐러셀) — 도구 아래·패밀리 사이트 카드 위. 계산기 위엔 안 둔다(도구 쓰기 방해) */
+    /* 12-03 쿠팡 다이내믹 배너 300×250 — 넓은 화면 오른쪽 칸 맨 위(인기 뉴스 위). g.js 는 document.write 라 같은 위젯 iframe 주소로 */
+    rail: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061867&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=300&amp;height=250&amp;tsource=" width="300" height="250" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="display:block;border:0"></iframe>',
     bottom: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061540&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="width:100%;max-width:680px;display:block;border:0"></iframe>',
   },
   coupang: true,
@@ -363,6 +365,7 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
   /* 뉴스 불러오기 (assets/news.json 은 맥이 4시간마다 갱신) */
   const home = document.getElementById('home-posts');
   const railNews = SITE.banners.right === 'NEWS';
+  const railAd = SITE.banners.rail ? `<div class="rail-ad">${SITE.banners.rail}</div>` : '';
   const fmtD = d => (d || '').slice(5, 16).replace('-', '.');
   /* 뉴스 한 줄: 링크는 뉴스픽 파트너스 제휴 링크라 새 창 + nofollow sponsored */
   const ncard = (n, cls = 'post') => `<a class="${cls}" href="${esc(n.u)}" target="_blank" rel="nofollow sponsored noopener">
@@ -382,13 +385,13 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     if (rel) { const box = rel.querySelector('.news-rec'); box.querySelector('.post-list').innerHTML = pick5().map(n => ncard(n)).join(''); box.hidden = false; }
     if (homeNews) { homeNews.querySelector('.post-list').innerHTML = pick5().map(n => ncard(n)).join(''); homeNews.hidden = false; }
     if (bRight && railNews) {
-      bRight.innerHTML = `<p class="rail-title">${icon('flame')}인기 뉴스 TOP 20</p>${top.slice(0, 20).map(n => ncard(n, 'post mini')).join('')}<a class="rail-more" href="${SITE.news.p}">분야별 뉴스 더 보기${icon('chevron-right')}</a>`;
+      bRight.innerHTML = railAd + `<p class="rail-title">${icon('flame')}인기 뉴스 TOP 20</p>${top.slice(0, 20).map(n => ncard(n, 'post mini')).join('')}<a class="rail-more" href="${SITE.news.p}">분야별 뉴스 더 보기${icon('chevron-right')}</a>`;
     }
     return true;
   }).catch(() => false) : Promise.resolve(false);
 
   /* 뉴스가 없으면 오른쪽 영역은 비워 둔다 */
-  if (bRight && railNews) newsReady.then(ok => { if (!ok) bRight.remove(); });
+  if (bRight && railNews) newsReady.then(ok => { if (!ok) { if (railAd) bRight.innerHTML = railAd; else bRight.remove(); } });
 })();
 
 /* data-icon 속성이 있는 요소에 아이콘 넣기 (index.html 카드 등) */

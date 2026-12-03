@@ -241,10 +241,12 @@ table.list thead th{color:var(--muted); font-weight:600}
 .bn-right{display:none}
 .bn-disclosure{color:var(--muted); font-size:12px; margin-top:6px}
 @media (min-width:1440px){
+  :root{--rail:332px}   /* 12-03 쿠팡 300×250 이 들어가게(300+여백 32) */
   body{padding-right:var(--rail)}
   .bn-right{display:block; position:fixed; top:0; right:0; bottom:0; width:var(--rail); padding:24px 16px; overflow-y:auto; border-left:1px solid var(--line); background:var(--bg)}
   .bn-right:empty{display:none}
 }
+.rail-ad{margin:0 0 18px; display:flex; justify-content:center}
 .rail-title{margin:0 0 8px 8px; font-size:13px; font-weight:700; color:var(--muted)}
 
 footer.site-foot{padding:28px 20px 40px; font-size:14px; color:var(--muted); background:var(--bg); border-top:1px solid var(--line); text-align:center}
