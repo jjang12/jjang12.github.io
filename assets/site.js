@@ -105,6 +105,8 @@ const SITE = {
     rail: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061867&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=300&amp;height=250&amp;tsource=" width="300" height="250" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="display:block;border:0"></iframe>',
     bottom: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061540&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="width:100%;max-width:680px;display:block;border:0"></iframe>',
   },
+  /* 12-03 아래 배너를 도구 분야별로 바꿔 끼움(쿠팡 위젯 id, 같은 680×140 캐러셀) — 없는 분야는 banners.bottom 그대로 */
+  bottomBy: {'이미지·PDF': 1061878, '월급·세금': 1061880, '대출·금융': 1061880},
   coupang: true,
   contact: ['jjang1275', 'gmail.com'],  // 문의하기 메일 (아이디, 도메인)
 };
@@ -330,7 +332,7 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
         <span class="go">사이트 보러 가기${icon('arrow-up-right')}</span>
       </a>`; }).join('')}</div></div>`;
   main.after(blogs);
-  const bBottom = make('bottom', SITE.banners.bottom); if (bBottom) blogs.before(bBottom);
+  const bBottom = make('bottom', (curGroup && SITE.bottomBy[curGroup.name]) ? SITE.banners.bottom.replace(/id=\d+/, 'id=' + SITE.bottomBy[curGroup.name]) : SITE.banners.bottom); if (bBottom) blogs.before(bBottom);
   if (SITE.coupang && (SITE.banners.top || SITE.banners.bottom)) {   // 12-03 쿠팡 안내 예시 — 고지 문구는 본문 맨 위(제목 위)에도 필수
     const cp = document.createElement('p');
     cp.className = 'cp-top';
