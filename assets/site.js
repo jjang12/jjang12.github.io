@@ -80,6 +80,12 @@ const SITE = {
     {p: '/news/incident/', t: '사건사고'},
     {p: '/news/life/', t: '생활픽'},
   ]},
+  /* 패밀리 사이트(12-03) — 왼쪽 메뉴·꼬리말. 아이콘은 assets/img/family-*.(svg|png) */
+  family: [
+    {url: 'https://jjangbot.com/', name: '짱봇', desc: '오늘의 할인 상품·여행 특가', img: '/assets/img/family-jjangbot.svg'},
+    {url: 'https://tipkr.com/', name: '팁KR', desc: 'IT 설정·오류 해결', img: '/assets/img/family-tipkr.png'},
+    {url: 'https://lifecube.kr/', name: '라이프큐브', desc: '지원금·생활 정보', img: '/assets/img/family-lifecube.png'},
+  ],
   blogs: {
     kkultiplab: {url: 'https://blog.naver.com/kkultiplab', name: '생활의 꿀팁정보', tags: ['생활·건강', '정부지원', '여행·축제'],
       desc: '건강, 생활, 정부 지원 제도처럼 일상에 바로 쓰는 정보를 직접 확인해서 정리합니다.'},
@@ -205,8 +211,8 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
         <button type="button" class="side-news-tog" aria-expanded="${path.startsWith(SITE.news.p)}" aria-controls="sg-news" aria-label="뉴스 분야 펼치기">${icon('chevron-down', 'ic chev')}</button></div>
       <div class="side-items" id="sg-news">${SITE.news.cats.map(c => `<a href="${c.p}"${c.p === path ? ' aria-current="page"' : ''}>${icon(c.p === SITE.news.p ? 'flame' : 'newspaper')}<span>${c.t}</span></a>`).join('')}</div>
     </div>
-    <div class="side-blogs"><p class="side-label">추천 블로그</p>${Object.entries(SITE.blogs).map(([k, b]) =>
-      `<a href="${b.url}" target="_blank" rel="noopener"><img src="/assets/img/profile-${k}.png" alt="" width="28" height="28"><span>${b.name}</span></a>`).join('')}</div>
+    <div class="side-blogs"><p class="side-label">패밀리 사이트</p>${SITE.family.map(f =>
+      `<a href="${f.url}" target="_blank" rel="noopener" title="${f.desc}"><img src="${f.img}" alt="" width="28" height="28"><span>${f.name}<small style="display:block;font-size:11px;color:var(--muted);font-weight:400">${f.desc}</small></span></a>`).join('')}</div>
     <div class="side-contact"><p class="side-label">문의하기</p><a href="mailto:${SITE.contact.join('@')}?subject=${encodeURIComponent('[짱툴] 문의')}">${icon('mail')}<span>${SITE.contact.join('@')}</span></a>
       <p class="side-note">도구 오류 제보·기능 제안·제휴 문의</p></div>`;
   const dim = document.createElement('div');
@@ -326,7 +332,7 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     <p class="foot-safe">${icon('shield-check')}${esc(document.body.dataset.ext || '모든 계산과 변환은 브라우저 안에서만 처리되며, 입력한 내용은 저장되거나 전송되지 않습니다.')}</p>
     <p class="foot-copy">© ${new Date().getFullYear()} 짱툴닷컴(jjangtool.com) · 운영 라이프큐브 · 문의 ${SITE.contact.join('@')}</p>
     <p class="foot-links">${Object.values(SITE.blogs).map(b => `<a href="${b.url}" target="_blank" rel="noopener">${b.name}</a>`).join('')}</p>
-    <p class="foot-links foot-family">패밀리 사이트 <a href="https://jjangbot.com/" target="_blank" rel="noopener"><img src="https://jjangbot.com/favicon.svg" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:4px;border-radius:4px">짱봇 - 오늘의 할인 상품·여행 특가</a> · <a href="https://tipkr.com/" target="_blank" rel="noopener">팁KR - IT 설정·오류 해결</a> · <a href="https://lifecube.kr/" target="_blank" rel="noopener">라이프큐브 - 지원금·생활 정보</a></p>
+    <p class="foot-links foot-family">패밀리 사이트 ${SITE.family.map(f => `<a href="${f.url}" target="_blank" rel="noopener"><img src="${f.img}" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:4px;border-radius:4px">${f.name} - ${f.desc}</a>`).join(' · ')}</p>
     <p class="foot-links foot-legal"><a href="/about/">짱툴 소개</a><a href="/contact/">문의</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/data-deletion/">데이터 삭제 안내</a></p>`;
   blogs.after(foot);
 
