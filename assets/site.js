@@ -329,6 +329,12 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
       </a>`; }).join('')}</div></div>`;
   main.after(blogs);
   const bBottom = make('bottom', SITE.banners.bottom); if (bBottom) blogs.before(bBottom);
+  if (SITE.coupang && (SITE.banners.top || SITE.banners.bottom)) {   // 12-03 쿠팡 안내 예시 — 고지 문구는 본문 맨 위(제목 위)에도 필수
+    const cp = document.createElement('p');
+    cp.className = 'cp-top';
+    cp.textContent = '* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+    main.prepend(cp);
+  }
 
   const foot = document.createElement('footer');
   foot.className = 'site-foot';

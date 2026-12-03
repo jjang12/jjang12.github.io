@@ -236,6 +236,7 @@ table.list thead th{color:var(--muted); font-weight:600}
 .bn{max-width:800px; margin:0 auto; padding:0 20px}
 .bn-top{margin-top:16px}
 .bn-bottom{margin-top:28px; margin-bottom:8px}
+.cp-top{margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); color:var(--muted); font-size:12.5px}
 .bn-bottom .bn-disclosure{margin:0 0 6px}
 .bn-right{display:none}
 .bn-disclosure{color:var(--muted); font-size:12px; margin-top:6px}
