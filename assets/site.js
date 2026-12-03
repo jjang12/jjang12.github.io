@@ -100,8 +100,10 @@ const SITE = {
   banners: {
     top: '',
     right: 'NEWS',
+    /* 12-03 쿠팡 파트너스 배너(짱봇과 같은 캐러셀) — 도구 아래·패밀리 사이트 카드 위. 계산기 위엔 안 둔다(도구 쓰기 방해) */
+    bottom: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061540&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="width:100%;max-width:680px;display:block;border:0"></iframe>',
   },
-  coupang: false,
+  coupang: true,
   contact: ['jjang1275', 'gmail.com'],  // 문의하기 메일 (아이디, 도메인)
 };
 
@@ -284,13 +286,13 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
   }
 
   /* 배너 */
-  const disclosure = SITE.coupang ? '<div class="bn-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' : '';
+  const disclosure = SITE.coupang ? '<div class="bn-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' : '';   // 12-03 쿠팡 안내 원문 그대로 · 배너 위에
   const make = (pos, html) => {
     if (!html) return null;
     const d = document.createElement('aside');
     d.className = `bn bn-${pos}`;
     d.setAttribute('aria-label', html === 'NEWS' ? '인기 뉴스' : '배너');
-    if (html !== 'NEWS') d.innerHTML = html + disclosure;
+    if (html !== 'NEWS') d.innerHTML = disclosure + html;
     return d;
   };
   const bTop = make('top', SITE.banners.top); if (bTop) main.before(bTop);
@@ -326,6 +328,7 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
         <span class="go">사이트 보러 가기${icon('arrow-up-right')}</span>
       </a>`; }).join('')}</div></div>`;
   main.after(blogs);
+  const bBottom = make('bottom', SITE.banners.bottom); if (bBottom) blogs.before(bBottom);
 
   const foot = document.createElement('footer');
   foot.className = 'site-foot';

@@ -235,6 +235,8 @@ table.list thead th{color:var(--muted); font-weight:600}
 /* 배너 */
 .bn{max-width:800px; margin:0 auto; padding:0 20px}
 .bn-top{margin-top:16px}
+.bn-bottom{margin-top:28px; margin-bottom:8px}
+.bn-bottom .bn-disclosure{margin:0 0 6px}
 .bn-right{display:none}
 .bn-disclosure{color:var(--muted); font-size:12px; margin-top:6px}
 @media (min-width:1440px){
