@@ -6,7 +6,77 @@
   <description>설치나 가입 없이 바로 쓰는 무료 생활 도구 모음</description>
   <language>ko</language>
   <atom:link href="https://jjangtool.com/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 06 Oct 2026 17:22:04 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 16:58:25 +0900</lastBuildDate>
+  <item>
+    <title>룰렛 돌리기 - 돌림판 만들기, 점심 메뉴·벌칙·당첨자 랜덤 룰렛</title>
+    <link>https://jjangtool.com/roulette/</link>
+    <guid isPermaLink="true">https://jjangtool.com/roulette/</guid>
+    <description>항목을 적으면 바로 돌림판이 만들어지는 무료 온라인 룰렛입니다. 점심 메뉴 정하기, 벌칙·당첨자 뽑기, 순서 정하기에 쓰세요. 당첨 항목 빼고 계속 돌리기와 결과 복사도 됩니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:25 +0900</pubDate>
+  </item>
+  <item>
+    <title>반응속도 테스트 - 내 반응속도 측정, 평균 ms와 등급 확인</title>
+    <link>https://jjangtool.com/reaction/</link>
+    <guid isPermaLink="true">https://jjangtool.com/reaction/</guid>
+    <description>화면이 초록색으로 바뀌는 순간 클릭(터치)해서 반응속도를 ms 단위로 재는 테스트입니다. 5번 재서 평균·최고 기록과 등급을 보여 줍니다. PC·모바일 모두 됩니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:25 +0900</pubDate>
+  </item>
+  <item>
+    <title>49재 계산기 - 49재 날짜, 초재~칠재, 삼우제·100일 탈상·첫 기일</title>
+    <link>https://jjangtool.com/49jae/</link>
+    <guid isPermaLink="true">https://jjangtool.com/49jae/</guid>
+    <description>돌아가신 날을 넣으면 49재 날짜와 초재부터 칠재(막재)까지 7번의 재 날짜, 삼우제, 100일 탈상, 첫 기일을 요일과 함께 계산합니다. 돌아가신 날을 1일로 세는 방식입니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>자동차 할부 계산기 - 월 납입금, 총 이자, 선수금·할부 기간별 비교</title>
+    <link>https://jjangtool.com/car-loan/</link>
+    <guid isPermaLink="true">https://jjangtool.com/car-loan/</guid>
+    <description>차량 가격, 선수금, 할부 금리, 기간을 넣으면 매달 낼 할부금과 총 이자를 계산합니다. 12~60개월 기간별 비교표, 회차별 상환표, 예상 취득세(7%)도 함께 보여 줍니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>중도상환수수료 계산기 - 대출 미리 갚을 때 수수료와 아끼는 이자</title>
+    <link>https://jjangtool.com/prepayment/</link>
+    <guid isPermaLink="true">https://jjangtool.com/prepayment/</guid>
+    <description>대출을 만기 전에 갚을 때 내는 중도상환수수료를 계산합니다. 상환 금액, 수수료율, 면제 기간(보통 3년), 지난 기간을 넣으면 수수료와 대략 아끼는 이자를 비교해 줍니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>물타기 계산기 · 주식 평단가 계산기 - 평균 단가, 수익률, 목표 평단</title>
+    <link>https://jjangtool.com/stock-avg/</link>
+    <guid isPermaLink="true">https://jjangtool.com/stock-avg/</guid>
+    <description>주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>기초대사량 계산기 - BMR·하루 권장 칼로리(TDEE), 다이어트 칼로리</title>
+    <link>https://jjangtool.com/bmr/</link>
+    <guid isPermaLink="true">https://jjangtool.com/bmr/</guid>
+    <description>성별·나이·키·몸무게로 기초대사량(BMR)을 계산하고, 활동량을 넣어 하루 소비 칼로리(TDEE)와 감량·유지·증량 목표 칼로리를 보여 줍니다. 미플린-세인트 조어 공식과 해리스-베네딕트 공식을 함께 씁니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>임신 주차 계산기 - 출산 예정일, 오늘 몇 주 며칠, 주차별 검사 일정</title>
+    <link>https://jjangtool.com/pregnancy/</link>
+    <guid isPermaLink="true">https://jjangtool.com/pregnancy/</guid>
+    <description>마지막 생리 시작일(또는 출산 예정일·수정일)로 오늘이 임신 몇 주 며칠인지, 출산 예정일과 D-day, 주차별 산전 검사 날짜를 계산합니다. 생리 주기가 28일이 아니어도 맞춰 계산합니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>생리주기 계산기 - 다음 생리 예정일, 배란일, 가임기 6개월 달력</title>
+    <link>https://jjangtool.com/period/</link>
+    <guid isPermaLink="true">https://jjangtool.com/period/</guid>
+    <description>마지막 생리 시작일과 평소 주기로 다음 생리 예정일, 배란 예정일, 가임기를 6개월치 계산합니다. 지난 생리 시작일을 여러 개 넣으면 내 평균 주기도 구해 줍니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
+  <item>
+    <title>비율 계산기 - 비례식 계산, 비율로 나누기, 화면 비율(16:9) 계산</title>
+    <link>https://jjangtool.com/ratio/</link>
+    <guid isPermaLink="true">https://jjangtool.com/ratio/</guid>
+    <description>A:B = C:x 비례식의 x를 바로 구하고, 금액·수량을 3:2:1 같은 비율로 나누고, 가로·세로 크기로 화면 비율(16:9, 4:3)과 맞는 크기를 계산합니다. 비율 약분도 됩니다.</description>
+    <pubDate>Thu, 03 Dec 2026 16:58:24 +0900</pubDate>
+  </item>
   <item>
     <title>인스타 글씨체 변환기 - 영어 폰트 바꾸기·꾸미기 (𝓘𝓷𝓼𝓽𝓪 𝐁𝐨𝐥𝐝 Ⓒⓘⓡⓒⓛⓔ)</title>
     <link>https://jjangtool.com/fonts/</link>

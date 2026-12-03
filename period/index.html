@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생리주기 계산기 - 다음 생리 예정일, 배란일, 가임기 6개월 달력 | 짱툴</title>
+<meta name="description" content="마지막 생리 시작일과 평소 주기로 다음 생리 예정일, 배란 예정일, 가임기를 6개월치 계산합니다. 지난 생리 시작일을 여러 개 넣으면 내 평균 주기도 구해 줍니다.">
+<meta name="keywords" content="생리주기 계산기, 생리 예정일 계산기, 다음 생리 예정일, 생리 주기 계산, 가임기 계산, 생리 달력, 평균 생리주기">
+<meta property="og:title" content="생리주기 계산기 - 다음 생리 예정일, 배란일, 가임기 6개월 달력">
+<meta property="og:description" content="마지막 생리 시작일과 평소 주기로 다음 생리 예정일, 배란 예정일, 가임기를 6개월치 계산합니다. 지난 생리 시작일을 여러 개 넣으면 내 평균 주기도 구해 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/period/">
+<link rel="canonical" href="https://jjangtool.com/period/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+tr.next td{font-weight:800; background:rgba(236,72,153,.08)}
+#hist{width:100%; min-height:70px; font:inherit; padding:8px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:inherit}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/period.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="생리주기 계산기 - 다음 생리 예정일, 배란일, 가임기 6개월 달력">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/period.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"생리주기 계산기 · 생리 예정일","url":"https://jjangtool.com/period/","description":"마지막 생리 시작일과 평소 주기로 다음 생리 예정일, 배란 예정일, 가임기를 6개월치 계산합니다. 지난 생리 시작일을 여러 개 넣으면 내 평균 주기도 구해 줍니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"생리주기 계산기 · 생리 예정일","item":"https://jjangtool.com/period/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"정상 생리 주기는 며칠인가요?","acceptedAnswer":{"@type":"Answer","text":"생리 시작일부터 다음 생리 시작일 전날까지가 한 주기이며, 성인은 보통 21~35일입니다. 평균은 28일 안팎이고 매달 2~3일 차이는 흔합니다."}},{"@type":"Question","name":"생리 주기는 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"생리가 시작된 날을 1일로 세고, 다음 생리가 시작되기 전날까지의 일수입니다. 끝난 날이 아니라 시작한 날끼리 비교합니다."}},{"@type":"Question","name":"생리가 늦어지면 언제 임신 테스트를 하나요?","acceptedAnswer":{"@type":"Answer","text":"관계 뒤 약 2주, 또는 생리 예정일이 지나고 며칠 뒤에 하면 정확도가 높습니다. 너무 이르면 음성이 나올 수 있습니다."}},{"@type":"Question","name":"주기가 불규칙하면 계산이 의미가 있나요?","acceptedAnswer":{"@type":"Answer","text":"불규칙하면 예측 오차가 커집니다. 지난 3~6번의 시작일을 넣어 평균을 내고, 가장 짧은·긴 주기도 함께 참고하세요."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="kkultiplab">
+<main>
+<h1>생리주기 계산기 · 생리 예정일</h1>
+<p class="lead">마지막 생리 시작일과 평소 주기를 넣으면 앞으로 6번의 생리 예정일·배란일·가임기를 보여 줍니다. 입력한 날짜는 어디에도 저장되지 않습니다.</p>
+<div class="row">
+  <div class="field"><label for="last">마지막 생리 시작일</label><input id="last" type="date"></div>
+  <div class="field"><label for="cyc">평소 주기 (일)</label><input id="cyc" type="number" inputmode="numeric" value="28" min="20" max="45"></div>
+  <div class="field"><label for="len">생리 기간 (일)</label><input id="len" type="number" inputmode="numeric" value="5" min="2" max="10"></div>
+</div>
+<div class="panel"><div class="big" id="main"></div><div class="note" id="sub" style="margin-top:6px"></div></div>
+<h2>앞으로 6개월 예정</h2>
+<div class="tbl-wrap"><table class="list" id="tb"><thead><tr><th>회차</th><th>생리 예정</th><th>배란 예정</th><th>가임기</th></tr></thead><tbody></tbody></table></div>
+<h2>내 평균 주기 구하기 (선택)</h2>
+<p class="note">지난 생리 시작일을 날짜마다 한 줄씩(예: 2026-09-03) 적으면 평균 주기를 구해 위 「평소 주기」에 넣습니다.</p>
+<textarea id="hist" placeholder="2026-08-06&#10;2026-09-03&#10;2026-10-02&#10;2026-10-31"></textarea>
+<div class="btns"><button class="btn sub" id="avgBtn" type="button">평균 주기 계산</button></div>
+<div class="note" id="avgOut"></div>
+<div class="note">
+  <p>배란일은 다음 생리 시작일 14일 전으로, 가임기는 배란일 5일 전부터 1일 뒤까지로 잡았습니다. 생리 주기는 스트레스·수면·체중 변화로 쉽게 달라져서 예측일은 며칠씩 어긋날 수 있습니다. 피임 목적으로 이 계산만 믿지 마세요.</p>
+  <p>주기가 21일보다 짧거나 35일보다 길게 반복되거나, 생리가 3개월 넘게 없으면 산부인과 진료를 권합니다. 배란일 자세히는 <a href="/ovulation/">배란일 계산기</a>, 임신 주수는 <a href="/pregnancy/">임신 주차 계산기</a>에서 볼 수 있습니다.</p>
+</div>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>정상 생리 주기는 며칠인가요?</summary><p>생리 시작일부터 다음 생리 시작일 전날까지가 한 주기이며, 성인은 보통 21~35일입니다. 평균은 28일 안팎이고 매달 2~3일 차이는 흔합니다.</p></details>
+<details><summary>생리 주기는 어떻게 세나요?</summary><p>생리가 시작된 날을 1일로 세고, 다음 생리가 시작되기 전날까지의 일수입니다. 끝난 날이 아니라 시작한 날끼리 비교합니다.</p></details>
+<details><summary>생리가 늦어지면 언제 임신 테스트를 하나요?</summary><p>관계 뒤 약 2주, 또는 생리 예정일이 지나고 며칠 뒤에 하면 정확도가 높습니다. 너무 이르면 음성이 나올 수 있습니다.</p></details>
+<details><summary>주기가 불규칙하면 계산이 의미가 있나요?</summary><p>불규칙하면 예측 오차가 커집니다. 지난 3~6번의 시작일을 넣어 평균을 내고, 가장 짧은·긴 주기도 함께 참고하세요.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/" aria-current="page">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+
+const t0d = today0(); $('last').value = ymd(addD(t0d, -12));
+function calc(){
+  if (!$('last').value) return;
+  const last = pd($('last').value), cyc = Math.max(15, Math.round(num($('cyc').value)) || 28), len = Math.round(num($('len').value)) || 5, t = today0();
+  let k = 0; while (addD(last, cyc * (k + 1)) <= t && k < 60) k++;
+  const curStart = addD(last, cyc * k), nextStart = addD(curStart, cyc), day = diffD(curStart, t) + 1;
+  const ov = addD(nextStart, -14), inPeriod = day <= len, fertile = t >= addD(ov, -5) && t <= addD(ov, 1);
+  $('main').innerHTML = `다음 생리 예정일 <b>${kd(nextStart)}</b>`;
+  $('sub').textContent = `D-${diffD(t, nextStart)} · 오늘은 주기 ${day}일째` + (inPeriod ? ' · 생리 기간 예상' : fertile ? ' · 가임기 예상' : '') + (k ? ` (주기로 ${k}번 넘겨 계산)` : '');
+  const rows = [];
+  for (let i = 0; i < 6; i++){
+    const s = addD(nextStart, cyc * i), e = addD(s, len - 1), o = addD(addD(s, cyc), -14);
+    rows.push(`<tr${i === 0 ? ' class="next"' : ''}><td>${i + 1}</td><td>${ymd(s)} (${W[s.getDay()]}) ~ ${e.getMonth() + 1}/${e.getDate()}</td><td>${ymd(o)} (${W[o.getDay()]})</td><td>${ymd(addD(o, -5)).slice(5)} ~ ${ymd(addD(o, 1)).slice(5)}</td></tr>`);
+  }
+  $('tb').tBodies[0].innerHTML = rows.join('');
+}
+$('avgBtn').onclick = () => {
+  const ds = $('hist').value.split(/\s+/).map(s => s.trim()).filter(s => /^\d{4}-\d{1,2}-\d{1,2}$/.test(s)).map(s => pd(s)).sort((a, b) => a - b);
+  if (ds.length < 2){ $('avgOut').textContent = '날짜를 2개 이상 넣어 주세요 (예: 2026-09-03)'; return; }
+  const gaps = ds.slice(1).map((d, i) => diffD(ds[i], d)).filter(g => g > 0);
+  const avg = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
+  $('avgOut').textContent = `주기 ${gaps.join('일, ')}일 → 평균 ${avg}일 (가장 짧음 ${Math.min(...gaps)}일 · 가장 김 ${Math.max(...gaps)}일)`;
+  $('cyc').value = avg; $('last').value = ymd(ds[ds.length - 1]); calc();
+};
+['last','cyc','len'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

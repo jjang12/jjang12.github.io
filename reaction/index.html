@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>반응속도 테스트 - 내 반응속도 측정, 평균 ms와 등급 확인 | 짱툴</title>
+<meta name="description" content="화면이 초록색으로 바뀌는 순간 클릭(터치)해서 반응속도를 ms 단위로 재는 테스트입니다. 5번 재서 평균·최고 기록과 등급을 보여 줍니다. PC·모바일 모두 됩니다.">
+<meta name="keywords" content="반응속도 테스트, 반응속도 측정, 반응속도, 순발력 테스트, 클릭 반응속도, 반응 속도 평균">
+<meta property="og:title" content="반응속도 테스트 - 내 반응속도 측정, 평균 ms와 등급 확인">
+<meta property="og:description" content="화면이 초록색으로 바뀌는 순간 클릭(터치)해서 반응속도를 ms 단위로 재는 테스트입니다. 5번 재서 평균·최고 기록과 등급을 보여 줍니다. PC·모바일 모두 됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/reaction/">
+<link rel="canonical" href="https://jjangtool.com/reaction/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+#pad{user-select:none; -webkit-user-select:none; touch-action:manipulation; cursor:pointer; border-radius:16px; min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:20px; background:#3157E0; transition:background .05s}
+#pad .t1{font-size:34px; font-weight:800; line-height:1.3}
+#pad .t2{font-size:16px; opacity:.9; margin-top:8px}
+#pad.wait{background:#DC2626} #pad.go{background:#16A34A} #pad.early{background:#F59E0B} #pad.done{background:#1F2937}
+.dots{display:flex; gap:8px; justify-content:center; margin:14px 0}
+.dots span{min-width:64px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); text-align:center; font-weight:700; font-size:14px}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/reaction.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="반응속도 테스트 - 내 반응속도 측정, 평균 ms와 등급 확인">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/reaction.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"반응속도 테스트","url":"https://jjangtool.com/reaction/","description":"화면이 초록색으로 바뀌는 순간 클릭(터치)해서 반응속도를 ms 단위로 재는 테스트입니다. 5번 재서 평균·최고 기록과 등급을 보여 줍니다. PC·모바일 모두 됩니다.","inLanguage":"ko-KR","applicationCategory":"GameApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"반응속도 테스트","item":"https://jjangtool.com/reaction/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"사람 반응속도 평균은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"화면 색이 바뀌면 누르는 시각 반응은 보통 200~300ms 안팎입니다. 이 테스트는 기기 지연이 더해져서 실제보다 20~50ms 정도 느리게 나올 수 있습니다."}},{"@type":"Question","name":"너무 빨리 누르면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"초록색이 되기 전에 누르면 「너무 빨랐어요」가 뜨고 그 회차는 다시 잽니다. 기다리는 시간은 1.5~4.5초 사이에서 무작위라 예측할 수 없습니다."}},{"@type":"Question","name":"모바일과 PC 기록이 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"터치스크린은 마우스보다 입력 처리 지연이 큰 편이고, 주사율 60Hz 화면은 최대 16ms 늦게 바뀝니다. 기기마다 따로 비교하세요."}},{"@type":"Question","name":"반응속도를 빠르게 하려면?","acceptedAnswer":{"@type":"Answer","text":"충분한 잠, 손을 버튼 위에 미리 올려 두기, 화면 중앙을 보는 것만으로도 기록이 좋아집니다. 카페인은 일시적으로 빨라지게 하지만 효과는 개인차가 큽니다."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="kkultiplab">
+<main>
+<h1>반응속도 테스트</h1>
+<p class="lead">아래 상자를 눌러 시작하세요. 빨간색일 때 기다렸다가 <b>초록색으로 바뀌는 순간</b> 누르면 됩니다. 5번 재서 평균을 냅니다.</p>
+<div id="pad" role="button" tabindex="0" aria-live="polite"><div class="t1" id="t1">눌러서 시작</div><div class="t2" id="t2">스페이스바로도 할 수 있습니다</div></div>
+<div class="dots" id="dots"></div>
+<div class="panel"><div class="big" id="avg">평균 — ms</div><div class="note" id="sub" style="margin-top:6px">5번 재면 평균과 등급이 나옵니다.</div></div>
+<div class="btns"><button class="btn sub" id="reset" type="button">처음부터</button><button class="btn sub" id="copy" type="button">기록 복사</button></div>
+<h2>반응속도 등급 기준</h2>
+<div class="tbl-wrap"><table class="list"><thead><tr><th>평균</th><th>등급</th><th>설명</th></tr></thead><tbody>
+<tr><td>~180ms</td><td>S</td><td>프로게이머급</td></tr>
+<tr><td>181~220ms</td><td>A</td><td>아주 빠름</td></tr>
+<tr><td>221~270ms</td><td>B</td><td>평균보다 빠름</td></tr>
+<tr><td>271~330ms</td><td>C</td><td>보통(성인 평균 250~300ms 안팎)</td></tr>
+<tr><td>331ms~</td><td>D</td><td>조금 느림 — 컨디션·기기 영향도 큼</td></tr>
+</tbody></table></div>
+<div class="note"><p>기록에는 모니터 주사율, 마우스·터치 반응, 브라우저 처리 시간이 함께 들어갑니다. 같은 기기에서 여러 번 재서 비교하는 용도로 보세요.</p></div>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>사람 반응속도 평균은 얼마인가요?</summary><p>화면 색이 바뀌면 누르는 시각 반응은 보통 200~300ms 안팎입니다. 이 테스트는 기기 지연이 더해져서 실제보다 20~50ms 정도 느리게 나올 수 있습니다.</p></details>
+<details><summary>너무 빨리 누르면 어떻게 되나요?</summary><p>초록색이 되기 전에 누르면 「너무 빨랐어요」가 뜨고 그 회차는 다시 잽니다. 기다리는 시간은 1.5~4.5초 사이에서 무작위라 예측할 수 없습니다.</p></details>
+<details><summary>모바일과 PC 기록이 다른 이유는?</summary><p>터치스크린은 마우스보다 입력 처리 지연이 큰 편이고, 주사율 60Hz 화면은 최대 16ms 늦게 바뀝니다. 기기마다 따로 비교하세요.</p></details>
+<details><summary>반응속도를 빠르게 하려면?</summary><p>충분한 잠, 손을 버튼 위에 미리 올려 두기, 화면 중앙을 보는 것만으로도 기록이 좋아집니다. 카페인은 일시적으로 빨라지게 하지만 효과는 개인차가 큽니다.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/" aria-current="page">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+
+const N = 5; let st = 'idle', tm = null, t0 = 0, rec = [];
+const pad = $('pad');
+const set = (cls, a, b) => { pad.className = cls; $('t1').innerHTML = a; $('t2').textContent = b || ''; };
+const grade = ms => ms <= 180 ? 'S · 프로게이머급' : ms <= 220 ? 'A · 아주 빠름' : ms <= 270 ? 'B · 평균보다 빠름' : ms <= 330 ? 'C · 보통' : 'D · 조금 느림';
+function dots(){ $('dots').innerHTML = Array.from({length: N}, (_, i) => `<span>${rec[i] ? rec[i] + 'ms' : (i + 1) + '회'}</span>`).join(''); }
+function summary(){
+  if (!rec.length){ $('avg').textContent = '평균 — ms'; return; }
+  const avg = Math.round(rec.reduce((a, b) => a + b, 0) / rec.length);
+  $('avg').textContent = `평균 ${avg}ms` + (rec.length >= N ? ` · ${grade(avg)}` : '');
+  $('sub').textContent = `최고 ${Math.min(...rec)}ms · 최저 ${Math.max(...rec)}ms · ${rec.length}/${N}회`;
+}
+function hit(){
+  if (st === 'idle' || st === 'result' || st === 'early'){
+    if (rec.length >= N){ rec = []; dots(); summary(); }
+    st = 'wait'; set('wait', '기다리세요…', '초록색이 되면 누르세요');
+    tm = setTimeout(() => { st = 'go'; set('go', '지금!', ''); t0 = performance.now(); }, 1500 + rnd(3000));
+  } else if (st === 'wait'){
+    clearTimeout(tm); st = 'early'; set('early', '너무 빨랐어요', '눌러서 이 회차 다시');
+  } else if (st === 'go'){
+    const ms = Math.round(performance.now() - t0); rec.push(ms); dots(); summary();
+    if (rec.length >= N){ st = 'result'; set('done', `평균 ${Math.round(rec.reduce((a, b) => a + b, 0) / N)}ms`, '눌러서 다시 하기'); }
+    else { st = 'result'; set('done', `${ms}ms`, `눌러서 ${rec.length + 1}회째`); }
+  }
+}
+pad.addEventListener('pointerdown', e => { e.preventDefault(); hit(); });
+document.addEventListener('keydown', e => { if ((e.code === 'Space' || e.key === 'Enter') && !e.repeat && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); hit(); } });
+$('reset').onclick = () => { clearTimeout(tm); rec = []; st = 'idle'; set('', '눌러서 시작', '스페이스바로도 할 수 있습니다'); dots(); summary(); $('sub').textContent = '5번 재면 평균과 등급이 나옵니다.'; };
+$('copy').onclick = () => { if (!rec.length){ toast('아직 기록이 없습니다'); return; }
+  const avg = Math.round(rec.reduce((a, b) => a + b, 0) / rec.length);
+  navigator.clipboard.writeText(`반응속도 테스트 평균 ${avg}ms (${rec.join(', ')}ms)\nhttps://jjangtool.com/reaction/`).then(() => toast('복사했습니다')); };
+dots();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비율 계산기 - 비례식 계산, 비율로 나누기, 화면 비율(16:9) 계산 | 짱툴</title>
+<meta name="description" content="A:B = C:x 비례식의 x를 바로 구하고, 금액·수량을 3:2:1 같은 비율로 나누고, 가로·세로 크기로 화면 비율(16:9, 4:3)과 맞는 크기를 계산합니다. 비율 약분도 됩니다.">
+<meta name="keywords" content="비율 계산기, 비례식 계산기, 비율 계산, 비율 나누기, 화면 비율 계산, 16:9 계산, 비율 약분">
+<meta property="og:title" content="비율 계산기 - 비례식 계산, 비율로 나누기, 화면 비율(16:9) 계산">
+<meta property="og:description" content="A:B = C:x 비례식의 x를 바로 구하고, 금액·수량을 3:2:1 같은 비율로 나누고, 가로·세로 크기로 화면 비율(16:9, 4:3)과 맞는 크기를 계산합니다. 비율 약분도 됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/ratio/">
+<link rel="canonical" href="https://jjangtool.com/ratio/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.prop{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:20px; font-weight:700}
+.prop input{width:120px; font-size:18px}
+.card2{border:1px solid var(--line); border-radius:var(--r); padding:16px; background:var(--card); margin-bottom:14px}
+.card2 h2{margin-top:0}
+.out{font-size:22px; font-weight:800; margin-top:10px}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/ratio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비율 계산기 - 비례식 계산, 비율로 나누기, 화면 비율(16:9) 계산">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/ratio.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"비율 계산기","url":"https://jjangtool.com/ratio/","description":"A:B = C:x 비례식의 x를 바로 구하고, 금액·수량을 3:2:1 같은 비율로 나누고, 가로·세로 크기로 화면 비율(16:9, 4:3)과 맞는 크기를 계산합니다. 비율 약분도 됩니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"비율 계산기","item":"https://jjangtool.com/ratio/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"비례식은 어떻게 푸나요?","acceptedAnswer":{"@type":"Answer","text":"A:B = C:x 에서 바깥 두 수의 곱과 안쪽 두 수의 곱이 같으므로 A × x = B × C, 곧 x = B × C ÷ A 입니다. 위 칸 어느 것이든 바꾸면 바로 다시 계산합니다."}},{"@type":"Question","name":"비율로 나눌 때 끝자리가 안 맞으면?","acceptedAnswer":{"@type":"Answer","text":"원 단위로 나눈 몫을 반올림하면 합계가 1~2원 어긋날 수 있습니다. 이 계산기는 남는 원을 큰 몫부터 1원씩 더해 합계를 정확히 맞춥니다."}},{"@type":"Question","name":"1920×1080은 무슨 비율인가요?","acceptedAnswer":{"@type":"Answer","text":"두 수를 최대공약수(120)로 나누면 16:9입니다. 1280×720, 3840×2160(4K)도 같은 16:9입니다."}},{"@type":"Question","name":"비율을 유지하며 크기를 줄이려면?","acceptedAnswer":{"@type":"Answer","text":"「바꿀 가로」에 원하는 가로를 넣으면 같은 비율의 세로를 계산합니다. 세로 = 원래 세로 × 새 가로 ÷ 원래 가로."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="kkultiplab">
+<main>
+<h1>비율 계산기</h1>
+<p class="lead">비례식(A:B = C:x), 비율대로 나누기, 화면·사진 비율 계산을 한 곳에서 합니다. 숫자에 쉼표를 넣어도 됩니다.</p>
+<div class="card2">
+<h2>비례식 계산 (A : B = C : x)</h2>
+<div class="prop"><input id="a" type="text" inputmode="decimal" value="3" aria-label="A"><span>:</span><input id="b" type="text" inputmode="decimal" value="5" aria-label="B"><span>=</span><input id="c" type="text" inputmode="decimal" value="12" aria-label="C"><span>: x</span></div>
+<div class="out" id="o1"></div><div class="note" id="o1s"></div>
+</div>
+
+<div class="card2">
+<h2>비율대로 나누기</h2>
+<div class="row">
+  <div class="field"><label for="tot">나눌 금액·수량</label><input id="tot" type="text" inputmode="decimal" value="1,000,000"></div>
+  <div class="field"><label for="rs">비율 (: 또는 쉼표)</label><input id="rs" type="text" value="3:2:1"></div>
+  <div class="field"><label for="nm">이름 (선택, 쉼표)</label><input id="nm" type="text" value="첫째, 둘째, 셋째"></div>
+</div>
+<div class="tbl-wrap"><table class="list" id="t2"><thead><tr><th>이름</th><th>비율</th><th>몫</th><th>%</th></tr></thead><tbody></tbody></table></div>
+<div class="note" id="o2s"></div>
+</div>
+
+<div class="card2">
+<h2>화면·사진 비율</h2>
+<div class="row">
+  <div class="field"><label for="w">가로</label><input id="w" type="text" inputmode="decimal" value="1920"></div>
+  <div class="field"><label for="h">세로</label><input id="h" type="text" inputmode="decimal" value="1080"></div>
+  <div class="field"><label for="nw">바꿀 가로 (선택)</label><input id="nw" type="text" inputmode="decimal" value="1280"></div>
+</div>
+<div class="out" id="o3"></div><div class="note" id="o3s"></div>
+<div class="tbl-wrap"><table class="list"><thead><tr><th>비율</th><th>주로 쓰는 곳</th><th>예시 크기</th></tr></thead><tbody>
+<tr><td>16:9</td><td>유튜브·모니터·TV</td><td>1920×1080, 1280×720, 3840×2160</td></tr>
+<tr><td>9:16</td><td>쇼츠·릴스·틱톡</td><td>1080×1920</td></tr>
+<tr><td>4:3</td><td>태블릿·옛 모니터·폰 사진</td><td>1440×1080, 4032×3024</td></tr>
+<tr><td>3:2</td><td>카메라 사진</td><td>6000×4000</td></tr>
+<tr><td>1:1</td><td>인스타그램 정사각형</td><td>1080×1080</td></tr>
+<tr><td>4:5</td><td>인스타그램 세로</td><td>1080×1350</td></tr>
+<tr><td>1.91:1</td><td>링크 미리보기(OG 이미지)</td><td>1200×630</td></tr>
+</tbody></table></div>
+</div>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>비례식은 어떻게 푸나요?</summary><p>A:B = C:x 에서 바깥 두 수의 곱과 안쪽 두 수의 곱이 같으므로 A × x = B × C, 곧 x = B × C ÷ A 입니다. 위 칸 어느 것이든 바꾸면 바로 다시 계산합니다.</p></details>
+<details><summary>비율로 나눌 때 끝자리가 안 맞으면?</summary><p>원 단위로 나눈 몫을 반올림하면 합계가 1~2원 어긋날 수 있습니다. 이 계산기는 남는 원을 큰 몫부터 1원씩 더해 합계를 정확히 맞춥니다.</p></details>
+<details><summary>1920×1080은 무슨 비율인가요?</summary><p>두 수를 최대공약수(120)로 나누면 16:9입니다. 1280×720, 3840×2160(4K)도 같은 16:9입니다.</p></details>
+<details><summary>비율을 유지하며 크기를 줄이려면?</summary><p>「바꿀 가로」에 원하는 가로를 넣으면 같은 비율의 세로를 계산합니다. 세로 = 원래 세로 × 새 가로 ÷ 원래 가로.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/" aria-current="page">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const r6 = v => Math.round(v * 1e6) / 1e6;
+const f = v => r6(v).toLocaleString('ko-KR', {maximumFractionDigits: 6});
+function p1(){
+  const a = num($('a').value), b = num($('b').value), c = num($('c').value);
+  if (!a){ $('o1').textContent = 'A에 0이 아닌 수를 넣어 주세요'; $('o1s').textContent = ''; return; }
+  const x = b * c / a;
+  $('o1').textContent = `x = ${f(x)}`;
+  $('o1s').textContent = `${f(a)} : ${f(b)} = ${f(c)} : ${f(x)}  (x = ${f(b)} × ${f(c)} ÷ ${f(a)})`;
+}
+function p2(){
+  const tot = num($('tot').value), rs = $('rs').value.split(/[:,\s]+/).map(num).filter(v => v > 0);
+  const nm = $('nm').value.split(',').map(s => s.trim());
+  const tb = $('t2').tBodies[0];
+  if (!rs.length){ tb.innerHTML = ''; return; }
+  const S = rs.reduce((a, b) => a + b, 0), isInt = Number.isInteger(tot);
+  let parts = rs.map(r => tot * r / S);
+  if (isInt){
+    const fl = parts.map(Math.floor); let left = tot - fl.reduce((a, b) => a + b, 0);
+    const ord = parts.map((v, i) => [v - fl[i], i]).sort((x, y) => y[0] - x[0]);
+    for (let k = 0; k < left; k++) fl[ord[k % ord.length][1]]++;
+    parts = fl;
+  }
+  tb.innerHTML = rs.map((r, i) => `<tr><td>${(nm[i] || `${i + 1}번`).replace(/</g, '&lt;')}</td><td>${f(r)}</td><td><b>${f(parts[i])}</b></td><td>${(r / S * 100).toFixed(1)}%</td></tr>`).join('');
+  $('o2s').textContent = `합계 ${f(parts.reduce((a, b) => a + b, 0))} · 비율 합 ${f(S)}`;
+}
+function p3(){
+  const w = num($('w').value), h = num($('h').value), nw = num($('nw').value);
+  if (!w || !h){ $('o3').textContent = ''; return; }
+  let g = Number.isInteger(w) && Number.isInteger(h) ? gcd(w, h) : 0;
+  let rw = g ? w / g : 0, rh = g ? h / g : 0;
+  const known = [[16,9],[9,16],[4,3],[3,4],[3,2],[2,3],[1,1],[4,5],[5,4],[21,9],[1.91,1],[2,1]];
+  const near = known.map(([a, b]) => [a, b, Math.abs(w / h - a / b)]).sort((x, y) => x[2] - y[2])[0];
+  $('o3').textContent = g && rw <= 64 ? `${rw} : ${rh}` : `${f(w / h)} : 1`;
+  let s = `가로 ÷ 세로 = ${(w / h).toFixed(4)}`;
+  if (near[2] < 0.02) s += ` · ${near[0]}:${near[1]}에 ${near[2] < 1e-9 ? '딱 맞음' : '가까움'}`;
+  if (nw) s += ` · 가로 ${f(nw)}이면 세로 ${f(Math.round(h * nw / w * 100) / 100)}`;
+  $('o3s').textContent = s;
+}
+['a','b','c'].forEach(id => $(id).addEventListener('input', p1));
+['tot','rs','nm'].forEach(id => $(id).addEventListener('input', p2));
+['w','h','nw'].forEach(id => $(id).addEventListener('input', p3));
+commaInput($('tot'));
+p1(); p2(); p3();
+</script>
+</body>
+</html>

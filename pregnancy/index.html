@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임신 주차 계산기 - 출산 예정일, 오늘 몇 주 며칠, 주차별 검사 일정 | 짱툴</title>
+<meta name="description" content="마지막 생리 시작일(또는 출산 예정일·수정일)로 오늘이 임신 몇 주 며칠인지, 출산 예정일과 D-day, 주차별 산전 검사 날짜를 계산합니다. 생리 주기가 28일이 아니어도 맞춰 계산합니다.">
+<meta name="keywords" content="임신 주차 계산기, 출산 예정일 계산기, 임신 주수 계산, 임신 몇 주, 출산예정일, 임신 개월수, 임신 주차별 검사">
+<meta property="og:title" content="임신 주차 계산기 - 출산 예정일, 오늘 몇 주 며칠, 주차별 검사 일정">
+<meta property="og:description" content="마지막 생리 시작일(또는 출산 예정일·수정일)로 오늘이 임신 몇 주 며칠인지, 출산 예정일과 D-day, 주차별 산전 검사 날짜를 계산합니다. 생리 주기가 28일이 아니어도 맞춰 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/pregnancy/">
+<link rel="canonical" href="https://jjangtool.com/pregnancy/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.bar{height:12px; border-radius:999px; background:var(--line); overflow:hidden; margin:10px 0 4px}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,#F472B6,#3157E0)}
+tr.now td{font-weight:800; background:rgba(49,87,224,.08)}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/pregnancy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="임신 주차 계산기 - 출산 예정일, 오늘 몇 주 며칠, 주차별 검사 일정">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/pregnancy.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"임신 주차 · 출산 예정일 계산기","url":"https://jjangtool.com/pregnancy/","description":"마지막 생리 시작일(또는 출산 예정일·수정일)로 오늘이 임신 몇 주 며칠인지, 출산 예정일과 D-day, 주차별 산전 검사 날짜를 계산합니다. 생리 주기가 28일이 아니어도 맞춰 계산합니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"임신 주차 · 출산 예정일 계산기","item":"https://jjangtool.com/pregnancy/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"임신 주수는 왜 생리 시작일부터 세나요?","acceptedAnswer":{"@type":"Answer","text":"수정된 날은 정확히 알기 어려워서 날짜가 분명한 마지막 생리 시작일을 0주 0일로 셉니다. 그래서 실제 수정은 보통 2주째 무렵에 일어납니다."}},{"@type":"Question","name":"임신 몇 개월은 어떻게 셉니까?","acceptedAnswer":{"@type":"Answer","text":"흔히 4주를 한 달로 보고 40주를 10개월로 셉니다. 1~4주 1개월, 5~8주 2개월 … 37~40주 10개월입니다. 달력 개월 수와는 조금 다릅니다."}},{"@type":"Question","name":"초음파 주수와 계산이 달라요.","acceptedAnswer":{"@type":"Answer","text":"생리 주기가 불규칙하거나 배란이 늦으면 차이가 납니다. 초기(11~13주) 초음파로 재 준 예정일이 더 정확하므로 병원 예정일을 「출산 예정일」로 넣어 계산하세요."}},{"@type":"Question","name":"임신 초기·중기·후기는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"보통 0~13주 초기, 14~27주 중기, 28주부터 후기로 나눕니다. 37주부터 42주 전까지 낳으면 만삭 출산입니다."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="kkultiplab">
+<main>
+<h1>임신 주차 · 출산 예정일 계산기</h1>
+<p class="lead">임신 주수는 마지막 생리 시작일을 0주 0일로 셉니다. 병원 초음파로 받은 예정일이 있으면 그것으로 계산하는 것이 가장 정확합니다.</p>
+<div class="seg" role="group" aria-label="기준" id="mode">
+  <button type="button" data-v="lmp" aria-pressed="true">마지막 생리 시작일</button>
+  <button type="button" data-v="edd" aria-pressed="false">출산 예정일</button>
+  <button type="button" data-v="conc" aria-pressed="false">수정일(배란일)</button>
+</div>
+<div class="row">
+  <div class="field"><label for="dt" id="dtl">마지막 생리 시작일</label><input id="dt" type="date"></div>
+  <div class="field" id="fCyc"><label for="cyc">평소 생리 주기 (일)</label><input id="cyc" type="number" inputmode="numeric" value="28" min="20" max="45"></div>
+  <div class="field"><label for="base">기준일 (보통 오늘)</label><input id="base" type="date"></div>
+</div>
+<div class="panel"><div class="big" id="main"></div><div class="bar"><i id="bar"></i></div><div class="note" id="sub"></div></div>
+<table class="kv" id="kv"></table>
+<h2>주차별 주요 검사 일정</h2>
+<div class="tbl-wrap"><table class="list" id="chk"><thead><tr><th>주차</th><th>날짜</th><th>내용</th></tr></thead><tbody></tbody></table></div>
+<div class="note">
+  <p>출산 예정일 = 마지막 생리 시작일 + 280일 + (주기 − 28일). 실제 출산은 예정일 앞뒤 2주 사이가 가장 많고, 예정일 당일에 낳는 경우는 5% 안팎입니다.</p>
+  <p>검사 시기는 대한산부인과학회·보건소 안내의 일반적인 범위이며 병원마다 다를 수 있습니다. 임신 확인 뒤 국민행복카드(임신·출산 진료비 바우처)와 보건소 임산부 등록도 챙기세요. 생리 주기 확인은 <a href="/period/">생리주기 계산기</a>, 배란일은 <a href="/ovulation/">배란일 계산기</a>에서 할 수 있습니다.</p>
+</div>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>임신 주수는 왜 생리 시작일부터 세나요?</summary><p>수정된 날은 정확히 알기 어려워서 날짜가 분명한 마지막 생리 시작일을 0주 0일로 셉니다. 그래서 실제 수정은 보통 2주째 무렵에 일어납니다.</p></details>
+<details><summary>임신 몇 개월은 어떻게 셉니까?</summary><p>흔히 4주를 한 달로 보고 40주를 10개월로 셉니다. 1~4주 1개월, 5~8주 2개월 … 37~40주 10개월입니다. 달력 개월 수와는 조금 다릅니다.</p></details>
+<details><summary>초음파 주수와 계산이 달라요.</summary><p>생리 주기가 불규칙하거나 배란이 늦으면 차이가 납니다. 초기(11~13주) 초음파로 재 준 예정일이 더 정확하므로 병원 예정일을 「출산 예정일」로 넣어 계산하세요.</p></details>
+<details><summary>임신 초기·중기·후기는 언제인가요?</summary><p>보통 0~13주 초기, 14~27주 중기, 28주부터 후기로 나눕니다. 37주부터 42주 전까지 낳으면 만삭 출산입니다.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/" aria-current="page">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+
+const CHK = [[4, 6, '임신 확인·첫 진료, 국민행복카드 신청'], [6, 8, '심장 박동 확인 초음파'], [11, 13, '1차 기형아 검사·목덜미 투명대(NT)'], [15, 20, '2차 기형아 검사(쿼드), 필요하면 양수 검사'],
+  [20, 24, '정밀 초음파'], [24, 28, '임신성 당뇨 검사·빈혈 검사'], [28, 32, '후기 진료 2주마다, Tdap 예방접종 시기'], [35, 37, 'B군 연쇄상구균 검사·막달 검사'], [37, 40, '만삭 — 매주 진료'], [40, 41, '출산 예정일 무렵']];
+const modeV = segInit('mode', v => { $('dtl').textContent = {lmp: '마지막 생리 시작일', edd: '출산 예정일', conc: '수정일(배란일)'}[v]; $('fCyc').hidden = v !== 'lmp'; seedDate(v); calc(); });
+function seedDate(v){ const t = today0(); $('dt').value = ymd(v === 'edd' ? addD(t, 180) : v === 'conc' ? addD(t, -60) : addD(t, -74)); }
+seedDate('lmp'); $('base').value = ymd(today0());
+function calc(){
+  if (!$('dt').value || !$('base').value) return;
+  const m = modeV(), d = pd($('dt').value), cyc = num($('cyc').value) || 28;
+  let lmp = m === 'lmp' ? addD(d, cyc - 28) : m === 'edd' ? addD(d, -280) : addD(d, -14);
+  const edd = addD(lmp, 280), base = pd($('base').value), days = diffD(lmp, base);
+  if (days < 0 || days > 300){ $('main').textContent = days < 0 ? '기준일이 시작일보다 앞입니다' : '임신 기간(43주)을 넘었습니다'; $('sub').textContent = ''; $('bar').style.width = '0'; }
+  else {
+    const w = Math.floor(days / 7), dd = days % 7, tri = w < 14 ? '초기' : w < 28 ? '중기' : '후기';
+    $('main').innerHTML = `임신 <b>${w}주 ${dd}일</b> · ${tri}`;
+    $('bar').style.width = Math.min(100, days / 280 * 100) + '%';
+    const left = diffD(base, edd);
+    $('sub').textContent = `출산 예정일까지 ${left > 0 ? 'D-' + left : left === 0 ? 'D-day' : 'D+' + (-left)} · ${days}일째 · ${Math.min(10, Math.floor(w / 4) + 1)}개월`;
+  }
+  $('kv').innerHTML = `<tr><th>출산 예정일</th><td><b>${kd(edd)}</b></td></tr><tr><th>마지막 생리 시작일(환산)</th><td>${kd(lmp)}</td></tr>
+    <tr><th>추정 수정일</th><td>${kd(addD(lmp, 14))}</td></tr><tr><th>중기 시작 (14주)</th><td>${kd(addD(lmp, 98))}</td></tr>
+    <tr><th>후기 시작 (28주)</th><td>${kd(addD(lmp, 196))}</td></tr><tr><th>만삭 (37주)</th><td>${kd(addD(lmp, 259))}</td></tr>`;
+  const cw = Math.floor(days / 7);
+  $('chk').tBodies[0].innerHTML = CHK.map(([a, b, t]) => `<tr${cw >= a && cw < b ? ' class="now"' : ''}><td>${a}~${b}주</td><td>${ymd(addD(lmp, a * 7))} ~ ${ymd(addD(lmp, b * 7 - 1))}</td><td>${t}</td></tr>`).join('');
+}
+['dt','cyc','base'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

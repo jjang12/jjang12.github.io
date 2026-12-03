@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물타기 계산기 · 주식 평단가 계산기 - 평균 단가, 수익률, 목표 평단 | 짱툴</title>
+<meta name="description" content="주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.">
+<meta name="keywords" content="물타기 계산기, 평단가 계산기, 주식 평단 계산기, 평균 단가 계산, 주식 물타기, 코인 평단가, 불타기 계산기">
+<meta property="og:title" content="물타기 계산기 · 주식 평단가 계산기 - 평균 단가, 수익률, 목표 평단">
+<meta property="og:description" content="주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/stock-avg/">
+<link rel="canonical" href="https://jjangtool.com/stock-avg/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.lots{display:grid; gap:6px}
+.lot{display:grid; grid-template-columns:2em 1fr 1fr 2.4em; gap:6px; align-items:center}
+.lot b{color:var(--muted); font-size:13px; text-align:center}
+.lot button{font:inherit; border:1px solid var(--line); background:var(--card); color:inherit; border-radius:8px; height:40px; cursor:pointer}
+.lothead{display:grid; grid-template-columns:2em 1fr 1fr 2.4em; gap:6px; font-size:13px; color:var(--muted)}
+.card2{border:1px solid var(--line); border-radius:var(--r); padding:16px; background:var(--card); margin:14px 0}
+.card2 h2{margin-top:0}
+.pos{color:#DC2626} .neg{color:#2563EB}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/stock-avg.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="물타기 계산기 · 주식 평단가 계산기 - 평균 단가, 수익률, 목표 평단">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/stock-avg.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"물타기 · 평단가 계산기","url":"https://jjangtool.com/stock-avg/","description":"주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"물타기 · 평단가 계산기","item":"https://jjangtool.com/stock-avg/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물타기와 불타기는 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"물타기는 산 값보다 내렸을 때 더 사서 평단을 낮추는 것, 불타기는 오를 때 더 사서 수량을 늘리는 것입니다. 계산 방법은 같습니다."}},{"@type":"Question","name":"목표 평단까지 몇 주 사야 하는지 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"필요 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격). 살 가격이 목표 평단보다 낮아야 계산됩니다."}},{"@type":"Question","name":"코인도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 수량에 0.0234처럼 소수점을 넣으면 됩니다. 가격도 소수점까지 됩니다."}},{"@type":"Question","name":"증권사 앱 평단과 조금 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"증권사는 매수 수수료를 평단에 넣기도 하고 빼기도 합니다. 「수수료·세금」 칸에 수수료율(예: 0.015)을 넣으면 앱과 비슷해집니다."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="aicoinlab">
+<main>
+<h1>물타기 · 평단가 계산기</h1>
+<p class="lead">산 가격과 수량을 줄마다 적으면 평균 단가가 바로 나옵니다. 아래 「목표 평단」 칸에서 몇 주를 더 사야 하는지도 계산합니다.</p>
+<div class="lothead"><span></span><span>매수가</span><span>수량</span><span></span></div>
+<div class="lots" id="lots"></div>
+<div class="btns"><button class="btn sub" id="add" type="button">+ 매수 추가</button></div>
+<div class="row">
+  <div class="field"><label for="cur">현재가 (선택)</label><input id="cur" type="text" inputmode="decimal" value="52,000"></div>
+  <div class="field"><label for="fee">수수료·세금 (%, 선택)</label><input id="fee" type="number" inputmode="decimal" step="0.01" value="0"></div>
+</div>
+<div class="panel"><div class="big" id="main"></div><div class="note" id="sub" style="margin-top:6px"></div></div>
+<table class="kv" id="kv"></table>
+
+<div class="card2">
+<h2>목표 평단 만들기</h2>
+<div class="row">
+  <div class="field"><label for="tgt">목표 평단가</label><input id="tgt" type="text" inputmode="decimal" value="60,000"></div>
+  <div class="field"><label for="buy">추가로 살 가격</label><input id="buy" type="text" inputmode="decimal" value="52,000"></div>
+</div>
+<div class="out" id="o2" style="font-size:20px; font-weight:800"></div><div class="note" id="o2s"></div>
+</div>
+<div class="note"><p>평단가 = 총 매수 금액 ÷ 총 수량. 수수료를 넣으면 매수 금액에 그만큼 더해서 계산합니다(매도 때 세금은 따로). 주가 판단을 돕는 계산일 뿐, 투자 권유가 아닙니다.</p></div>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>물타기와 불타기는 뭐가 다른가요?</summary><p>물타기는 산 값보다 내렸을 때 더 사서 평단을 낮추는 것, 불타기는 오를 때 더 사서 수량을 늘리는 것입니다. 계산 방법은 같습니다.</p></details>
+<details><summary>목표 평단까지 몇 주 사야 하는지 어떻게 구하나요?</summary><p>필요 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격). 살 가격이 목표 평단보다 낮아야 계산됩니다.</p></details>
+<details><summary>코인도 계산되나요?</summary><p>네. 수량에 0.0234처럼 소수점을 넣으면 됩니다. 가격도 소수점까지 됩니다.</p></details>
+<details><summary>증권사 앱 평단과 조금 다른 이유는?</summary><p>증권사는 매수 수수료를 평단에 넣기도 하고 빼기도 합니다. 「수수료·세금」 칸에 수수료율(예: 0.015)을 넣으면 앱과 비슷해집니다.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/" aria-current="page">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+
+const lots = $('lots');
+function addLot(p = '', q = ''){
+  const i = lots.children.length + 1, d = document.createElement('div'); d.className = 'lot';
+  d.innerHTML = `<b>${i}</b><input type="text" inputmode="decimal" aria-label="${i}차 매수가" value="${p}"><input type="text" inputmode="decimal" aria-label="${i}차 수량" value="${q}"><button type="button" aria-label="이 줄 지우기">✕</button>`;
+  d.querySelector('button').onclick = () => { d.remove(); [...lots.children].forEach((x, k) => x.querySelector('b').textContent = k + 1); calc(); };
+  d.querySelectorAll('input').forEach(el => { el.addEventListener('input', calc); });
+  lots.append(d);
+}
+const f2 = v => v.toLocaleString('ko-KR', {maximumFractionDigits: 4});
+function state(){
+  const fee = num($('fee').value) / 100; let cost = 0, q = 0;
+  [...lots.children].forEach(r => { const [a, b] = r.querySelectorAll('input'); const p = num(a.value), n = num(b.value); if (p > 0 && n > 0){ cost += p * n * (1 + fee); q += n; } });
+  return {cost, q, avg: q ? cost / q : 0};
+}
+function calc(){
+  const {cost, q, avg} = state(), cur = num($('cur').value);
+  if (!q){ $('main').textContent = '매수가와 수량을 넣어 주세요'; $('sub').textContent = ''; $('kv').innerHTML = ''; return; }
+  $('main').innerHTML = `평균 단가 <b>${f2(Math.round(avg * 100) / 100)}</b>`;
+  $('sub').textContent = `총 ${f2(q)}주(개) · 매수 금액 ${fmt(cost)}원`;
+  let kv = `<tr><th>총 수량</th><td>${f2(q)}</td></tr><tr><th>총 매수 금액</th><td>${fmt(cost)}원</td></tr>`;
+  if (cur){ const val = cur * q, pl = val - cost, pr = pl / cost * 100, cls = pl >= 0 ? 'pos' : 'neg';
+    kv += `<tr><th>평가 금액</th><td>${fmt(val)}원</td></tr><tr><th>평가 손익</th><td class="${cls}">${pl >= 0 ? '+' : ''}${fmt(pl)}원</td></tr><tr><th>수익률</th><td class="${cls}">${pr >= 0 ? '+' : ''}${pr.toFixed(2)}%</td></tr>
+      <tr><th>본전까지</th><td>${cur >= avg ? '이미 본전 위' : `+${((avg / cur - 1) * 100).toFixed(2)}% 올라야 함`}</td></tr>`; }
+  $('kv').innerHTML = kv;
+  tgt();
+}
+function tgt(){
+  const {q, avg} = state(), T = num($('tgt').value), P = num($('buy').value), fee = num($('fee').value) / 100, Pe = P * (1 + fee);
+  if (!q || !T || !P){ $('o2').textContent = ''; $('o2s').textContent = ''; return; }
+  if (Math.abs(T - avg) < 1e-9){ $('o2').textContent = '이미 목표 평단입니다'; $('o2s').textContent = ''; return; }
+  if ((T - Pe) * (avg - T) <= 0){ $('o2').textContent = '이 가격으로는 목표 평단에 갈 수 없습니다'; $('o2s').textContent = `평단을 ${T < avg ? '낮추려면 목표보다 싸게' : '높이려면 목표보다 비싸게'} 사야 합니다.`; return; }
+  const need = q * (avg - T) / (T - Pe);
+  $('o2').textContent = `${f2(Math.ceil(need * 10000) / 10000)}주(개) 더 사기 · 약 ${fmt(need * Pe)}원`;
+  $('o2s').textContent = `산 뒤 총 ${f2(q + need)}주, 평단 ${f2(T)}${num($('cur').value) ? '' : ''}`;
+}
+$('add').onclick = () => { addLot(); lots.lastElementChild.querySelector('input').focus(); };
+['cur','fee'].forEach(id => $(id).addEventListener('input', calc));
+['tgt','buy'].forEach(id => $(id).addEventListener('input', tgt));
+addLot('72,000', '10'); addLot('61,000', '10'); addLot('', '');
+calc();
+</script>
+</body>
+</html>
