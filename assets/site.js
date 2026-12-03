@@ -82,9 +82,9 @@ const SITE = {
   ]},
   /* 패밀리 사이트(12-03) — 왼쪽 메뉴·꼬리말. 아이콘은 assets/img/family-*.(svg|png) */
   family: [
-    {url: 'https://jjangbot.com/', name: '짱봇', desc: '오늘의 할인 상품·여행 특가', img: '/assets/img/family-jjangbot.svg'},
-    {url: 'https://tipkr.com/', name: '팁KR', desc: 'IT 설정·오류 해결', img: '/assets/img/family-tipkr.png'},
-    {url: 'https://lifecube.kr/', name: '라이프큐브', desc: '지원금·생활 정보', img: '/assets/img/family-lifecube.png'},
+    {key: 'tipkr', url: 'https://tipkr.com/', name: '팁KR', desc: '스마트폰·PC 설정, 앱·AI 사용법과 오류 해결을 순서대로 따라 하게 정리합니다.', short: 'IT 설정·오류 해결', tags: ['스마트폰', 'PC·앱', 'AI'], img: '/assets/img/family-tipkr.png'},
+    {key: 'lifecube', url: 'https://lifecube.kr/', name: '라이프큐브', desc: '지원금·복지·세금·제도처럼 신청하고 챙겨야 할 생활 정보를 표로 정리합니다.', short: '지원금·생활 정보', tags: ['지원금', '세금·제도', '생활'], img: '/assets/img/family-lifecube.png'},
+    {key: 'jjangbot', url: 'https://jjangbot.com/', name: '짱봇', desc: '오늘 할인 중인 상품 가격과 여행 패키지 특가를 매일 모아 비교합니다.', short: '할인 상품·여행 특가', tags: ['할인 상품', '가격 비교', '여행'], img: '/assets/img/family-jjangbot.svg'},
   ],
   blogs: {
     kkultiplab: {url: 'https://blog.naver.com/kkultiplab', name: '생활의 꿀팁정보', tags: ['생활·건강', '정부지원', '여행·축제'],
@@ -211,8 +211,8 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
         <button type="button" class="side-news-tog" aria-expanded="${path.startsWith(SITE.news.p)}" aria-controls="sg-news" aria-label="뉴스 분야 펼치기">${icon('chevron-down', 'ic chev')}</button></div>
       <div class="side-items" id="sg-news">${SITE.news.cats.map(c => `<a href="${c.p}"${c.p === path ? ' aria-current="page"' : ''}>${icon(c.p === SITE.news.p ? 'flame' : 'newspaper')}<span>${c.t}</span></a>`).join('')}</div>
     </div>
-    <div class="side-blogs"><p class="side-label">패밀리 사이트</p>${SITE.family.map(f =>
-      `<a href="${f.url}" target="_blank" rel="noopener" title="${f.desc}"><img src="${f.img}" alt="" width="28" height="28"><span>${f.name}<small style="display:block;font-size:11px;color:var(--muted);font-weight:400">${f.desc}</small></span></a>`).join('')}</div>
+    <div class="side-blogs"><p class="side-label">추천 블로그</p>${Object.entries(SITE.blogs).map(([k, b]) =>
+      `<a href="${b.url}" target="_blank" rel="noopener"><img src="/assets/img/profile-${k}.png" alt="" width="28" height="28"><span>${b.name}</span></a>`).join('')}</div>
     <div class="side-contact"><p class="side-label">문의하기</p><a href="mailto:${SITE.contact.join('@')}?subject=${encodeURIComponent('[짱툴] 문의')}">${icon('mail')}<span>${SITE.contact.join('@')}</span></a>
       <p class="side-note">도구 오류 제보·기능 제안·제휴 문의</p></div>`;
   const dim = document.createElement('div');
@@ -307,22 +307,23 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     main.append(rel);
   }
 
-  /* 블로그 소개 */
-  const order = [blogKey, ...Object.keys(SITE.blogs).filter(k => k !== blogKey)];
+  /* 패밀리 사이트 소개(12-03 — 구글 애드센스가 붙은 팁KR 수익이 낫다는 사용자 판단으로 블로그 대신 큰 카드) */
+  const famKey = {jisik_plus: 'tipkr', kkultiplab: 'lifecube', aicoinlab: 'lifecube'}[blogKey] || 'lifecube';
+  const fams = [...SITE.family.filter(f => f.key === famKey), ...SITE.family.filter(f => f.key !== famKey)];
   const blogs = document.createElement('section');
   blogs.className = 'blogs';
   blogs.setAttribute('aria-labelledby', 'blogs-title');
   blogs.innerHTML = `<div class="blogs-in">
-    <p class="eyebrow">짱툴 추천 블로그</p>
-    <h2 id="blogs-title">도구만큼 쓸모 있는 정보, 블로그에서 이어집니다</h2>
-    <div class="blog-cards">${order.map(k => { const b = SITE.blogs[k], on = k === blogKey && curItem; return `
-      <a class="blog-card${on ? ' is-rel' : ''}" href="${b.url}" target="_blank" rel="noopener">
+    <p class="eyebrow">짱툴 패밀리 사이트</p>
+    <h2 id="blogs-title">도구만큼 쓸모 있는 정보, 여기서 이어집니다</h2>
+    <div class="blog-cards">${fams.map(f => { const on = f.key === famKey && curItem; return `
+      <a class="blog-card${on ? ' is-rel' : ''}" href="${f.url}" target="_blank" rel="noopener">
         ${on ? '<span class="badge">이 도구 관련</span>' : ''}
-        <img class="avatar" src="/assets/img/profile-${k}.png" alt="${b.name} 프로필" width="72" height="72" loading="lazy">
-        <b>${b.name}</b>
-        <span class="desc">${b.desc}</span>
-        <span class="tags">${b.tags.map(t => `<i>${t}</i>`).join('')}</span>
-        <span class="go">블로그 보러 가기${icon('arrow-up-right')}</span>
+        <img class="avatar" src="${f.img}" alt="${f.name} 로고" width="72" height="72" loading="lazy">
+        <b>${f.name}</b>
+        <span class="desc">${f.desc}</span>
+        <span class="tags">${f.tags.map(t => `<i>${t}</i>`).join('')}</span>
+        <span class="go">사이트 보러 가기${icon('arrow-up-right')}</span>
       </a>`; }).join('')}</div></div>`;
   main.after(blogs);
 
@@ -332,7 +333,7 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     <p class="foot-safe">${icon('shield-check')}${esc(document.body.dataset.ext || '모든 계산과 변환은 브라우저 안에서만 처리되며, 입력한 내용은 저장되거나 전송되지 않습니다.')}</p>
     <p class="foot-copy">© ${new Date().getFullYear()} 짱툴닷컴(jjangtool.com) · 운영 라이프큐브 · 문의 ${SITE.contact.join('@')}</p>
     <p class="foot-links">${Object.values(SITE.blogs).map(b => `<a href="${b.url}" target="_blank" rel="noopener">${b.name}</a>`).join('')}</p>
-    <p class="foot-links foot-family">패밀리 사이트 ${SITE.family.map(f => `<a href="${f.url}" target="_blank" rel="noopener"><img src="${f.img}" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:4px;border-radius:4px">${f.name} - ${f.desc}</a>`).join(' · ')}</p>
+    <p class="foot-links foot-family">패밀리 사이트 ${SITE.family.map(f => `<a href="${f.url}" target="_blank" rel="noopener"><img src="${f.img}" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:4px;border-radius:4px">${f.name} - ${f.short}</a>`).join(' · ')}</p>
     <p class="foot-links foot-legal"><a href="/about/">짱툴 소개</a><a href="/contact/">문의</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/data-deletion/">데이터 삭제 안내</a></p>`;
   blogs.after(foot);
 
