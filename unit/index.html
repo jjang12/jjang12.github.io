@@ -37,7 +37,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="단위 변환기 - 인치 센치, 파운드 kg, 화씨 섭씨, 온스·근·돈 변환">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/unit.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"단위 변환기","url":"https://jjangtool.com/unit/","description":"길이(인치·센치·피트·자), 무게(파운드·kg·온스·근·돈), 넓이, 부피, 온도(화씨·섭씨), 속도, 데이터 단위를 한 번에 변환합니다. TV·모니터 인치별 센치 표도 있습니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"단위 변환기","item":"https://jjangtool.com/unit/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"단위 변환기","url":"https://jjangtool.com/unit/","description":"길이(인치·센치·피트·자), 무게(파운드·kg·온스·근·돈), 넓이, 부피, 온도(화씨·섭씨), 속도, 데이터 단위를 한 번에 변환합니다. TV·모니터 인치별 센치 표도 있습니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"단위 변환기","item":"https://jjangtool.com/unit/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1평은 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"약 3.3058㎡입니다. 사방 6자(약 1.82m) 정사각형 넓이로, ㎡를 평으로 바꿀 때는 0.3025를 곱하면 됩니다."}},{"@type":"Question","name":"1근은 몇 g인가요?","acceptedAnswer":{"@type":"Answer","text":"고기는 보통 600g, 채소나 과일은 375g으로 셉니다. 법정단위가 아니라서 가게마다 g으로 함께 적는 경우가 많습니다."}},{"@type":"Question","name":"1TB 하드디스크가 왜 931GB로 보이나요?","acceptedAnswer":{"@type":"Answer","text":"제조사는 1TB를 1조 바이트로 표시하고, 운영체제는 1GB를 1,024 × 1,024 × 1,024바이트로 계산하기 때문입니다. 용량이 줄어든 것이 아니라 셈법 차이입니다."}},{"@type":"Question","name":"65인치 TV는 가로가 몇 cm인가요?","acceptedAnswer":{"@type":"Answer","text":"대각선이 약 165.1cm이고, 16:9 화면이면 가로 약 143.9cm, 세로 약 80.9cm입니다. 받침대와 테두리 때문에 실제 제품은 조금 더 큽니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus">
@@ -53,12 +53,59 @@
 <div class="tbl-wrap"><table class="list" id="out"><thead><tr><th>단위</th><th>값</th></tr></thead><tbody></tbody></table></div>
 <h2>TV·모니터 인치별 크기</h2>
 <div class="tbl-wrap"><table class="list" id="tv"><thead><tr><th>화면 (대각선)</th><th>대각선 cm</th><th>가로 × 세로 (16:9)</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>1인치 = 2.54cm, 1피트 = 30.48cm, 1마일 = 1.609344km, 1파운드 = 453.59237g, 1온스 = 28.349523g으로 국제 표준값을 씁니다. 부피의 갤런·컵·액량 온스는 미국 단위입니다.</p>
-  <p>한국 전통 단위: 1자(척) = 30.303cm, 1근 = 600g(채소·과일은 375g으로 쓰기도 함), 1돈 = 3.75g, 1냥 = 37.5g, 1평 = 3.3058㎡, 1되 = 1.8L입니다.</p>
-  <p>데이터 단위는 1KB = 1,024B로 계산합니다(저장장치 제조사는 1KB = 1,000B를 써서 표시 용량이 다르게 보일 수 있습니다).</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>위에서 길이, 무게, 넓이, 부피, 온도, 속도, 데이터 가운데 종류를 고릅니다.</li>
+<li>값을 넣고 단위를 고르면 큰 글씨로 자주 찾는 짝 단위(인치는 cm, 평은 ㎡, 파운드는 kg 등)가 나오고, 아래 표에 같은 종류의 모든 단위 값이 한꺼번에 나옵니다.</li>
+<li>표의 줄을 누르면 그 단위와 값으로 다시 계산합니다. 화면에 보이는 반올림 값이 아니라 원래 값으로 넘어가서 여러 번 오가도 오차가 쌓이지 않습니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>온도를 뺀 모든 단위는 종류마다 기준 단위(길이는 m, 무게는 g, 넓이는 ㎡, 부피는 L, 속도는 m/s, 데이터는 바이트) 하나를 정해 두고, 입력값을 기준 단위로 바꾼 뒤 다시 원하는 단위로 나눕니다. 온도는 비율이 아니라 기준점이 달라서 섭씨를 거쳐 계산합니다.</p>
+<div class="formula">화씨 = 섭씨 × 9/5 + 32, 섭씨 = (화씨 − 32) × 5/9, 켈빈 = 섭씨 + 273.15</div>
+<div class="tbl"><table>
+<tr><th>단위</th><th>환산값</th><th>참고</th></tr>
+<tr><td>1인치</td><td>2.54cm</td><td>국제 협정값</td></tr>
+<tr><td>1피트 / 1야드 / 1마일</td><td>30.48cm / 0.9144m / 1.609344km</td><td></td></tr>
+<tr><td>1파운드 / 1온스</td><td>453.59237g / 약 28.35g</td><td>상용 파운드 기준</td></tr>
+<tr><td>1갤런 / 1컵 / 1액량 온스</td><td>약 3.785L / 약 236.6mL / 약 29.6mL</td><td>미국 단위</td></tr>
+<tr><td>1평</td><td>400/121㎡ (약 3.3058㎡)</td><td>사방 6자</td></tr>
+<tr><td>1자(척)</td><td>10/33m (약 30.303cm)</td><td></td></tr>
+<tr><td>1돈 / 1냥 / 1근</td><td>3.75g / 37.5g / 600g</td><td>채소·과일 1근은 375g으로 쓰기도 함</td></tr>
+<tr><td>1되</td><td>1.8L</td><td></td></tr>
+<tr><td>1노트</td><td>시속 1.852km</td><td>배와 비행기 속도</td></tr>
+<tr><td>1KB</td><td>1,024바이트</td><td>MB, GB, TB도 1,024배씩</td></tr>
+</table></div>
+<p>우리나라는 「계량에 관한 법률」에 따라 국제단위계(SI)를 법정계량단위로 씁니다. 평, 근, 돈 같은 전통 단위와 인치, 파운드 같은 단위는 상거래와 공문서에서 쓰지 않도록 하고 있어, 아파트 분양 공고에는 ㎡, 정육점 가격표에는 g이나 kg으로 적습니다. 생활에서는 여전히 평과 근, 돈을 많이 써서 서로 바꿔 볼 일이 많습니다.</p>
+<p>데이터 단위는 두 가지 셈법이 섞여 있습니다. 운영체제는 흔히 1KB를 1,024바이트로 계산하고, 저장장치 제조사는 1KB를 1,000바이트로 표시합니다. 그래서 1TB 외장하드를 컴퓨터에 꽂으면 약 931GB로 보입니다. 이 도구는 1,024 셈법을 씁니다.</p>
+<h2>예시</h2>
+<div class="ex"><p><b>집 넓이</b></p><p>32평은 약 105.79㎡이고, 전용면적 84㎡는 약 25.41평입니다. 분양 면적에는 공용 면적이 더해지므로 「몇 평형」과 전용면적 평수는 다를 수 있습니다.</p></div>
+<div class="ex"><p><b>체온과 해외 일기예보</b></p><p>화씨 100도는 (100 − 32) × 5/9 = 약 37.78℃입니다. 미국 날씨에서 화씨 32도는 0℃, 68도는 20℃입니다.</p></div>
+<div class="ex"><p><b>금과 고기</b></p><p>금 3돈은 11.25g, 고기 5근은 3kg입니다. 금 시세가 g당으로 나오면 돈 단위로 바꿔 비교하세요.</p></div>
+<div class="ex"><p><b>속도</b></p><p>시속 100km는 약 62.14mph, 초속 약 27.78m입니다.</p></div>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>해외 직구에서 인치, 파운드, 온스로 적힌 크기와 무게를 확인할 때</li>
+<li>부동산 공고의 ㎡를 평으로, 또는 평을 ㎡로 바꿀 때</li>
+<li>외국 요리법의 컵, 액량 온스, 화씨 오븐 온도를 바꿀 때</li>
+<li>TV, 모니터 인치가 실제 몇 cm인지 볼 때(아래 「TV·모니터 인치별 크기」 표는 16:9 화면 기준)</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>갤런, 컵, 액량 온스는 미국 단위입니다. 영국 갤런은 약 4.546L로 다릅니다.</li>
+<li>근은 품목마다 다르게 쓰는 단위입니다. 이 도구는 600g 기준이며, 채소나 과일 375g 근은 따로 계산하세요.</li>
+<li>아주 크거나 작은 값은 지수 표기(예: 1.0000e+15)로 나옵니다.</li>
+<li>계약서, 거래 서류에는 법정단위(㎡, g, L)를 쓰세요.</li>
+</ul>
+<p class="src">기준: 국가기술표준원·법제처(계량에 관한 법률, 법정계량단위), 국제도량형국(국제단위계), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>1평은 몇 제곱미터인가요?</summary><p>약 3.3058㎡입니다. 사방 6자(약 1.82m) 정사각형 넓이로, ㎡를 평으로 바꿀 때는 0.3025를 곱하면 됩니다.</p></details>
+<details><summary>1근은 몇 g인가요?</summary><p>고기는 보통 600g, 채소나 과일은 375g으로 셉니다. 법정단위가 아니라서 가게마다 g으로 함께 적는 경우가 많습니다.</p></details>
+<details><summary>1TB 하드디스크가 왜 931GB로 보이나요?</summary><p>제조사는 1TB를 1조 바이트로 표시하고, 운영체제는 1GB를 1,024 × 1,024 × 1,024바이트로 계산하기 때문입니다. 용량이 줄어든 것이 아니라 셈법 차이입니다.</p></details>
+<details><summary>65인치 TV는 가로가 몇 cm인가요?</summary><p>대각선이 약 165.1cm이고, 16:9 화면이면 가로 약 143.9cm, 세로 약 80.9cm입니다. 받침대와 테두리 때문에 실제 제품은 조금 더 큽니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/" aria-current="page">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

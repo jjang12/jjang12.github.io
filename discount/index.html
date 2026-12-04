@@ -36,7 +36,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="할인율 계산기 · 퍼센트 계산기 - 할인가, 할인율, 중복 할인, % 계산">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/discount.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"할인율 · 퍼센트 계산기","url":"https://jjangtool.com/discount/","description":"정가와 할인율로 할인가를, 정가와 판매가로 할인율을 바로 계산합니다. 쿠폰 중복 할인(연속 할인)과 「A의 B%」「A는 B의 몇 %」「증가율·감소율」 퍼센트 계산도 함께 됩니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"할인율 · 퍼센트 계산기","item":"https://jjangtool.com/discount/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"할인율 · 퍼센트 계산기","url":"https://jjangtool.com/discount/","description":"정가와 할인율로 할인가를, 정가와 판매가로 할인율을 바로 계산합니다. 쿠폰 중복 할인(연속 할인)과 「A의 B%」「A는 B의 몇 %」「증가율·감소율」 퍼센트 계산도 함께 됩니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"할인율 · 퍼센트 계산기","item":"https://jjangtool.com/discount/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"20% 할인에 10% 추가 할인이면 모두 몇 %인가요?","acceptedAnswer":{"@type":"Answer","text":"30%가 아니라 28%입니다. 0.8 × 0.9 = 0.72이므로 정가의 72%를 내고, 28%를 할인받습니다."}},{"@type":"Question","name":"할인율 구하는 공식은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"(정가 − 판매가) ÷ 정가 × 100입니다. 정가 50,000원짜리를 35,000원에 사면 15,000 ÷ 50,000 × 100 = 30% 할인입니다."}},{"@type":"Question","name":"할인된 가격으로 원래 가격을 거꾸로 구하려면?","acceptedAnswer":{"@type":"Answer","text":"판매가를 (1 − 할인율)로 나눕니다. 30% 할인해서 41,300원이면 41,300 ÷ 0.7 = 59,000원이 정가입니다."}},{"@type":"Question","name":"퍼센트와 퍼센트포인트는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"퍼센트포인트는 두 비율의 차이를 빼서 말한 값입니다. 할인율이 20%에서 30%로 바뀌면 10%p 올랐다고 하고, 비율로는 50% 늘었다고 합니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -69,12 +69,52 @@
 <div class="card2"><h3>A를 B% 늘리거나 줄이면?</h3>
   <div class="pc"><input id="p4a" type="text" inputmode="decimal" value="1,000,000"><span>을(를)</span><input id="p4b" type="text" inputmode="decimal" value="-12"><span>%</span><output id="p4o"></output></div></div>
 
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>할인가 = 정가 × (1 − 할인율), 할인율 = (정가 − 판매가) ÷ 정가 × 100. 원 단위 미만은 반올림했습니다.</p>
-  <p><b>중복 할인</b>은 할인율을 더하지 않고 차례로 곱합니다. 20%와 10%를 연달아 받으면 30%가 아니라 1 − 0.8 × 0.9 = <b>28%</b> 할인입니다. 쇼핑몰 쿠폰은 적용 순서(정가 기준 / 할인가 기준)에 따라 금액이 달라질 수 있으니 결제 화면에서 확인하세요.</p>
-  <p>증감률 = (바뀐 값 − 처음 값) ÷ 처음 값 × 100. 같은 비율이라도 올랐다 내리면 원래 값으로 돌아오지 않습니다(예: 50% 오른 뒤 50% 내리면 처음의 75%).</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<div class="formula">할인가 = 정가 × (1 − 할인율 ÷ 100)<br>할인율(%) = (정가 − 판매가) ÷ 정가 × 100<br>중복 할인가 = 정가 × (1 − 첫 할인율) × (1 − 둘째 할인율) × …</div>
+<ol>
+<li>할인가 구하기는 정가에 남는 비율(100% − 할인율)을 곱합니다. 결과는 원 단위에서 반올림합니다.</li>
+<li>할인율 구하기는 깎인 금액을 정가로 나눕니다. 판매가가 정가보다 높으면 「인상」으로 표시합니다.</li>
+<li>중복 할인은 쉼표로 넣은 할인율을 넣은 순서대로 하나씩 적용하고, 단계마다 원 단위에서 반올림합니다. 할인율을 더하지 않고 곱하기 때문에, 실제 할인율은 단순 합보다 항상 작습니다.</li>
+<li>퍼센트 계산기는 A × B ÷ 100(A의 B%), A ÷ B × 100(A는 B의 몇 %), (B − A) ÷ A × 100(증감률), A × (1 + B ÷ 100)(B%만큼 늘리거나 줄이기)으로 계산합니다. 줄일 때는 B에 마이너스를 붙입니다.</li>
+</ol>
+<h2>중복 할인 한눈에 보기</h2>
+<div class="tbl"><table>
+<tr><th>할인 조합</th><th>그냥 더하면</th><th>실제 할인율</th></tr>
+<tr><td>10% + 10%</td><td>20%</td><td>19%</td></tr>
+<tr><td>20% + 10%</td><td>30%</td><td>28%</td></tr>
+<tr><td>30% + 20%</td><td>50%</td><td>44%</td></tr>
+<tr><td>20% + 10% + 5%</td><td>35%</td><td>31.6%</td></tr>
+<tr><td>50% + 50%</td><td>100%</td><td>75%</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>정가 59,000원 상품을 30% 할인</b></p>
+<p>59,000 × 0.7 = 41,300원입니다. 할인 금액은 17,700원입니다.</p></div>
+<div class="ex"><p><b>정가 89,000원이 62,300원에 팔릴 때 할인율</b></p>
+<p>깎인 금액 26,700원 ÷ 89,000원 × 100 = 30%입니다.</p></div>
+<div class="ex"><p><b>정가 59,000원에 20%, 10%, 5%를 차례로 적용</b></p>
+<p>59,000 × 0.8 = 47,200원, 47,200 × 0.9 = 42,480원, 42,480 × 0.95 = 40,356원입니다. 할인 금액 18,644원을 정가로 나누면 실제 할인율은 약 31.6%로, 더한 값 35%보다 작습니다.</p></div>
+<div class="ex"><p><b>50,000원에서 65,000원으로 오른 비율</b></p>
+<p>(65,000 − 50,000) ÷ 50,000 × 100 = 30% 증가입니다. 반대로 65,000원에서 50,000원으로 내려가면 약 23.08% 감소로, 같은 금액 차이라도 기준이 달라 비율이 다릅니다.</p></div>
+<h2>할인 표시 읽는 법</h2>
+<p>쇼핑몰의 「○○% 할인」은 어떤 가격을 기준으로 깎았는지에 따라 의미가 달라집니다. 공정거래위원회는 「부당한 표시·광고행위의 유형 및 기준 지정고시」에 따라 비교 기준으로 종전 거래가격, 희망 소매가격, 시가, 다른 사업자의 가격을 쓸 수 있다고 설명합니다. 종전 거래가격으로 할인율을 표시할 때는 할인 직전 20일 정도 동안의 최저 가격을 기준으로 하는 것이 원칙이고, 기준 가격 설명이 부족해 소비자가 오해할 수 있으면 표시광고법 위반이 될 수 있다고 밝혔습니다(2025년 10월 설명자료). 할인율이 크게 보여도 그 정가가 실제로 팔리던 가격인지 가격 비교로 한 번 확인해 보는 것이 좋습니다.</p>
+<h2>주의할 점</h2>
+<ul>
+<li>쿠폰이 정가 기준인지 할인가 기준인지에 따라 금액이 달라집니다. 정가 기준 쿠폰끼리는 할인율을 더한 것과 같아지니 결제 화면에서 확인하세요.</li>
+<li>5,000원 할인 같은 정액 쿠폰은 퍼센트가 아니므로, 최종 결제 금액을 「할인율 구하기」의 판매가 칸에 넣어 실제 할인율을 보세요.</li>
+<li>이 계산기는 원 단위에서 반올림합니다. 10원 단위를 버리는 쇼핑몰과는 몇 원 차이가 날 수 있습니다.</li>
+<li>퍼센트(%)와 퍼센트포인트(%p)는 다릅니다. 금리가 3%에서 4%가 되면 1%p 오른 것이고, 비율로는 약 33% 오른 것입니다.</li>
+<li>50% 오른 뒤 50% 내리면 처음의 75%가 됩니다. 같은 비율로 오르내려도 원래 값으로 돌아오지 않습니다.</li>
+</ul>
+<p class="src">기준: 공정거래위원회(부당한 표시·광고행위의 유형 및 기준 지정고시, 2025년 10월 설명자료), 할인·증감률 공식은 산술 계산, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>20% 할인에 10% 추가 할인이면 모두 몇 %인가요?</summary><p>30%가 아니라 28%입니다. 0.8 × 0.9 = 0.72이므로 정가의 72%를 내고, 28%를 할인받습니다.</p></details>
+<details><summary>할인율 구하는 공식은 무엇인가요?</summary><p>(정가 − 판매가) ÷ 정가 × 100입니다. 정가 50,000원짜리를 35,000원에 사면 15,000 ÷ 50,000 × 100 = 30% 할인입니다.</p></details>
+<details><summary>할인된 가격으로 원래 가격을 거꾸로 구하려면?</summary><p>판매가를 (1 − 할인율)로 나눕니다. 30% 할인해서 41,300원이면 41,300 ÷ 0.7 = 59,000원이 정가입니다.</p></details>
+<details><summary>퍼센트와 퍼센트포인트는 어떻게 다른가요?</summary><p>퍼센트포인트는 두 비율의 차이를 빼서 말한 값입니다. 할인율이 20%에서 30%로 바뀌면 10%p 올랐다고 하고, 비율로는 50% 늘었다고 합니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/" aria-current="page">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

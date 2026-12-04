@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이미지 변환·압축·크기 조절 - JPG PNG WEBP 무료 변환">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"이미지 변환·압축·크기 조절","url":"https://jjangtool.com/image/","description":"JPG, PNG, WEBP를 서로 변환하고 화질과 크기를 조절해 용량을 줄입니다. 여러 장을 한 번에 처리하고 ZIP으로 받을 수 있으며, 파일은 서버로 전송되지 않습니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"이미지 변환·압축·크기 조절","item":"https://jjangtool.com/image/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"이미지 변환·압축·크기 조절","url":"https://jjangtool.com/image/","description":"JPG, PNG, WEBP를 서로 변환하고 화질과 크기를 조절해 용량을 줄입니다. 여러 장을 한 번에 처리하고 ZIP으로 받을 수 있으며, 파일은 서버로 전송되지 않습니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"이미지 변환·압축·크기 조절","item":"https://jjangtool.com/image/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"사진 용량을 1MB 아래로 줄이려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"형식은 JPG, 화질 80%, 크기는 가로 최대 1920으로 두고 변환해 보세요. 그래도 크면 화질을 70%로 낮추거나 가로 최대를 1280으로 줄입니다. 결과 옆에 바뀐 용량이 바로 나옵니다."}},{"@type":"Question","name":"PNG로 바꿨더니 용량이 더 커졌어요.","acceptedAnswer":{"@type":"Answer","text":"PNG는 화질을 버리지 않는 무손실 형식이라 사진을 담으면 용량이 커집니다. 사진은 JPG나 WEBP로, 투명 배경이 필요한 그림만 PNG로 저장하세요."}},{"@type":"Question","name":"사진이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 변환은 모두 이 브라우저 안에서 이뤄지고 파일은 밖으로 나가지 않습니다. 변환한 파일에는 촬영 위치 같은 사진 정보도 남지 않습니다."}},{"@type":"Question","name":"여러 장을 한 번에 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 여러 장을 넣고 한 번 변환한 뒤 「모두 ZIP으로 받기」를 누르면 압축 파일 하나로 받습니다. 이름이 같은 파일은 뒤에 번호를 붙여 구분합니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus">
@@ -46,12 +46,52 @@
 </div>
 <div class="btns"><button type="button" class="btn" id="run" disabled>변환하기</button><button type="button" class="btn sub" id="zip" disabled>모두 ZIP으로 받기</button><button type="button" class="btn sub" id="reset">목록 비우기</button></div>
 <ul class="flist" id="list"></ul>
-<h2>사용 안내</h2>
-<div class="note">
-  <p>파일은 서버로 올라가지 않고 이 브라우저 안에서만 변환됩니다. 인터넷이 끊겨도 페이지가 열려 있으면 동작합니다.</p>
-  <p>화질은 JPG·WEBP에만 적용됩니다. PNG는 화질 손실 없는 형식이라 사진은 JPG나 WEBP로 바꿔야 용량이 크게 줄어듭니다.</p>
-  <p>투명 배경 PNG를 JPG로 바꾸면 투명한 부분은 흰색이 됩니다. 변환 과정에서 촬영 위치(GPS) 같은 사진 정보는 지워집니다.</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>이미지를 끌어다 놓거나 눌러서 고릅니다. 여러 장을 한꺼번에 넣을 수 있습니다.</li>
+<li>변환 형식을 JPG, PNG, WEBP 가운데 하나로 고릅니다.</li>
+<li>화질을 정합니다. 기본값은 80%이고 10~100% 사이로 바꿀 수 있습니다. 화질은 JPG와 WEBP에만 적용됩니다.</li>
+<li>크기를 정합니다. 「가로 최대」는 원본이 넣은 값보다 넓을 때만 줄이고 작은 사진을 키우지는 않습니다. 「비율」은 가로와 세로를 같은 비율로 바꾸며, 100보다 큰 값을 넣으면 키웁니다.</li>
+<li>「변환하기」를 누르면 파일마다 원래 용량, 바뀐 용량, 줄어든 비율, 가로×세로 픽셀이 나옵니다. 한 장씩 받거나 「모두 ZIP으로 받기」로 한 번에 받습니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>이 도구는 브라우저에 들어 있는 그림판 기능(canvas)에 이미지를 다시 그린 뒤 고른 형식으로 저장합니다. 파일은 서버로 올라가지 않고 이 브라우저 안에서만 처리되며, 페이지가 열려 있으면 인터넷이 끊겨도 동작합니다. 새로 그려서 저장하기 때문에 원본에 붙어 있던 촬영 일시, 기기 이름, 촬영 위치(GPS) 같은 사진 정보(EXIF)는 새 파일로 옮겨지지 않습니다.</p>
+<div class="tbl"><table>
+<tr><th>형식</th><th>압축 방식</th><th>투명 배경</th><th>잘 맞는 이미지</th></tr>
+<tr><td>JPG</td><td>손실 압축</td><td>안 됨</td><td>사진. 화질을 조금 낮추면 용량이 크게 줄어듭니다.</td></tr>
+<tr><td>PNG</td><td>무손실 압축</td><td>됨</td><td>화면 캡처, 글자가 많은 그림, 로고</td></tr>
+<tr><td>WEBP</td><td>손실·무손실 둘 다</td><td>됨</td><td>웹사이트·블로그용 사진. 구글 발표 기준 같은 화질에서 JPG보다 25~34% 작고, 무손실은 PNG보다 약 26% 작습니다.</td></tr>
+<tr><td>HEIC</td><td>손실 압축(HEVC 기반)</td><td>규격상 가능</td><td>아이폰 기본 사진 형식. 이 도구에서는 읽지 않으니 「HEIC JPG 변환」을 쓰세요.</td></tr>
+</table></div>
+<h2>예시</h2>
+<div class="ex"><p><b>휴대폰 사진 4000×3000 JPG, 가로 최대 1920, JPG 80%</b></p><p>가로가 1920보다 넓으므로 1920×1440으로 줄입니다. 픽셀 수가 원본의 약 23%가 되어 용량도 크게 줄어듭니다.</p></div>
+<div class="ex"><p><b>화면 캡처 1080×2400 PNG, 비율 50%, PNG</b></p><p>540×1200이 됩니다. 글자가 많은 캡처는 PNG를 그대로 두면 글자 가장자리가 깨끗하게 남습니다.</p></div>
+<div class="ex"><p><b>투명 배경 로고 PNG를 JPG로</b></p><p>JPG는 투명을 담을 수 없어 투명한 부분이 흰색으로 채워집니다. 투명을 살리려면 PNG나 WEBP로 저장합니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>PNG로 저장하면 화질 설정이 무시되고, 사진은 원본보다 용량이 커질 수 있습니다. 사진 용량을 줄이려면 JPG나 WEBP를 고르세요.</li>
+<li>이미 압축된 JPG를 화질 90% 이상으로 다시 저장하면 용량이 오히려 늘 수 있습니다. 결과 옆 퍼센트가 플러스이면 화질을 낮추거나 크기를 줄입니다.</li>
+<li>움직이는 GIF는 첫 장면 한 장만 저장됩니다.</li>
+<li>브라우저가 WEBP 저장을 지원하지 않으면 「이 브라우저는 해당 형식 저장을 지원하지 않습니다」가 나옵니다. 최신 크롬, 엣지, 파이어폭스를 쓰세요.</li>
+<li>장수가 많거나 사진이 매우 크면 휴대폰에서는 느릴 수 있습니다. 수십 장은 PC가 빠릅니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>관공서, 채용 사이트, 학교 과제 제출처에 용량 제한이 있을 때</li>
+<li>블로그나 쇼핑몰 상세 페이지에 올릴 사진을 가볍게 만들 때</li>
+<li>이메일 첨부 한도에 걸려 사진 여러 장을 한꺼번에 줄여야 할 때</li>
+<li>사진을 올리기 전에 촬영 위치 정보를 지우고 싶을 때</li>
+</ul>
+<p class="src">기준: Google for Developers(WebP 압축 자료), Apple 지원(HEIF·HEVC 미디어), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>사진 용량을 1MB 아래로 줄이려면 어떻게 하나요?</summary><p>형식은 JPG, 화질 80%, 크기는 가로 최대 1920으로 두고 변환해 보세요. 그래도 크면 화질을 70%로 낮추거나 가로 최대를 1280으로 줄입니다. 결과 옆에 바뀐 용량이 바로 나옵니다.</p></details>
+<details><summary>PNG로 바꿨더니 용량이 더 커졌어요.</summary><p>PNG는 화질을 버리지 않는 무손실 형식이라 사진을 담으면 용량이 커집니다. 사진은 JPG나 WEBP로, 투명 배경이 필요한 그림만 PNG로 저장하세요.</p></details>
+<details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 변환은 모두 이 브라우저 안에서 이뤄지고 파일은 밖으로 나가지 않습니다. 변환한 파일에는 촬영 위치 같은 사진 정보도 남지 않습니다.</p></details>
+<details><summary>여러 장을 한 번에 바꿀 수 있나요?</summary><p>네. 여러 장을 넣고 한 번 변환한 뒤 「모두 ZIP으로 받기」를 누르면 압축 파일 하나로 받습니다. 이름이 같은 파일은 뒤에 번호를 붙여 구분합니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/" aria-current="page">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

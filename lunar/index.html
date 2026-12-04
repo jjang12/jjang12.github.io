@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="음력 양력 변환기 - 음력 생일 양력 날짜, 윤달, 간지·띠">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/lunar.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"음력 양력 변환기","url":"https://jjangtool.com/lunar/","description":"양력을 음력으로, 음력을 양력으로 바꿉니다. 윤달과 간지(육십갑자)·띠까지 보여 주고, 음력 생일이 앞으로 10년 동안 양력 며칠인지 한 번에 확인할 수 있습니다.","inLanguage":"ko-KR","applicationCategory":"UtilitiesApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"음력 양력 변환기","item":"https://jjangtool.com/lunar/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"음력 양력 변환기","url":"https://jjangtool.com/lunar/","description":"양력을 음력으로, 음력을 양력으로 바꿉니다. 윤달과 간지(육십갑자)·띠까지 보여 주고, 음력 생일이 앞으로 10년 동안 양력 며칠인지 한 번에 확인할 수 있습니다.","inLanguage":"ko-KR","applicationCategory":"UtilitiesApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"음력 양력 변환기","item":"https://jjangtool.com/lunar/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"음력 생일은 왜 해마다 양력 날짜가 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"음력 1년이 약 354일로 양력보다 11일쯤 짧기 때문입니다. 그래서 음력 생일은 해마다 양력으로 앞당겨지다가, 윤달이 든 해를 지나면 한 달쯤 뒤로 밀립니다."}},{"@type":"Question","name":"윤달에 태어났으면 생일은 언제 지내나요?","acceptedAnswer":{"@type":"Answer","text":"윤달은 몇 년에 한 번만 오고 같은 윤달은 더 드물어서, 보통 윤달이 없는 해에는 평달 같은 날에 생일을 지냅니다. 이 도구의 10년 표도 그렇게 보여 줍니다."}},{"@type":"Question","name":"한국 음력과 중국 음력은 같은가요?","acceptedAnswer":{"@type":"Answer","text":"대부분 같지만 기준 시각이 달라 초하루가 하루 갈리는 해가 있습니다. 2027년 설날은 한국이 양력 2월 7일, 중국이 2월 6일입니다."}},{"@type":"Question","name":"띠는 1월 1일에 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"이 도구는 음력 설날을 기준으로 띠와 연 간지를 표시합니다. 사주에서는 입춘(양력 2월 4일 무렵)을 기준으로 보므로 설과 입춘 사이에 태어났다면 띠가 다르게 나올 수 있습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -60,12 +60,55 @@
 <table class="kv" id="kv"></table>
 <h2 id="yearsTitle">음력 생일의 양력 날짜 (앞으로 10년)</h2>
 <div class="tbl-wrap"><table class="list" id="years"><thead><tr><th>연도</th><th>양력 날짜</th><th>요일</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>한국천문연구원 음양력 자료를 바탕으로 한 오픈소스 라이브러리 korean-lunar-calendar(MIT 라이선스)를 사용합니다. 양력 1000년 2월 13일 ~ 2050년 12월 31일 범위를 변환할 수 있습니다.</p>
-  <p>윤달은 음력에서 한 해에 한 번 같은 달이 두 번 오는 것으로, 몇 년에 한 번 생깁니다(예: 2025년 윤6월). 윤달 생일은 그해에 윤달이 없으면 보통 평달 같은 날로 지냅니다.</p>
-  <p>간지는 연·월·일의 육십갑자이고, 띠는 음력 설을 기준으로 바뀝니다. 사주처럼 입춘·절기를 기준으로 하는 연주·월주와는 다를 수 있습니다.</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>위에서 「양력 → 음력」이나 「음력 → 양력」을 고릅니다.</li>
+<li>양력은 날짜 칸에, 음력은 연도·월·일을 고르고 윤달이면 「윤달」에 표시합니다.</li>
+<li>바뀐 날짜와 요일, 간지(연·월·일), 띠가 바로 나옵니다.</li>
+<li>아래 표에서 같은 음력 날짜가 올해부터 10년 동안 양력 며칠인지 확인합니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>우리가 쓰는 음력은 달의 모양과 계절을 함께 맞추는 태음태양력입니다. 달과 해가 같은 방향에 놓이는 합삭이 든 날을 초하루로 삼고, 한 달은 29일(작은달) 또는 30일(큰달)입니다. 열두 달을 모아도 약 354일이라 양력보다 11일쯤 짧아서, 몇 년에 한 번 같은 달을 한 번 더 넣는 윤달로 계절과의 차이를 메웁니다.</p>
+<p>한국 음력은 한국 표준시(동경 135도) 기준으로 합삭 시각을 따집니다. 중국은 동경 120도 기준이라 합삭이 자정 가까이 일어나는 달에는 초하루가 하루 갈립니다. 실제로 2027년 설날은 한국이 양력 2월 7일, 중국이 2월 6일입니다. 이 도구는 한국천문연구원 음양력 자료를 바탕으로 만든 라이브러리를 쓰므로 한국 기준 날짜가 나옵니다.</p>
+<h2>윤달이 드는 해</h2>
+<div class="tbl"><table>
+<thead><tr><th>음력 연도</th><th>윤달</th><th>윤달 초하루 (양력)</th></tr></thead>
+<tbody>
+<tr><td>2023년</td><td>윤2월</td><td>2023년 3월 22일</td></tr>
+<tr><td>2025년</td><td>윤6월</td><td>2025년 7월 25일</td></tr>
+<tr><td>2028년</td><td>윤5월</td><td>2028년 6월 23일</td></tr>
+<tr><td>2031년</td><td>윤3월</td><td>2031년 4월 22일</td></tr>
+<tr><td>2033년</td><td>윤11월</td><td>2033년 12월 22일</td></tr>
+</tbody></table></div>
+<h2>예시</h2>
+<div class="ex"><p><b>예시 1. 양력 → 음력</b></p><p>양력 2026년 12월 4일(금)을 넣으면 음력 2026년 10월 26일이 나옵니다. 간지는 병오년 기해월 임자일, 띠는 말띠입니다.</p></div>
+<div class="ex"><p><b>예시 2. 음력 → 양력</b></p><p>음력 2026년 1월 1일(설날)을 넣으면 양력 2026년 2월 17일(화)입니다.</p></div>
+<div class="ex"><p><b>예시 3. 음력 생일의 양력 날짜</b></p><p>음력 3월 15일 생일은 양력으로 2027년 4월 21일, 2028년 4월 9일, 2029년 4월 28일, 2030년 4월 17일입니다. 해마다 11일쯤 앞당겨지다가 윤달이 든 해를 지나면 다시 뒤로 밀립니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>음력 30일이 생일인데 그해 그 달이 작은달(29일)이면, 10년 표에는 29일로 바꿔 「30일 없음 → 29일」이라고 적습니다. 예를 들어 음력 12월 30일은 2028년과 2030년에 없습니다.</li>
+<li>윤달 생일은 그해에 같은 윤달이 없으면 표에서 평달 같은 날로 보여 줍니다. 윤달은 같은 달이 다시 돌아오기까지 수십 년이 걸리기도 합니다.</li>
+<li>간지와 띠는 음력 설을 기준으로 바뀝니다. 사주처럼 입춘·절기를 기준으로 하는 연주·월주와는 다를 수 있습니다.</li>
+<li>변환 범위는 양력 1000년 2월 13일부터 2050년 12월 31일까지입니다.</li>
+<li>입력한 날짜는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 공식 날짜가 꼭 필요하면 한국천문연구원 천문우주지식정보의 음양력 자료와 함께 확인합니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>음력 생일이 올해 양력 며칠인지 달력에 적어 둘 때</li>
+<li>음력으로 지내는 제사(기일) 날짜를 해마다 확인할 때</li>
+<li>옛 서류에 음력으로 적힌 생년월일을 양력으로 바꿀 때</li>
+<li>설날·추석·정월대보름처럼 음력 명절의 양력 날짜를 볼 때</li>
+</ul>
+<p class="src">기준: 한국천문연구원 천문우주지식정보 음양력 자료·월력요항, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>음력 생일은 왜 해마다 양력 날짜가 바뀌나요?</summary><p>음력 1년이 약 354일로 양력보다 11일쯤 짧기 때문입니다. 그래서 음력 생일은 해마다 양력으로 앞당겨지다가, 윤달이 든 해를 지나면 한 달쯤 뒤로 밀립니다.</p></details>
+<details><summary>윤달에 태어났으면 생일은 언제 지내나요?</summary><p>윤달은 몇 년에 한 번만 오고 같은 윤달은 더 드물어서, 보통 윤달이 없는 해에는 평달 같은 날에 생일을 지냅니다. 이 도구의 10년 표도 그렇게 보여 줍니다.</p></details>
+<details><summary>한국 음력과 중국 음력은 같은가요?</summary><p>대부분 같지만 기준 시각이 달라 초하루가 하루 갈리는 해가 있습니다. 2027년 설날은 한국이 양력 2월 7일, 중국이 2월 6일입니다.</p></details>
+<details><summary>띠는 1월 1일에 바뀌나요?</summary><p>이 도구는 음력 설날을 기준으로 띠와 연 간지를 표시합니다. 사주에서는 입춘(양력 2월 4일 무렵)을 기준으로 보므로 설과 입춘 사이에 태어났다면 띠가 다르게 나올 수 있습니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/" aria-current="page">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="코인 선물 청산가 계산기 - 롱·숏 격리 마진, 펀딩비 계산">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/liquidation.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"청산가·펀딩비 계산기","url":"https://jjangtool.com/liquidation/","description":"진입가, 레버리지, 유지증거금률로 USDT 무기한 선물 격리 마진 롱·숏 청산가를 계산하고, 펀딩비율로 회당·일·월 펀딩 비용을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"청산가·펀딩비 계산기","item":"https://jjangtool.com/liquidation/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"청산가·펀딩비 계산기","url":"https://jjangtool.com/liquidation/","description":"진입가, 레버리지, 유지증거금률로 USDT 무기한 선물 격리 마진 롱·숏 청산가를 계산하고, 펀딩비율로 회당·일·월 펀딩 비용을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"청산가·펀딩비 계산기","item":"https://jjangtool.com/liquidation/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"레버리지 10배면 몇 % 떨어질 때 청산되나요?","acceptedAnswer":{"@type":"Answer","text":"격리 마진, 유지증거금률 0.5% 기준으로 롱은 약 9.55% 하락, 숏은 약 9.45% 상승에서 청산됩니다. 수수료를 빼면 실제로는 조금 더 일찍 청산됩니다."}},{"@type":"Question","name":"펀딩비는 언제 빠져나가나요?","acceptedAnswer":{"@type":"Answer","text":"정산 시각에 포지션을 들고 있을 때만 주고받습니다. 많은 종목이 8시간마다 정산하지만 4시간, 1시간마다 정산하는 종목도 있어 거래소의 종목 정보를 확인해야 합니다."}},{"@type":"Question","name":"펀딩비가 마이너스면 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"선물 가격이 현물보다 낮다는 신호로, 숏 포지션이 롱 포지션에게 펀딩비를 냅니다. 이때 롱은 펀딩비를 받습니다."}},{"@type":"Question","name":"격리와 교차 중 무엇이 청산가가 더 먼가요?","acceptedAnswer":{"@type":"Answer","text":"교차 마진은 지갑 잔고 전체가 버팀목이 되어 청산가가 더 멀어집니다. 대신 청산되면 잔고 전체를 잃을 수 있어 손실 범위는 격리가 더 좁습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -54,12 +54,55 @@
   <div class="field"><label for="per">하루 정산 횟수</label><select id="per"><option value="3">3회 (8시간마다)</option><option value="6">6회 (4시간마다)</option><option value="24">24회 (1시간마다)</option></select></div>
 </div>
 <table class="kv" id="ftbl"></table>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>청산가 = 롱: 진입가 × (1 - 1/레버리지) ÷ (1 - 유지증거금률), 숏: 진입가 × (1 + 1/레버리지) ÷ (1 + 유지증거금률). 수수료와 거래소의 구간별 유지증거금 차감액은 반영하지 않았으므로 실제 청산가는 이보다 조금 더 진입가에 가깝습니다.</p>
-  <p>유지증거금률은 거래소·종목·포지션 크기마다 다릅니다(BTC 소액 기준 대략 0.4~0.5%). 교차 마진은 지갑 잔고 전체가 증거금이 되므로 이 계산과 다릅니다.</p>
-  <p>펀딩비율이 양수면 롱이 숏에게 내고, 음수면 숏이 롱에게 냅니다. 비율은 매 정산마다 바뀌므로 일·월 금액은 현재 비율이 유지된다고 가정한 값입니다.</p>
-</div>
+<section class="guide">
+<p>이 계산기는 손실 위험을 미리 숫자로 확인하는 도구입니다. 특정 종목이나 거래소, 레버리지 사용을 권하는 것이 아니며 투자 판단과 결과의 책임은 본인에게 있습니다.</p>
+<h2>계산 방법</h2>
+<p>격리 마진에서는 포지션에 넣은 증거금만 잃을 수 있습니다. 레버리지가 L배면 진입할 때 넣는 증거금은 포지션 크기의 1/L입니다. 가격이 불리하게 움직여 남은 증거금이 유지증거금(포지션 가치 × 유지증거금률)까지 줄어들면 거래소가 포지션을 강제로 정리합니다. 이 지점이 청산가입니다.</p>
+<div class="formula">롱 청산가 = 진입가 × (1 − 1/레버리지) ÷ (1 − 유지증거금률)<br>숏 청산가 = 진입가 × (1 + 1/레버리지) ÷ (1 + 유지증거금률)</div>
+<div class="formula">펀딩비 1회 = 포지션 크기(레버리지 포함) × 펀딩비율<br>연 환산 비율 = 펀딩비율 × 하루 정산 횟수 × 365</div>
+<ol>
+<li>롱인지 숏인지 고르고 진입가, 레버리지, 유지증거금률을 넣습니다.</li>
+<li>위 공식으로 청산가와 진입가 대비 몇 % 움직이면 청산되는지 보여 줍니다.</li>
+<li>펀딩비는 포지션 크기와 현재 펀딩비율, 하루 정산 횟수로 1회, 하루, 7일, 30일 금액을 냅니다. 롱이고 비율이 양수면 내는 돈, 음수면 받는 돈으로 표시하고 숏은 반대입니다.</li>
+</ol>
+<h2>레버리지별 청산 거리</h2>
+<p>유지증거금률 0.5%, 진입가 60,000 USDT 기준입니다. 레버리지가 두 배가 되면 버틸 수 있는 가격 폭은 거의 절반으로 줄어듭니다.</p>
+<div class="tbl"><table>
+<tr><th>레버리지</th><th>롱 청산가</th><th>롱 청산까지</th><th>숏 청산가</th><th>숏 청산까지</th></tr>
+<tr><td>2배</td><td>30,150.75</td><td>−49.75%</td><td>89,552.24</td><td>+49.25%</td></tr>
+<tr><td>5배</td><td>48,241.21</td><td>−19.60%</td><td>71,641.79</td><td>+19.40%</td></tr>
+<tr><td>10배</td><td>54,271.36</td><td>−9.55%</td><td>65,671.64</td><td>+9.45%</td></tr>
+<tr><td>20배</td><td>57,286.43</td><td>−4.52%</td><td>62,686.57</td><td>+4.48%</td></tr>
+<tr><td>50배</td><td>59,095.48</td><td>−1.51%</td><td>60,895.52</td><td>+1.49%</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>60,000 USDT에 10배 롱, 유지증거금률 0.5%</b></p><p>60,000 × (1 − 0.1) = 54,000을 0.995로 나누면 54,271.36입니다. 진입가보다 9.55% 떨어지면 청산됩니다.</p></div>
+<div class="ex"><p><b>같은 조건의 10배 숏</b></p><p>60,000 × 1.1 = 66,000을 1.005로 나누면 65,671.64입니다. 9.45% 오르면 청산됩니다.</p></div>
+<div class="ex"><p><b>포지션 10,000 USDT, 펀딩비율 0.01%, 8시간마다 정산</b></p><p>1회 10,000 × 0.0001 = 1 USDT, 하루 3회면 3 USDT, 30일이면 90 USDT입니다. 연 환산 비율은 0.01% × 3 × 365 = 10.95%입니다. 증거금 1,000 USDT(10배)로 보면 한 달에 증거금의 9%가 펀딩비로 나가는 셈입니다.</p></div>
+<h2>용어 풀이</h2>
+<ul>
+<li><b>격리 마진</b>: 포지션마다 증거금을 따로 두는 방식입니다. 청산되면 그 포지션의 증거금만 잃습니다.</li>
+<li><b>교차 마진</b>: 선물 지갑 잔고 전체를 증거금으로 씁니다. 청산가가 더 멀어지지만, 청산되면 잔고 전체를 잃을 수 있어 이 계산과 다릅니다.</li>
+<li><b>유지증거금률</b>: 포지션을 유지하는 데 필요한 최소 증거금 비율입니다. 거래소, 종목, 포지션 크기 구간마다 다르고 큰 포지션일수록 높아집니다.</li>
+<li><b>펀딩비</b>: 만기가 없는 무기한 선물 가격을 현물 가격에 가깝게 붙잡아 두려고 롱과 숏이 서로 주고받는 돈입니다. 거래소에 내는 수수료가 아닙니다.</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>실제 청산은 마지막 체결가가 아니라 거래소가 정한 표시 가격(마크 가격)으로 판단하는 경우가 많습니다. 급변할 때 차트에 보이는 가격과 청산 시점이 다를 수 있습니다.</li>
+<li>진입 수수료, 청산 수수료, 구간별 유지증거금 차감액은 넣지 않았습니다. 실제 청산가는 계산값보다 진입가에 조금 더 가깝습니다.</li>
+<li>펀딩비율은 정산 때마다 바뀌고, 하루 정산 횟수도 종목마다 다릅니다. 일, 월 금액은 지금 비율이 그대로 이어진다는 가정입니다.</li>
+<li>레버리지 1배 롱은 가격이 0이 되기 전에는 청산되지 않습니다.</li>
+<li>가상자산은 원금 보장이 없고 가격 변동이 매우 큽니다. 해외 거래소는 국내 법에 따른 이용자 보호를 받기 어려울 수 있습니다.</li>
+</ul>
+<p class="src">기준: 주요 가상자산 거래소의 USDT 무기한 선물 증거금·펀딩비 산정 규칙(공개 안내 문서)을 단순화한 공식, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>레버리지 10배면 몇 % 떨어질 때 청산되나요?</summary><p>격리 마진, 유지증거금률 0.5% 기준으로 롱은 약 9.55% 하락, 숏은 약 9.45% 상승에서 청산됩니다. 수수료를 빼면 실제로는 조금 더 일찍 청산됩니다.</p></details>
+<details><summary>펀딩비는 언제 빠져나가나요?</summary><p>정산 시각에 포지션을 들고 있을 때만 주고받습니다. 많은 종목이 8시간마다 정산하지만 4시간, 1시간마다 정산하는 종목도 있어 거래소의 종목 정보를 확인해야 합니다.</p></details>
+<details><summary>펀딩비가 마이너스면 무슨 뜻인가요?</summary><p>선물 가격이 현물보다 낮다는 신호로, 숏 포지션이 롱 포지션에게 펀딩비를 냅니다. 이때 롱은 펀딩비를 받습니다.</p></details>
+<details><summary>격리와 교차 중 무엇이 청산가가 더 먼가요?</summary><p>교차 마진은 지갑 잔고 전체가 버팀목이 되어 청산가가 더 멀어집니다. 대신 청산되면 잔고 전체를 잃을 수 있어 손실 범위는 격리가 더 좁습니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/" aria-current="page">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

@@ -37,7 +37,7 @@ progress{width:100%; height:8px; margin-top:10px}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PDF JPG 변환 - PDF를 이미지(JPG·PNG)로, 페이지별 저장·ZIP">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/pdf2img.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PDF JPG 변환","url":"https://jjangtool.com/pdf2img/","description":"PDF 파일을 페이지마다 JPG나 PNG 이미지로 바꿉니다. 해상도와 페이지 범위를 고르고, 한 장씩 또는 ZIP으로 한 번에 받을 수 있습니다. 파일은 서버로 올라가지 않습니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"PDF JPG 변환","item":"https://jjangtool.com/pdf2img/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PDF JPG 변환","url":"https://jjangtool.com/pdf2img/","description":"PDF 파일을 페이지마다 JPG나 PNG 이미지로 바꿉니다. 해상도와 페이지 범위를 고르고, 한 장씩 또는 ZIP으로 한 번에 받을 수 있습니다. 파일은 서버로 올라가지 않습니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"PDF JPG 변환","item":"https://jjangtool.com/pdf2img/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDF 한 페이지만 JPG로 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 페이지 칸에 쪽 번호 하나(예: 3)를 적으면 그 쪽만 바꿉니다. 「1-3, 5」처럼 범위와 쉼표를 섞어 쓸 수도 있습니다."}},{"@type":"Question","name":"바꾼 이미지의 글자가 흐려요.","acceptedAnswer":{"@type":"Answer","text":"해상도를 200dpi나 300dpi로 올리고 형식을 PNG로 바꿔 보세요. 글자가 많은 문서는 PNG가 가장자리를 깨끗하게 남깁니다. 스캔 문서는 원본 이상으로 선명해지지 않습니다."}},{"@type":"Question","name":"비밀번호가 걸린 PDF도 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"열람 비밀번호를 알고 있다면 됩니다. 변환할 때 입력 창이 뜨고, 맞는 비밀번호를 넣으면 이어서 바뀝니다. 비밀번호를 모르는 파일은 열 수 없습니다."}},{"@type":"Question","name":"PDF 파일이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 변환은 이 브라우저 안에서만 합니다. 글꼴이 빠진 문서일 때 글꼴 자료만 공개 서버에서 받아 오고, 문서 내용은 보내지 않습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus">
@@ -54,11 +54,52 @@ progress{width:100%; height:8px; margin-top:10px}
 <p class="note" id="status"></p>
 <progress id="prog" value="0" max="1" hidden></progress>
 <div class="pages" id="pages"></div>
-<h2>사용 안내</h2>
-<div class="note">
-  <p>PDF 표시는 Mozilla의 오픈소스 pdf.js(Apache-2.0)로 합니다. 글꼴이 PDF 안에 들어 있지 않은 문서는 한글 글꼴 정보를 처음 한 번 불러옵니다(파일은 전송되지 않음).</p>
-  <p>해상도가 높을수록 선명하지만 변환이 느리고 용량이 커집니다. 문서를 휴대폰으로 보내거나 블로그에 올리려면 150dpi JPG, 인쇄하려면 300dpi를 권합니다. 너무 큰 페이지는 긴 변 6,000픽셀로 줄입니다.</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>PDF 파일 하나를 끌어다 놓거나 눌러서 고릅니다.</li>
+<li>이미지 형식을 JPG나 PNG로 고르고, 해상도를 96·150·200·300dpi 가운데 하나로 고릅니다. 기본값은 150dpi입니다.</li>
+<li>바꿀 페이지를 적습니다. 비우면 전체, 「1-3, 5」처럼 쓰면 1·2·3·5쪽만 바꿉니다.</li>
+<li>「이미지로 바꾸기」를 누르면 페이지마다 미리보기가 나옵니다. 한 장씩 「받기」를 누르거나 「전체 ZIP 받기」로 한 번에 받습니다.</li>
+<li>비밀번호가 걸린 PDF는 비밀번호 입력 창이 뜹니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>PDF는 크기를 1/72인치 단위(pt)로 적습니다. 이 도구는 Mozilla의 오픈소스 pdf.js(Apache-2.0)로 페이지를 그리고, 고른 해상도에 맞춰 아래 식으로 픽셀 크기를 정합니다. 투명한 부분은 흰 바탕으로 채우고, JPG는 화질 92%로 저장합니다.</p>
+<div class="formula">이미지 픽셀 = 페이지 크기(pt) × 해상도(dpi) ÷ 72</div>
+<div class="tbl"><table>
+<tr><th>해상도</th><th>A4 한 쪽 크기</th><th>알맞은 용도</th></tr>
+<tr><td>96dpi</td><td>793×1122 픽셀</td><td>화면으로 훑어보기, 메신저 미리보기</td></tr>
+<tr><td>150dpi</td><td>1240×1753 픽셀</td><td>휴대폰으로 보내기, 블로그·게시판 올리기</td></tr>
+<tr><td>200dpi</td><td>1653×2338 픽셀</td><td>작은 글씨까지 또렷하게 볼 때</td></tr>
+<tr><td>300dpi</td><td>2480×3507 픽셀</td><td>인쇄용</td></tr>
+</table></div>
+<p>JPG는 용량이 작아 사진이 많은 문서에 맞고, PNG는 글자와 선 가장자리가 깨끗하지만 용량이 큽니다. 아주 큰 페이지는 긴 변이 6,000픽셀을 넘지 않게 자동으로 줄입니다.</p>
+<p>PDF 파일은 서버로 보내지 않고 이 브라우저 안에서만 그립니다. 다만 글꼴이 PDF 안에 들어 있지 않은 문서는 한글 글꼴 정보(CMap)와 표준 글꼴 자료를 공개 배포 서버(cdn.jsdelivr.net)에서 필요할 때 한 번 받아 옵니다. 이때도 문서 내용은 전송되지 않습니다.</p>
+<h2>예시</h2>
+<div class="ex"><p><b>A4 10쪽 보고서, 150dpi JPG, 페이지 비움</b></p><p>10장 모두 1240×1753 픽셀 JPG로 바뀌고, 파일 이름은 보고서_01.jpg부터 보고서_10.jpg까지 붙습니다.</p></div>
+<div class="ex"><p><b>같은 파일, 300dpi PNG, 페이지 「2, 5-6」</b></p><p>2·5·6쪽 세 장만 2480×3507 픽셀 PNG로 만듭니다. 픽셀 수가 150dpi의 4배라 용량과 시간이 크게 늘어납니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>한 번에 PDF 한 개만 바꿉니다. 여러 파일은 하나씩 처리하세요.</li>
+<li>페이지 범위에서 없는 쪽 번호는 건너뛰고, 「5-3」처럼 거꾸로 써도 3~5쪽으로 처리합니다.</li>
+<li>스캔한 PDF는 원래 스캔 해상도보다 높게 바꿔도 더 선명해지지 않습니다.</li>
+<li>300dpi로 수십 쪽을 바꾸면 휴대폰에서는 메모리가 부족할 수 있습니다. 필요한 쪽만 고르거나 PC를 쓰세요.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>PDF를 받지 않는 사이트에 서류를 이미지로 올려야 할 때</li>
+<li>보고서 한 쪽을 메신저나 블로그에 그림으로 붙일 때</li>
+<li>발표 자료 PDF를 슬라이드 이미지로 나눠 쓸 때</li>
+</ul>
+<p class="src">기준: ISO 32000(PDF 규격, 단위 1/72인치), ISO 216(A4 용지 크기), Mozilla pdf.js, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>PDF 한 페이지만 JPG로 바꿀 수 있나요?</summary><p>네. 페이지 칸에 쪽 번호 하나(예: 3)를 적으면 그 쪽만 바꿉니다. 「1-3, 5」처럼 범위와 쉼표를 섞어 쓸 수도 있습니다.</p></details>
+<details><summary>바꾼 이미지의 글자가 흐려요.</summary><p>해상도를 200dpi나 300dpi로 올리고 형식을 PNG로 바꿔 보세요. 글자가 많은 문서는 PNG가 가장자리를 깨끗하게 남깁니다. 스캔 문서는 원본 이상으로 선명해지지 않습니다.</p></details>
+<details><summary>비밀번호가 걸린 PDF도 바꿀 수 있나요?</summary><p>열람 비밀번호를 알고 있다면 됩니다. 변환할 때 입력 창이 뜨고, 맞는 비밀번호를 넣으면 이어서 바뀝니다. 비밀번호를 모르는 파일은 열 수 없습니다.</p></details>
+<details><summary>PDF 파일이 서버로 올라가나요?</summary><p>아니요. 변환은 이 브라우저 안에서만 합니다. 글꼴이 빠진 문서일 때 글꼴 자료만 공개 서버에서 받아 오고, 문서 내용은 보내지 않습니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/" aria-current="page">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

@@ -42,7 +42,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="룰렛 돌리기 - 돌림판 만들기, 점심 메뉴·벌칙·당첨자 랜덤 룰렛">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/roulette.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"룰렛 돌리기 · 돌림판","url":"https://jjangtool.com/roulette/","description":"항목을 적으면 바로 돌림판이 만들어지는 무료 온라인 룰렛입니다. 점심 메뉴 정하기, 벌칙·당첨자 뽑기, 순서 정하기에 쓰세요. 당첨 항목 빼고 계속 돌리기와 결과 복사도 됩니다.","inLanguage":"ko-KR","applicationCategory":"GameApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"룰렛 돌리기 · 돌림판","item":"https://jjangtool.com/roulette/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"결과가 공정한가요?","acceptedAnswer":{"@type":"Answer","text":"각 항목이 나올 확률은 똑같습니다. 결과는 돌리기 전에 브라우저의 암호용 난수(crypto.getRandomValues)로 정하고, 돌림판은 그 결과에 맞춰 멈춥니다."}},{"@type":"Question","name":"항목은 몇 개까지 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2개부터 40개까지입니다. 같은 항목을 여러 줄 넣으면 그만큼 나올 확률이 커집니다(예: 「꽝」 5줄 + 「당첨」 1줄)."}},{"@type":"Question","name":"당첨된 사람은 빼고 계속 뽑을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"「나온 항목은 빼고 계속 돌리기」를 켜면 결과가 나올 때마다 목록에서 빠집니다. 순서 정하기나 여러 명 뽑기에 쓰면 됩니다."}},{"@type":"Question","name":"입력한 항목이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 계산은 이 기기 브라우저 안에서만 하고 어디에도 보내지 않습니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"룰렛 돌리기 · 돌림판","url":"https://jjangtool.com/roulette/","description":"항목을 적으면 바로 돌림판이 만들어지는 무료 온라인 룰렛입니다. 점심 메뉴 정하기, 벌칙·당첨자 뽑기, 순서 정하기에 쓰세요. 당첨 항목 빼고 계속 돌리기와 결과 복사도 됩니다.","inLanguage":"ko-KR","applicationCategory":"GameApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"룰렛 돌리기 · 돌림판","item":"https://jjangtool.com/roulette/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"결과가 공정한가요?","acceptedAnswer":{"@type":"Answer","text":"각 항목이 나올 확률은 똑같습니다. 결과는 돌리기 전에 브라우저의 암호용 난수(crypto.getRandomValues)로 정하고, 돌림판은 그 결과에 맞춰 멈춥니다."}},{"@type":"Question","name":"항목은 몇 개까지 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2개부터 40개까지입니다. 같은 항목을 여러 줄 넣으면 그만큼 나올 확률이 커집니다(예: 「꽝」 5줄 + 「당첨」 1줄)."}},{"@type":"Question","name":"당첨된 사람은 빼고 계속 뽑을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"「나온 항목은 빼고 계속 돌리기」를 켜면 결과가 나올 때마다 목록에서 빠집니다. 순서 정하기나 여러 명 뽑기에 쓰면 됩니다."}},{"@type":"Question","name":"입력한 항목이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 계산은 이 기기 브라우저 안에서만 하고 어디에도 보내지 않습니다."}},{"@type":"Question","name":"같은 항목이 연달아 나오는 건 오류인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 돌릴 때마다 모든 항목 가운데서 새로 뽑기 때문에 같은 항목이 연속으로 나올 수 있습니다. 한 번 나온 항목을 빼고 싶으면 「나온 항목은 빼고 계속 돌리기」를 켜세요."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -76,12 +76,53 @@
     <ol class="hist" id="hist"></ol>
   </div>
 </div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>오른쪽 칸에 항목을 한 줄에 하나씩 적거나 쉼표로 나눠 적습니다. 적는 즉시 돌림판이 다시 그려지고, 항목 수가 함께 표시됩니다.</li>
+<li>점심 메뉴, 당첨 1개, 벌칙, 숫자 1~6, 예/아니오 버튼을 누르면 자주 쓰는 목록이 바로 채워집니다. 이때 지난 결과 기록은 지워집니다.</li>
+<li>「돌리기」나 가운데 GO를 누르면 돌림판이 약 4초 동안 돌다가 멈추고, 위쪽 바늘이 가리키는 항목이 결과로 나옵니다.</li>
+<li>결과는 아래 목록에 차례로 쌓이고, 「결과 복사」로 번호를 붙인 목록을 복사할 수 있습니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>이 룰렛은 결과를 먼저 정하고 돌림판을 그 결과에 맞춰 멈추게 합니다. 버튼을 누르는 순간 브라우저의 암호용 난수(crypto.getRandomValues)로 항목 번호 하나를 고르고, 돌림판은 여섯 바퀴 이상 돈 뒤 그 칸에 멈춥니다. 그래서 돌리는 속도나 누르는 타이밍은 결과에 영향을 주지 않습니다.</p>
+<p>멈추는 위치는 고른 칸의 한가운데에서 양옆으로 칸 너비의 35% 안쪽에서 조금씩 달라집니다. 바늘이 칸 경계선에 걸쳐 결과가 애매해지는 일이 없습니다.</p>
+<p>각 칸의 크기는 모두 같고, 항목마다 나올 확률도 같습니다. 항목이 n개면 하나가 나올 확률은 1/n입니다. 확률을 다르게 하고 싶으면 같은 항목을 여러 줄 적습니다.</p>
+<div class="tbl"><table>
+<tr><th>입력한 항목</th><th>항목 하나가 나올 확률</th></tr>
+<tr><td>예, 아니오</td><td>각 50%</td></tr>
+<tr><td>숫자 1~6</td><td>각 약 16.7%(주사위와 같음)</td></tr>
+<tr><td>점심 메뉴 8개</td><td>각 12.5%</td></tr>
+<tr><td>당첨 1줄 + 꽝 5줄</td><td>당첨 약 16.7%, 꽝 약 83.3%</td></tr>
+<tr><td>당첨 2줄 + 꽝 8줄</td><td>당첨 20%, 꽝 80%</td></tr>
+</table></div>
+<h2>나온 항목 빼고 돌리기</h2>
+<p>「나온 항목은 빼고 계속 돌리기」를 켜면 결과가 나올 때마다 그 항목이 목록에서 빠지고 돌림판이 다시 그려집니다. 5명의 이름을 넣고 네 번 돌리면 발표 순서 5개가 모두 정해집니다. 매번 남은 항목 가운데서 같은 확률로 뽑으므로, 이렇게 정한 순서는 모든 순서가 같은 확률로 나옵니다. 같은 이름이 두 줄 있으면 나온 줄 하나만 빠집니다.</p>
+<h2>주의할 점</h2>
+<ul>
+<li>항목은 40개까지 돌림판에 올라갑니다. 41번째 줄부터는 무시됩니다.</li>
+<li>항목 이름이 길면 돌림판에서는 뒷부분이 「…」로 줄어 보이지만, 결과에는 전체 이름이 나옵니다.</li>
+<li>바로 앞과 같은 항목이 다시 나올 수 있습니다. 매번 새로 뽑기 때문에 항목 8개면 직전 결과가 또 나올 확률이 12.5%입니다.</li>
+<li>돌아가는 동안에는 항목을 고쳐도 돌림판에 반영되지 않습니다. 멈춘 뒤에 고치세요.</li>
+<li>입력한 항목과 결과는 저장되지 않아 새로고침하면 처음 목록으로 돌아갑니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>점심이나 야식 메뉴를 못 고를 때</li>
+<li>모임에서 벌칙이나 당번을 정할 때</li>
+<li>방송이나 수업에서 화면을 함께 보며 추첨할 때</li>
+<li>예, 아니오로 가볍게 결정을 맡기고 싶을 때</li>
+</ul>
+<p>명단에서 여러 명을 한 번에 뽑거나 팀을 나누려면 <a href="/lots/">제비뽑기</a>가 더 빠릅니다.</p>
+<p class="src">기준: W3C Web Cryptography API(getRandomValues) 명세, 이 페이지의 룰렛 코드, 2026년 12월 확인</p>
+</section>
 <section class="faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>결과가 공정한가요?</summary><p>각 항목이 나올 확률은 똑같습니다. 결과는 돌리기 전에 브라우저의 암호용 난수(crypto.getRandomValues)로 정하고, 돌림판은 그 결과에 맞춰 멈춥니다.</p></details>
 <details><summary>항목은 몇 개까지 넣을 수 있나요?</summary><p>2개부터 40개까지입니다. 같은 항목을 여러 줄 넣으면 그만큼 나올 확률이 커집니다(예: 「꽝」 5줄 + 「당첨」 1줄).</p></details>
 <details><summary>당첨된 사람은 빼고 계속 뽑을 수 있나요?</summary><p>「나온 항목은 빼고 계속 돌리기」를 켜면 결과가 나올 때마다 목록에서 빠집니다. 순서 정하기나 여러 명 뽑기에 쓰면 됩니다.</p></details>
 <details><summary>입력한 항목이 저장되나요?</summary><p>아니요. 모든 계산은 이 기기 브라우저 안에서만 하고 어디에도 보내지 않습니다.</p></details>
+<details><summary>같은 항목이 연달아 나오는 건 오류인가요?</summary><p>아닙니다. 돌릴 때마다 모든 항목 가운데서 새로 뽑기 때문에 같은 항목이 연속으로 나올 수 있습니다. 한 번 나온 항목을 빼고 싶으면 「나온 항목은 빼고 계속 돌리기」를 켜세요.</p></details>
 </section>
 </main>
 <!-- seo:nav -->

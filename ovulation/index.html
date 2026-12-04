@@ -43,7 +43,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="배란일 계산기 - 가임기, 다음 생리 예정일, 출산 예정일">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/ovulation.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"배란일 계산기","url":"https://jjangtool.com/ovulation/","description":"마지막 생리 시작일과 평균 생리 주기를 넣으면 배란 예정일과 가임기, 다음 생리 예정일을 달력으로 보여 주고 6개월치 일정과 출산 예정일(임신 시)도 계산합니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"배란일 계산기","item":"https://jjangtool.com/ovulation/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"배란일 계산기","url":"https://jjangtool.com/ovulation/","description":"마지막 생리 시작일과 평균 생리 주기를 넣으면 배란 예정일과 가임기, 다음 생리 예정일을 달력으로 보여 주고 6개월치 일정과 출산 예정일(임신 시)도 계산합니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"배란일 계산기","item":"https://jjangtool.com/ovulation/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"배란일은 생리 시작 후 14일째 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"주기가 28일일 때만 그렇습니다. 배란은 다음 생리 약 14일 전에 일어나므로 주기가 32일이면 생리 시작 후 19일째쯤, 24일이면 11일째쯤입니다."}},{"@type":"Question","name":"배란일에만 임신이 되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 정자가 며칠 살 수 있어 배란 5일 전부터 배란 다음 날까지 임신 가능성이 있고, 배란 직전 2~3일이 가장 높습니다."}},{"@type":"Question","name":"배란 테스트기는 언제부터 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"계산한 가임기 시작 무렵부터 하루 한두 번 같은 시간에 쓰는 것이 일반적입니다. 양성이 나오면 보통 하루이틀 안에 배란이 일어납니다."}},{"@type":"Question","name":"생리 주기가 불규칙하면 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"최근 3~6번 주기의 평균을 넣되, 가장 짧은 주기와 긴 주기로도 각각 계산해 범위를 넓게 보세요. 주기 평균은 생리주기 계산기에서 날짜를 넣어 구할 수 있습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -62,12 +62,53 @@
 <div class="cals" id="cals"></div>
 <h2>앞으로 6번의 주기</h2>
 <div class="tbl-wrap"><table class="list" id="list"><thead><tr><th>생리 시작 (예정)</th><th>가임기</th><th>배란 예정일</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>배란은 보통 다음 생리 시작 약 14일 전에 일어난다는 기준으로 계산합니다(배란 예정일 = 다음 생리 예정일 − 14일). 정자는 몸속에서 길게는 5일, 난자는 약 하루 살기 때문에 <b>가임기는 배란 예정일 5일 전부터 다음 날까지</b>로 표시했습니다.</p>
-  <p><b>출산 예정일</b>은 네겔레 법칙(마지막 생리 시작일 + 280일)으로 계산하며, 주기가 28일보다 길거나 짧으면 그만큼 더하거나 뺍니다. 실제 예정일은 초음파 검사로 정해집니다.</p>
-  <p>주기가 불규칙하거나 스트레스·질환·약 복용이 있으면 배란일이 달라집니다. 이 계산은 참고용이며 피임 방법으로 쓰면 안 됩니다. 임신 계획이나 생리 불순은 산부인과 전문의와 상담하세요.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>배란 뒤 다음 생리가 시작되기까지의 기간(황체기)은 사람마다 비교적 일정해서 보통 14일 안팎입니다. 그래서 이 계산기는 생리 시작일이 아니라 다음 생리 예정일에서 거꾸로 셉니다.</p>
+<div class="formula">다음 생리 예정일 = 마지막 생리 시작일 + 평균 주기<br>배란 예정일 = 다음 생리 예정일 − 14일<br>가임기 = 배란 예정일 5일 전 ~ 배란 예정일 다음 날<br>출산 예정일 = 마지막 생리 시작일 + 280일 + (평균 주기 − 28일)</div>
+<ol>
+<li>마지막 생리 시작일과 평균 주기(20~45일), 생리 기간(1~10일)을 넣습니다. 범위를 벗어난 값은 가장 가까운 끝값으로 바꿔 계산합니다.</li>
+<li>주기를 이어 붙여 8번의 주기를 만들고, 오늘 이후로 처음 끝나는 가임기를 「이번 배란 예정일」로 보여 줍니다.</li>
+<li>달력에는 지금 주기가 시작된 달부터 3개월에 생리 예정, 가임기, 배란 예정일을 색으로 표시하고, 아래 표에 앞으로 6번의 주기를 정리합니다.</li>
+</ol>
+<p>가임기를 배란 전 5일부터 잡는 까닭은 정자가 몸속에서 길게는 5일쯤 살 수 있기 때문입니다. 난자는 배란 뒤 하루 안팎만 수정할 수 있어 배란 다음 날까지만 포함했습니다.</p>
+<h2>주기별 배란일 기준표</h2>
+<div class="tbl"><table>
+<tr><th>평균 주기</th><th>배란 예정 (생리 시작일을 1일째로)</th><th>가임기</th></tr>
+<tr><td>24일</td><td>11일째</td><td>6~12일째</td></tr>
+<tr><td>28일</td><td>15일째</td><td>10~16일째</td></tr>
+<tr><td>30일</td><td>17일째</td><td>12~18일째</td></tr>
+<tr><td>32일</td><td>19일째</td><td>14~20일째</td></tr>
+<tr><td>35일</td><td>22일째</td><td>17~23일째</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>마지막 생리 시작 2026년 12월 1일, 주기 28일</b></p><p>다음 생리 예정일은 12월 29일, 그 14일 전인 12월 15일이 배란 예정일입니다. 가임기는 12월 10일부터 12월 16일까지입니다. 이번 주기에 임신했다면 출산 예정일은 12월 1일 + 280일인 2027년 9월 7일입니다.</p></div>
+<div class="ex"><p><b>같은 날 시작, 주기 32일</b></p><p>다음 생리 예정일은 2027년 1월 2일, 배란 예정일은 12월 19일, 가임기는 12월 14일부터 20일까지입니다. 주기가 28일보다 4일 길어 출산 예정일도 4일 늦은 2027년 9월 11일로 계산됩니다.</p></div>
+<h2>배란 신호 알아 두기</h2>
+<ul>
+<li>배란 무렵에는 맑고 잘 늘어나는 질 분비물이 늘어나는 경우가 많습니다.</li>
+<li>아침에 일어나자마자 잰 기초체온이 배란 뒤 0.3~0.5도쯤 올라 다음 생리 전까지 이어집니다. 체온은 배란이 지난 뒤에 확인되므로 몇 달 기록해 내 패턴을 보는 데 씁니다.</li>
+<li>약국에서 파는 배란 테스트기는 배란 24~36시간 전쯤 늘어나는 황체형성호르몬(LH)을 확인합니다. 계산한 가임기 앞쪽부터 쓰면 놓치지 않기 좋습니다.</li>
+<li>배란기 전후로 아랫배 한쪽이 살짝 당기거나 소량 출혈이 있을 수 있습니다. 양이 많거나 자주 반복되면 진료를 받으세요.</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>이 계산은 진단이 아니며 평균값을 바탕으로 한 예측입니다. 실제 배란일은 같은 사람도 달마다 며칠씩 달라집니다.</li>
+<li>스트레스, 수면 부족, 급격한 체중 변화, 출산이나 수유 뒤, 호르몬 약 복용 중에는 배란이 늦어지거나 건너뛸 수 있습니다.</li>
+<li>피임 방법으로 쓰면 안 됩니다. 날짜 계산만으로 하는 피임은 실패율이 높습니다.</li>
+<li>주기가 21일보다 짧거나 35일보다 길게 반복되거나, 1년 넘게 임신을 시도했는데 되지 않으면(35세 이상은 6개월) 산부인과 전문의와 상담하세요.</li>
+<li>출산 예정일은 참고용이며, 실제로는 임신 초기 초음파 검사로 정합니다.</li>
+<li>입력한 날짜는 브라우저 안에서만 계산하고 저장하거나 보내지 않습니다.</li>
+</ul>
+<p class="src">기준: 질병관리청 국가건강정보포털(정상 월경의 이해), 대한산부인과학회, MSD 매뉴얼(월경 주기), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>배란일은 생리 시작 후 14일째 아닌가요?</summary><p>주기가 28일일 때만 그렇습니다. 배란은 다음 생리 약 14일 전에 일어나므로 주기가 32일이면 생리 시작 후 19일째쯤, 24일이면 11일째쯤입니다.</p></details>
+<details><summary>배란일에만 임신이 되나요?</summary><p>아닙니다. 정자가 며칠 살 수 있어 배란 5일 전부터 배란 다음 날까지 임신 가능성이 있고, 배란 직전 2~3일이 가장 높습니다.</p></details>
+<details><summary>배란 테스트기는 언제부터 쓰나요?</summary><p>계산한 가임기 시작 무렵부터 하루 한두 번 같은 시간에 쓰는 것이 일반적입니다. 양성이 나오면 보통 하루이틀 안에 배란이 일어납니다.</p></details>
+<details><summary>생리 주기가 불규칙하면 어떻게 계산하나요?</summary><p>최근 3~6번 주기의 평균을 넣되, 가장 짧은 주기와 긴 주기로도 각각 계산해 범위를 넓게 보세요. 주기 평균은 생리주기 계산기에서 날짜를 넣어 구할 수 있습니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/" aria-current="page">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

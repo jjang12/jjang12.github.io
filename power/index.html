@@ -34,7 +34,7 @@ details.opt summary{cursor:pointer; color:var(--muted); font-size:14px}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="전기요금 계산기 2026 - 주택용 누진제·여름 구간·청구 금액">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/power.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"전기요금 계산기","url":"https://jjangtool.com/power/","description":"한 달 사용량(kWh)을 넣으면 한전 주택용 누진제(저압·고압)와 7~8월 하계 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 반영한 청구 금액을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"전기요금 계산기","item":"https://jjangtool.com/power/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"전기요금 계산기","url":"https://jjangtool.com/power/","description":"한 달 사용량(kWh)을 넣으면 한전 주택용 누진제(저압·고압)와 7~8월 하계 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 반영한 청구 금액을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"전기요금 계산기","item":"https://jjangtool.com/power/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"전기요금 누진제 구간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"평소에는 200kWh 이하 1단계, 201~400kWh 2단계, 400kWh 초과 3단계입니다. 7~8월에는 300kWh, 450kWh로 구간이 넓어집니다."}},{"@type":"Question","name":"아파트는 저압인가요, 고압인가요?","acceptedAnswer":{"@type":"Answer","text":"대부분의 아파트는 단지에서 높은 전압으로 받아 낮춰 쓰므로 주택용 고압이 적용됩니다. 단독주택이나 빌라는 보통 저압입니다. 정확한 계약 종류는 고지서나 한전ON에서 볼 수 있습니다."}},{"@type":"Question","name":"슈퍼유저 요금은 언제 붙나요?","acceptedAnswer":{"@type":"Answer","text":"7~8월과 12~2월에 한 달 1,000kWh를 넘게 쓰면 넘은 양에 저압 736.2원, 고압 593.3원의 단가가 붙습니다."}},{"@type":"Question","name":"전력산업기반기금은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"전력 산업 지원과 공익사업에 쓰려고 전기요금에 함께 걷는 법정 부담금입니다. 2025년 7월부터 전기요금계의 2.7%입니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -66,12 +66,50 @@ details.opt summary{cursor:pointer; color:var(--muted); font-size:14px}
   <tr><td>3단계 400 초과 / 450 초과</td><td>7,300원</td><td>307.3원</td><td>6,060원</td><td>242.3원</td></tr>
   <tr><td>슈퍼유저 1,000 초과 (7~8월·12~2월)</td><td>-</td><td>736.2원</td><td>-</td><td>593.3원</td></tr>
 </tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>기본요금은 한 달 사용량이 속한 구간의 금액 하나만 붙고, 전력량요금은 구간별로 나눠 계산합니다(예: 평소 300kWh = 200 × 120.0원 + 100 × 214.6원). 7~8월에는 구간이 300·450kWh로 넓어지고, 7~8월과 12~2월에 1,000kWh를 넘게 쓰면 넘은 부분에 슈퍼유저 단가가 붙습니다.</p>
-  <p>여기에 기후환경요금(9원/kWh)과 연료비조정요금(2026년 4분기 +5원/kWh)을 더한 「전기요금계」(원 미만 버림)에 부가가치세 10%(원 미만 반올림)와 전력산업기반기금 2.7%(10원 미만 버림, 2025년 7월부터)를 더하고, 청구 금액은 10원 미만을 버립니다.</p>
-  <p>요금표는 한전 사이버지점 주택용 요금표(2023년 11월 9일 시행, 2026년 4분기까지 동결)를 기준으로 했습니다. 대가족·다자녀·복지할인, TV 수신료, 검침일에 따라 두 달에 걸친 사용량 나눔은 넣지 않았습니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>주택용 전기요금은 쓴 양이 많을수록 단가가 올라가는 누진제입니다. 기본요금은 한 달 사용량이 속한 단계의 금액 하나만 붙고, 전력량요금은 구간별로 나눠 단가를 곱합니다.</p>
+<div class="formula">전기요금계 = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금 (원 미만 버림)<br>청구 금액 = 전기요금계 + 부가가치세 10%(원 미만 반올림) + 전력산업기반기금 2.7%(10원 미만 버림), 합계 10원 미만 버림</div>
+<ol>
+<li>사용한 달이 7~8월이면 구간을 300kWh, 450kWh로, 다른 달은 200kWh, 400kWh로 나눕니다.</li>
+<li>구간별 사용량에 단가를 곱해 전력량요금을 구합니다. 7~8월과 12~2월에 1,000kWh를 넘게 쓰면 넘은 양에는 슈퍼유저 단가를 붙입니다.</li>
+<li>사용량 전체에 기후환경요금 9원과 연료비조정요금 5원(kWh당)을 곱해 더합니다. 두 값은 「요금 기준 바꾸기」에서 고칠 수 있습니다.</li>
+<li>부가가치세와 전력산업기반기금을 더하고 10원 미만을 버려 청구 금액을 냅니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<p>주택용 누진 요금표(기본요금, 단계별 단가)는 위 「주택용 누진제 요금표」에 정리했습니다. 2023년 5월 16일 조정된 뒤 2026년 4분기까지 바뀌지 않았습니다. 저압은 단독주택, 다가구, 빌라처럼 한전에서 직접 전기를 받는 집, 고압은 대부분의 아파트처럼 단지에서 전압을 낮춰 받는 집입니다. 고압이 기본요금과 단가가 모두 낮습니다.</p>
+<div class="tbl"><table>
+<tr><th>항목</th><th>2026년 값</th><th>참고</th></tr>
+<tr><td>기후환경요금</td><td>kWh당 9원</td><td>재생에너지, 온실가스 감축 비용</td></tr>
+<tr><td>연료비조정요금</td><td>kWh당 +5원</td><td>분기마다 정함, 2026년 4분기도 상한 +5원 유지</td></tr>
+<tr><td>부가가치세</td><td>전기요금계의 10%</td><td></td></tr>
+<tr><td>전력산업기반기금</td><td>전기요금계의 2.7%</td><td>2025년 7월부터 3.2%에서 인하</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>저압, 10월, 300kWh</b></p><p>2단계라 기본요금 1,600원입니다. 전력량요금은 200 × 120.0 + 100 × 214.6 = 45,460원, 기후환경요금 2,700원, 연료비조정요금 1,500원을 더하면 전기요금계 51,260원입니다. 부가가치세 5,126원, 기금 1,380원을 더해 청구 금액은 57,760원입니다.</p></div>
+<div class="ex"><p><b>같은 300kWh를 8월에 쓴 경우</b></p><p>여름철에는 300kWh까지 1단계라 기본요금 910원, 전력량요금 300 × 120.0 = 36,000원입니다. 전기요금계 41,110원에 부가가치세 4,111원, 기금 1,100원을 더해 46,320원으로, 10월보다 11,440원 적습니다.</p></div>
+<div class="ex"><p><b>저압, 10월, 400kWh와 401kWh</b></p><p>400kWh는 83,530원, 1kWh 더 쓴 401kWh는 3단계로 넘어가 기본요금이 1,600원에서 7,300원이 되면서 90,310원입니다. 단계 경계 바로 위에서는 조금만 더 써도 요금이 크게 뜁니다. 화면의 「○kWh 더 쓰면 다음 단계」 안내를 참고하세요.</p></div>
+<h2>요금 줄이는 데 알아 둘 것</h2>
+<ul>
+<li>평소 달 200kWh, 400kWh 경계를 넘는지가 요금에 가장 큰 영향을 줍니다. 고지서의 사용량을 보고 경계 근처라면 대기전력이나 전기난방기 사용 시간부터 줄여 보세요.</li>
+<li>전기난방기, 온풍기는 소비전력(kW) × 하루 사용 시간 × 30일로 한 달 사용량을 어림할 수 있습니다. 2kW 난방기를 하루 4시간 쓰면 한 달 약 240kWh가 더해집니다.</li>
+<li>대가족, 다자녀, 출산 가구, 기초생활수급자, 장애인 가구 등은 한전 복지할인 대상일 수 있습니다. 한전ON에서 신청할 수 있습니다.</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>복지할인, 대가족 할인, TV 수신료, 아파트 공용 전기료는 넣지 않았습니다. 아파트 관리비 고지서의 전기료는 단지 계약 방식에 따라 이 계산과 다를 수 있습니다.</li>
+<li>검침일이 월 중간이면 한 고지서에 두 달의 요금 기준이 나눠 적용될 수 있습니다. 이 계산은 한 달을 한 가지 기준으로 봅니다.</li>
+<li>연료비조정요금과 기후환경요금은 분기마다 바뀔 수 있습니다. 발표가 바뀌면 「요금 기준 바꾸기」에서 값을 고쳐 넣으세요.</li>
+</ul>
+<p class="src">기준: 한국전력공사(주택용 전기요금표, 2026년 4분기 연료비조정단가 발표), 기획재정부·산업통상자원부(전력산업기반기금 부담 요율), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>전기요금 누진제 구간은 어떻게 되나요?</summary><p>평소에는 200kWh 이하 1단계, 201~400kWh 2단계, 400kWh 초과 3단계입니다. 7~8월에는 300kWh, 450kWh로 구간이 넓어집니다.</p></details>
+<details><summary>아파트는 저압인가요, 고압인가요?</summary><p>대부분의 아파트는 단지에서 높은 전압으로 받아 낮춰 쓰므로 주택용 고압이 적용됩니다. 단독주택이나 빌라는 보통 저압입니다. 정확한 계약 종류는 고지서나 한전ON에서 볼 수 있습니다.</p></details>
+<details><summary>슈퍼유저 요금은 언제 붙나요?</summary><p>7~8월과 12~2월에 한 달 1,000kWh를 넘게 쓰면 넘은 양에 저압 736.2원, 고압 593.3원의 단가가 붙습니다.</p></details>
+<details><summary>전력산업기반기금은 무엇인가요?</summary><p>전력 산업 지원과 공익사업에 쓰려고 전기요금에 함께 걷는 법정 부담금입니다. 2025년 7월부터 전기요금계의 2.7%입니다.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
 <nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/" aria-current="page">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>

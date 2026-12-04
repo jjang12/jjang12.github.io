@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HEIC JPG 변환 - 아이폰 사진 무료 변환 (여러 장 한 번에)">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/heic.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HEIC JPG 변환","url":"https://jjangtool.com/heic/","description":"아이폰 사진 HEIC 파일을 JPG로 무료 변환합니다. 여러 장을 한 번에 바꾸고 ZIP으로 받을 수 있으며, 사진은 서버로 전송되지 않고 내 기기에서만 처리됩니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"HEIC JPG 변환","item":"https://jjangtool.com/heic/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"HEIC 파일은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"아이폰(iOS 11 이후)이 기본으로 쓰는 고효율 사진 형식입니다. 용량이 작지만 윈도우 PC나 일부 사이트에서 열리지 않아 JPG로 바꿔야 할 때가 있습니다."}},{"@type":"Question","name":"아이폰에서 처음부터 JPG로 찍을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"설정 → 카메라 → 포맷에서 「높은 호환성」을 고르면 JPG로 찍힙니다. 다만 사진 용량이 커집니다."}},{"@type":"Question","name":"화질이 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"JPG로 바꾸면서 압축이 조금 들어가지만 품질을 높게 두면 눈으로 차이를 알기 어렵습니다. 사진은 서버로 올라가지 않습니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HEIC JPG 변환","url":"https://jjangtool.com/heic/","description":"아이폰 사진 HEIC 파일을 JPG로 무료 변환합니다. 여러 장을 한 번에 바꾸고 ZIP으로 받을 수 있으며, 사진은 서버로 전송되지 않고 내 기기에서만 처리됩니다.","inLanguage":"ko-KR","applicationCategory":"MultimediaApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"HEIC JPG 변환","item":"https://jjangtool.com/heic/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"HEIC 파일은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"아이폰(iOS 11 이후)이 기본으로 쓰는 고효율 사진 형식입니다. 용량이 작지만 윈도우 PC나 일부 사이트에서 열리지 않아 JPG로 바꿔야 할 때가 있습니다."}},{"@type":"Question","name":"아이폰에서 처음부터 JPG로 찍을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"설정 → 카메라 → 포맷에서 「높은 호환성」을 고르면 JPG로 찍힙니다. 다만 사진 용량이 커집니다."}},{"@type":"Question","name":"화질이 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"JPG로 바꾸면서 압축이 조금 들어가지만 품질을 높게 두면 눈으로 차이를 알기 어렵습니다. 사진은 서버로 올라가지 않습니다."}},{"@type":"Question","name":"아이폰 사진을 PC로 옮길 때 자동으로 JPG가 되나요?","acceptedAnswer":{"@type":"Answer","text":"USB로 PC나 Mac에 가져오면 JPG로 바뀌어 넘어갈 수 있습니다. 반대로 원본 HEIC 그대로 옮기려면 아이폰 설정의 사진 항목에서 「원본 유지」를 고릅니다. 메일이나 메신저로 보낸 사진은 앱마다 처리 방식이 다릅니다."}},{"@type":"Question","name":"변환하면 촬영 날짜와 위치 정보도 남나요?","acceptedAnswer":{"@type":"Answer","text":"남지 않습니다. 이 도구는 사진을 새로 그려 JPG로 저장하기 때문에 촬영 일시, 기기, 위치 같은 정보가 빠집니다. 위치 정보를 지우고 공유할 때는 장점이지만, 날짜별 정리가 필요하면 원본을 따로 보관하세요."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus">
@@ -43,17 +43,49 @@
 </div>
 <div class="btns"><button type="button" class="btn" id="run" disabled>JPG로 변환</button><button type="button" class="btn sub" id="zip" disabled>모두 ZIP으로 받기</button><button type="button" class="btn sub" id="reset">목록 비우기</button></div>
 <ul class="flist" id="list"></ul>
-<h2>사용 안내</h2>
-<div class="note">
-  <p>파일은 서버로 올라가지 않고 이 브라우저 안에서만 변환됩니다. 인터넷이 끊겨도 페이지가 열려 있으면 동작합니다.</p>
-  <p>사진 한 장에 1~3초 정도 걸리며, 장수가 많으면 순서대로 처리됩니다. 처음 변환할 때 변환기를 불러오느라 조금 더 걸립니다.</p>
-  <p>아이폰에서 바로 JPG로 저장하려면 「설정 → 카메라 → 포맷 → 높은 호환성」을 고르면 됩니다.</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>HEIC(또는 HEIF) 파일을 끌어다 놓거나 눌러서 고릅니다. 여러 장을 한꺼번에 넣을 수 있습니다.</li>
+<li>JPG 화질을 정합니다. 기본값은 90%이고 30~100% 사이로 바꿀 수 있습니다.</li>
+<li>「JPG로 변환」을 누르면 한 장씩 차례로 바뀌고, 파일마다 원래 용량과 바뀐 용량이 나옵니다.</li>
+<li>한 장씩 「받기」를 누르거나 「모두 ZIP으로 받기」로 한 번에 받습니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>HEIC는 HEIF라는 이미지 규격에 HEVC 압축을 쓴 사진 파일입니다. 애플은 iOS 11과 macOS High Sierra부터 이 형식을 도입했고, 아이폰 7 이후 기기는 기본 설정에서 사진을 HEIC로 저장합니다. 같은 화질에서 JPG보다 저장 공간을 덜 차지하지만, 윈도우 PC, 오래된 프로그램, 일부 웹사이트에서는 열리지 않거나 올라가지 않습니다.</p>
+<p>이 도구는 처음 변환할 때 짱툴 서버에서 HEIC 해독 프로그램(heic2any)을 한 번 내려받고, 그 뒤 사진을 이 브라우저 안에서 풀어 JPG로 다시 저장합니다. 사진 파일 자체는 어디로도 보내지 않습니다. 한 장에 보통 1~3초 걸리며 여러 장은 순서대로 처리합니다.</p>
+<div class="tbl"><table>
+<tr><th>구분</th><th>HEIC</th><th>JPG</th></tr>
+<tr><td>압축</td><td>HEVC 기반 손실 압축</td><td>손실 압축</td></tr>
+<tr><td>같은 화질의 용량</td><td>작음</td><td>HEIC보다 큼</td></tr>
+<tr><td>호환성</td><td>애플 기기 중심, 윈도우·일부 사이트에서 막힘</td><td>거의 모든 기기와 사이트</td></tr>
+<tr><td>아이폰 설정 이름</td><td>고효율성</td><td>높은 호환성</td></tr>
+</table></div>
+<h2>예시</h2>
+<div class="ex"><p><b>아이폰 사진 10장을 관공서 사이트에 올려야 할 때</b></p><p>10장을 한꺼번에 넣고 화질 90%로 변환한 뒤 ZIP으로 받습니다. 사이트에 용량 제한이 있으면 받은 JPG를 「이미지 변환·압축」에서 한 번 더 줄입니다.</p></div>
+<div class="ex"><p><b>화질보다 용량이 중요할 때</b></p><p>화질을 70% 정도로 낮추면 휴대폰 화면에서는 차이가 거의 보이지 않으면서 JPG 용량이 줄어듭니다. 인쇄할 사진은 90% 이상을 권합니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>HEIC를 JPG로 바꾸면 같은 화질이라도 용량이 대개 커집니다. HEIC가 그만큼 효율이 좋은 형식이기 때문입니다.</li>
+<li>변환한 JPG에는 촬영 일시와 촬영 위치(GPS) 같은 사진 정보가 남지 않습니다. 사진 정리 프로그램에서 날짜 순서가 필요하면 원본 HEIC도 함께 보관하세요.</li>
+<li>라이브 포토의 움직이는 부분은 별도 동영상 파일이라 바뀌지 않고, 정지 사진만 JPG가 됩니다.</li>
+<li>파일 이름이 .heic여도 손상됐거나 실제로는 다른 형식이면 「HEIC 파일이 아니거나 손상된 파일」로 표시됩니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>아이폰 사진을 윈도우 PC에서 열거나 문서에 넣어야 할 때</li>
+<li>HEIC를 받지 않는 채용·관공서·쇼핑몰 사이트에 사진을 올릴 때</li>
+<li>개인 사진이라 변환 사이트에 올리기 꺼려질 때</li>
+</ul>
+<p class="src">기준: Apple 지원(Apple 기기에서 HEIF 및 HEVC 미디어 사용하기), 2026년 12월 확인</p>
+</section>
 <section class="faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>HEIC 파일은 무엇인가요?</summary><p>아이폰(iOS 11 이후)이 기본으로 쓰는 고효율 사진 형식입니다. 용량이 작지만 윈도우 PC나 일부 사이트에서 열리지 않아 JPG로 바꿔야 할 때가 있습니다.</p></details>
 <details><summary>아이폰에서 처음부터 JPG로 찍을 수 있나요?</summary><p>설정 → 카메라 → 포맷에서 「높은 호환성」을 고르면 JPG로 찍힙니다. 다만 사진 용량이 커집니다.</p></details>
 <details><summary>화질이 떨어지나요?</summary><p>JPG로 바꾸면서 압축이 조금 들어가지만 품질을 높게 두면 눈으로 차이를 알기 어렵습니다. 사진은 서버로 올라가지 않습니다.</p></details>
+<details><summary>아이폰 사진을 PC로 옮길 때 자동으로 JPG가 되나요?</summary><p>USB로 PC나 Mac에 가져오면 JPG로 바뀌어 넘어갈 수 있습니다. 반대로 원본 HEIC 그대로 옮기려면 아이폰 설정의 사진 항목에서 「원본 유지」를 고릅니다. 메일이나 메신저로 보낸 사진은 앱마다 처리 방식이 다릅니다.</p></details>
+<details><summary>변환하면 촬영 날짜와 위치 정보도 남나요?</summary><p>남지 않습니다. 이 도구는 사진을 새로 그려 JPG로 저장하기 때문에 촬영 일시, 기기, 위치 같은 정보가 빠집니다. 위치 정보를 지우고 공유할 때는 장점이지만, 날짜별 정리가 필요하면 원본을 따로 보관하세요.</p></details>
 </section>
 </main>
 <!-- seo:nav -->

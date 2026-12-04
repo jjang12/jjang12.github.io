@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내 아이피 확인 - 내 IP 주소(IPv4·IPv6), 브라우저·기기 정보 조회">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/myip.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"내 아이피 확인","url":"https://jjangtool.com/myip/","description":"지금 인터넷에 연결된 내 공인 IP 주소(IPv4·IPv6)를 바로 보여 줍니다. 브라우저·운영체제·화면 크기·언어·시간대 같은 접속 환경도 함께 확인하고 복사할 수 있습니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"내 아이피 확인","item":"https://jjangtool.com/myip/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IPv4와 IPv6는 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"IPv4는 「123.45.67.89」처럼 숫자 4묶음, IPv6는 「2001:db8::1」처럼 더 긴 주소입니다. 통신사와 기기가 IPv6를 지원하면 둘 다 나오고, 지원하지 않으면 IPv6는 「없음」으로 나옵니다."}},{"@type":"Question","name":"내 IP가 왜 계속 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"가정용 인터넷과 휴대폰 데이터는 대부분 유동 IP라서 공유기 재시작, 기지국 이동, 일정 시간이 지나면 바뀔 수 있습니다. 고정 IP가 필요하면 통신사에 따로 신청해야 합니다."}},{"@type":"Question","name":"IP 주소로 내 위치가 드러나나요?","acceptedAnswer":{"@type":"Answer","text":"IP로는 대략적인 지역(시·도 수준)과 통신사 정도만 알 수 있고, 정확한 주소는 알 수 없습니다. 이 페이지는 위치를 조회하지 않습니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"내 아이피 확인","url":"https://jjangtool.com/myip/","description":"지금 인터넷에 연결된 내 공인 IP 주소(IPv4·IPv6)를 바로 보여 줍니다. 브라우저·운영체제·화면 크기·언어·시간대 같은 접속 환경도 함께 확인하고 복사할 수 있습니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"내 아이피 확인","item":"https://jjangtool.com/myip/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IPv4와 IPv6는 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"IPv4는 「123.45.67.89」처럼 숫자 4묶음, IPv6는 「2001:db8::1」처럼 더 긴 주소입니다. 통신사와 기기가 IPv6를 지원하면 둘 다 나오고, 지원하지 않으면 IPv6는 「없음」으로 나옵니다."}},{"@type":"Question","name":"내 IP가 왜 계속 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"가정용 인터넷과 휴대폰 데이터는 대부분 유동 IP라서 공유기 재시작, 기지국 이동, 일정 시간이 지나면 바뀔 수 있습니다. 고정 IP가 필요하면 통신사에 따로 신청해야 합니다."}},{"@type":"Question","name":"IP 주소로 내 위치가 드러나나요?","acceptedAnswer":{"@type":"Answer","text":"IP로는 대략적인 지역(시·도 수준)과 통신사 정도만 알 수 있고, 정확한 주소는 알 수 없습니다. 이 페이지는 위치를 조회하지 않습니다."}},{"@type":"Question","name":"같은 와이파이인데 휴대폰과 PC의 IP가 왜 같나요?","acceptedAnswer":{"@type":"Answer","text":"공유기가 집 안 기기들의 사설 IP를 공인 IP 하나로 바꿔 인터넷에 내보내기 때문입니다. 기기마다 다른 주소는 공유기 안의 사설 IP입니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus" data-ext="IP 주소는 ipify(api.ipify.org) 서비스에 물어 확인합니다. 짱툴은 IP나 기기 정보를 어디에도 저장하지 않습니다.">
@@ -52,17 +52,45 @@
 <table class="kv" id="env"></table>
 <div class="btns"><button type="button" class="btn sub" id="copyEnv">접속 환경 전체 복사</button></div>
 
-<h2>IP 주소 알아 두기</h2>
-<div class="note">
-  <p><b>공인 IP</b>는 인터넷에서 나를 가리키는 주소로, 통신사(공유기)가 정해 줍니다. 집 와이파이와 휴대폰 데이터(LTE·5G)는 IP가 다르고, 공유기를 껐다 켜면 바뀌기도 합니다.</p>
-  <p><b>사설 IP</b>(192.168.x.x, 10.x.x.x)는 공유기 안에서만 쓰는 주소라 여기에는 나오지 않습니다. PC의 사설 IP는 윈도우 「명령 프롬프트」에서 <code>ipconfig</code>, 맥은 「시스템 설정 → 네트워크」에서 볼 수 있습니다.</p>
-  <p>VPN이나 iCloud 비공개 릴레이를 켜 두면 실제 IP 대신 그 서비스의 IP가 보입니다.</p>
-</div>
+<section class="guide">
+<h2>사용 방법</h2>
+<ol>
+<li>페이지를 열면 바로 공인 IP(IPv4, IPv6)를 확인해 보여 줍니다. 와이파이를 바꾸거나 VPN을 켠 뒤에는 「다시 확인」을 누릅니다.</li>
+<li>「IP 복사」는 IPv4와, 있으면 IPv6까지 함께 복사합니다.</li>
+<li>「접속 환경 전체 복사」는 IP와 운영체제, 브라우저, 화면 해상도, 시간대 등을 한 번에 복사합니다. 고객센터나 원격 지원에 접속 정보를 알려 줄 때 붙여넣으면 됩니다.</li>
+</ol>
+<h2>원리·알아 둘 것</h2>
+<p>브라우저는 스스로 자기 공인 IP를 알 수 없어서, 바깥 서버에 「내가 어떤 주소로 보이느냐」를 물어봐야 합니다. 이 페이지는 브라우저가 ipify의 두 주소에 직접 요청합니다. api.ipify.org는 IPv4 주소만, api64.ipify.org는 IPv6가 되면 IPv6를 돌려줍니다. 6초 안에 답이 없으면 「확인하지 못했습니다」로 표시합니다. 이 요청은 짱툴 서버를 거치지 않으며, ipify는 방문자 정보를 기록하지 않는다고 자사 사이트에 밝히고 있습니다.</p>
+<p>접속 환경 표는 브라우저가 이미 가진 정보(User-Agent, 화면 크기, 언어, 시간대, 네트워크 종류)를 이 페이지 안에서 읽어 보여 줄 뿐 어디에도 보내지 않습니다. IP로 위치를 찾는 조회도 하지 않습니다.</p>
+<div class="tbl"><table>
+<tr><th>구분</th><th>모양·범위</th><th>설명</th></tr>
+<tr><td>공인 IPv4</td><td>123.45.67.89 (숫자 4묶음, 32비트)</td><td>인터넷에서 나를 가리키는 주소로, 통신사가 정해 줍니다.</td></tr>
+<tr><td>사설 IPv4</td><td>10.x.x.x, 172.16~31.x.x, 192.168.x.x</td><td>공유기 안에서만 쓰는 주소라 이 페이지에는 나오지 않습니다.</td></tr>
+<tr><td>IPv6</td><td>2001:db8::1 (16진수 8묶음, 128비트)</td><td>통신사와 기기가 모두 지원할 때만 나옵니다.</td></tr>
+</table></div>
+<p>집 공유기는 집 안 여러 기기의 사설 IP를 공인 IP 하나로 바꿔 내보냅니다. 그래서 같은 와이파이에 연결된 휴대폰과 PC는 여기서 같은 IPv4가 보이고, 휴대폰 데이터(LTE·5G)로 바꾸면 다른 IP가 보입니다. PC의 사설 IP는 윈도우 명령 프롬프트에서 <code>ipconfig</code>, 맥은 「시스템 설정 → 네트워크」에서 볼 수 있습니다.</p>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>회사·학교 시스템이나 서버 방화벽에 접속 허용 IP를 등록할 때</li>
+<li>VPN이나 iCloud 비공개 릴레이가 제대로 켜졌는지 확인할 때(켜져 있으면 그 서비스의 IP가 보입니다)</li>
+<li>원격 지원, 게임 서버, 포트포워딩 설정에 내 IP가 필요할 때</li>
+<li>지금 와이파이로 접속 중인지 휴대폰 데이터로 접속 중인지 헷갈릴 때</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>공인 IP로는 대략적인 지역과 통신사를 짐작할 수 있습니다. 모르는 사람이나 공개 게시판에 올리지 마세요.</li>
+<li>가정용 인터넷과 휴대폰 데이터는 대부분 유동 IP라 바뀔 수 있습니다. 허용 IP를 등록했는데 접속이 안 되면 여기서 다시 확인하세요.</li>
+<li>광고 차단이나 보안 확장 프로그램이 ipify 요청을 막으면 IP가 나오지 않습니다.</li>
+<li>회사·학교 네트워크는 여러 사람이 같은 공인 IP를 쓰는 경우가 많아, 이 IP가 내 기기 하나만의 주소는 아닐 수 있습니다.</li>
+</ul>
+<p class="src">기준: ipify 서비스 안내(api.ipify.org, api64.ipify.org), IETF RFC 1918(사설 주소 범위), RFC 8200(IPv6), 2026년 12월 확인</p>
+</section>
 <section class="faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>IPv4와 IPv6는 뭐가 다른가요?</summary><p>IPv4는 「123.45.67.89」처럼 숫자 4묶음, IPv6는 「2001:db8::1」처럼 더 긴 주소입니다. 통신사와 기기가 IPv6를 지원하면 둘 다 나오고, 지원하지 않으면 IPv6는 「없음」으로 나옵니다.</p></details>
 <details><summary>내 IP가 왜 계속 바뀌나요?</summary><p>가정용 인터넷과 휴대폰 데이터는 대부분 유동 IP라서 공유기 재시작, 기지국 이동, 일정 시간이 지나면 바뀔 수 있습니다. 고정 IP가 필요하면 통신사에 따로 신청해야 합니다.</p></details>
 <details><summary>IP 주소로 내 위치가 드러나나요?</summary><p>IP로는 대략적인 지역(시·도 수준)과 통신사 정도만 알 수 있고, 정확한 주소는 알 수 없습니다. 이 페이지는 위치를 조회하지 않습니다.</p></details>
+<details><summary>같은 와이파이인데 휴대폰과 PC의 IP가 왜 같나요?</summary><p>공유기가 집 안 기기들의 사설 IP를 공인 IP 하나로 바꿔 인터넷에 내보내기 때문입니다. 기기마다 다른 주소는 공유기 안의 사설 IP입니다.</p></details>
 </section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
