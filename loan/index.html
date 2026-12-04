@@ -35,7 +35,7 @@ details.sched summary{cursor:pointer; font-weight:600; color:var(--blue); paddin
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="대출 이자 계산기 - 원리금균등·원금균등·만기일시 월 상환액">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/loan.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"대출 이자 계산기","url":"https://jjangtool.com/loan/","description":"대출금, 금리, 기간을 넣으면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자, 연도별 상환 일정을 바로 계산합니다. 거치기간도 반영합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"대출 이자 계산기","item":"https://jjangtool.com/loan/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"대출 이자 계산기","url":"https://jjangtool.com/loan/","description":"대출금, 금리, 기간을 넣으면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자, 연도별 상환 일정을 바로 계산합니다. 거치기간도 반영합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"대출 이자 계산기","item":"https://jjangtool.com/loan/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"원리금균등과 원금균등 중 무엇이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"총이자는 원금균등이 더 적습니다. 다만 초반 월 상환액이 커서, 매달 같은 금액을 내는 원리금균등이 생활비 계획을 세우기에는 편합니다. 위 비교표에서 두 방식의 첫 달 금액과 총이자를 함께 보세요."}},{"@type":"Question","name":"대출 기간을 길게 하면 이자가 얼마나 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"월 상환액은 줄지만 이자를 내는 기간이 길어져 총이자는 크게 늘어납니다. 1억 원을 연 4%로 빌릴 때 20년이면 총이자가 약 4,544만 원, 30년이면 약 7,187만 원입니다."}},{"@type":"Question","name":"은행 앱의 상환액과 조금 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"은행은 달마다 실제 날짜 수로 이자를 계산하고, 원 단위 처리 방식도 다릅니다. 변동금리라면 금리가 바뀐 시점부터 상환액도 달라집니다. 이 계산기는 매달 같은 월 금리를 적용한 값입니다."}},{"@type":"Question","name":"거치기간을 두는 것이 좋은가요?","acceptedAnswer":{"@type":"Answer","text":"거치기간에는 이자만 내서 당장 부담은 적지만, 그만큼 원금 상환이 늦어져 총이자가 늘고 거치기간이 끝난 뒤 월 상환액도 커집니다. 꼭 필요한 기간만 두는 것이 좋습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -63,24 +63,55 @@ details.sched summary{cursor:pointer; font-weight:600; color:var(--blue); paddin
 <details class="sched"><summary>월별 상환 일정 전체 보기</summary>
 <div class="tbl-wrap"><table class="list" id="monthly"><thead><tr><th>회차</th><th>상환액</th><th>원금</th><th>이자</th><th>남은 원금</th></tr></thead><tbody></tbody></table></div>
 </details>
-<h2>상환 방식 차이</h2>
-<div class="note">
-  <p><b>원리금균등</b>: 매달 같은 금액(원금+이자)을 냅니다. 초반에는 이자 비중이 크고 갈수록 원금 비중이 커집니다. 주택담보대출에서 가장 많이 씁니다.</p>
-  <p><b>원금균등</b>: 매달 같은 원금에 남은 원금의 이자를 더해 냅니다. 처음 부담이 크지만 갈수록 줄고, 총이자는 원리금균등보다 적습니다.</p>
-  <p><b>만기일시</b>: 매달 이자만 내고 원금은 마지막 달에 한 번에 갚습니다. 월 부담은 가장 적지만 총이자는 가장 큽니다. 신용대출·전세자금대출에 흔합니다.</p>
-</div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>월 이자는 남은 원금 × 연 금리 ÷ 12로 계산하고, 금액은 원 단위에서 반올림했습니다. 금리는 기간 내내 같다고 봅니다(고정금리 가정).</p>
-  <p>은행은 실제 날짜 수로 이자를 계산(일할 계산)하고, 변동금리는 주기마다 금리가 바뀌므로 실제 납입액과 조금 다를 수 있습니다. 중도상환수수료·보증료·인지세는 넣지 않았습니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>이 계산기는 매달 남은 원금에 월 금리(연 금리 ÷ 12)를 곱해 그달 이자를 구합니다. 상환 방식에 따라 매달 갚는 원금만 달라지고, 이자를 구하는 방법은 세 방식이 모두 같습니다. 금리는 대출 기간 내내 바뀌지 않는다고 보고(고정금리 가정), 금액은 원 단위에서 반올림합니다.</p>
+<div class="formula">월 이자 = 남은 원금 × 연 금리 ÷ 12<br>원리금균등 월 상환액 = 대출금 × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)<br>원금균등 월 원금 = 대출금 ÷ n<br>(r = 월 금리, n = 원금을 갚는 개월 수)</div>
+<ol>
+<li>대출금과 연 금리, 기간을 넣습니다. 기간은 개월 수(년 × 12)로 바뀝니다.</li>
+<li>거치기간이 있으면 그 개월 수만큼은 이자만 냅니다. 거치기간은 전체 기간에 포함되므로 원금은 남은 개월 수에 나눠 갚습니다.</li>
+<li>고른 상환 방식으로 월별 일정을 만들고, 이자를 모두 더해 총이자를 구합니다.</li>
+<li>마지막 회차에는 반올림 차이로 남은 원금을 한꺼번에 정리합니다.</li>
+</ol>
+<h2>상환 방식 풀이</h2>
+<div class="tbl"><table>
+<thead><tr><th>방식</th><th>매달 내는 돈</th><th>총이자</th><th>많이 쓰는 대출</th></tr></thead>
+<tbody>
+<tr><td>원리금균등</td><td>매달 같음. 초반엔 이자 비중이 크고 갈수록 원금 비중이 커짐</td><td>중간</td><td>주택담보대출</td></tr>
+<tr><td>원금균등</td><td>처음이 가장 많고 매달 조금씩 줄어듦</td><td>가장 적음</td><td>주택담보대출(선택형)</td></tr>
+<tr><td>만기일시</td><td>매달 이자만 내고 원금은 마지막 달에 한 번에</td><td>가장 많음</td><td>신용대출, 전세자금대출</td></tr>
+</tbody></table></div>
+<p>원금균등은 원금이 빨리 줄어드니 이자가 적게 붙습니다. 대신 첫해 부담이 커서, 소득이 늘어날 것으로 예상되거나 당장 여유가 적다면 원리금균등이 더 편할 수 있습니다. 총이자만 보지 말고 매달 낼 수 있는 금액도 같이 따져 보세요.</p>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><b>예시 1. 1억 원, 연 4%, 30년, 원리금균등</b><br>월 금리 0.04 ÷ 12 = 0.3333%, 기간 360개월<br>월 상환액 = 1억 × 0.003333 × 1.003333<sup>360</sup> ÷ (1.003333<sup>360</sup> − 1) ≈ 477,415원<br>총 상환액 477,415원 × 360 ≈ 1억 7,187만 원이므로 총이자는 약 7,187만 원입니다.</div>
+<div class="ex"><b>예시 2. 같은 조건, 원금균등</b><br>매달 원금 1억 ÷ 360 ≈ 277,778원<br>첫 달 = 277,778원 + 1억 × 0.3333% ≈ 611,111원, 마지막 달은 약 278,704원<br>총이자는 약 6,017만 원으로 원리금균등보다 약 1,170만 원 적습니다.</div>
+<div class="ex"><b>예시 3. 1억 원, 연 4%, 30년, 거치 1년</b><br>처음 12개월은 이자만: 1억 × 0.3333% ≈ 333,333원<br>13개월째부터 남은 348개월 동안 원리금균등: 월 약 485,973원<br>거치기간만큼 원금을 늦게 갚으니 총이자는 거치가 없을 때보다 늘어납니다.</div>
+<h2>주의할 점</h2>
+<ul>
+<li>은행은 실제 날짜 수로 이자를 계산(일할 계산)하므로 달마다 몇백 원 정도 차이가 날 수 있습니다.</li>
+<li>변동금리 대출은 기준금리(코픽스 등)가 바뀌는 주기마다 상환액이 달라집니다. 이 계산 결과는 지금 금리가 끝까지 유지될 때의 값입니다.</li>
+<li>중도상환수수료, 보증료, 인지세, 근저당 설정 비용은 넣지 않았습니다. 미리 갚을 계획이 있다면 중도상환수수료를 따로 확인하세요.</li>
+<li>실제로 빌릴 수 있는 금액은 DSR·LTV 같은 규제로 정해집니다. 한도는 DSR·LTV 계산기에서 먼저 확인하는 것이 좋습니다.</li>
+<li>대출 계약 후 14일 안에는 금융소비자보호법에 따라 청약을 철회할 수 있습니다. 철회하려면 받은 원금과 그동안의 이자 등을 돌려줘야 합니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<p>주택담보대출을 원리금균등으로 할지 원금균등으로 할지 고를 때, 같은 대출을 20년과 30년으로 받았을 때 총이자가 얼마나 차이 나는지 볼 때, 거치기간을 두면 이자가 얼마나 늘어나는지 확인할 때 쓰기 좋습니다. 연도별 상환 일정 표에서 몇 년 뒤 남은 원금이 얼마인지도 바로 볼 수 있습니다.</p>
+<p class="src">기준: 금융위원회(금융소비자보호법 청약철회), 원리금 계산은 일반 상환 공식, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary><p>총이자는 원금균등이 더 적습니다. 다만 초반 월 상환액이 커서, 매달 같은 금액을 내는 원리금균등이 생활비 계획을 세우기에는 편합니다. 위 비교표에서 두 방식의 첫 달 금액과 총이자를 함께 보세요.</p></details>
+<details><summary>대출 기간을 길게 하면 이자가 얼마나 늘어나나요?</summary><p>월 상환액은 줄지만 이자를 내는 기간이 길어져 총이자는 크게 늘어납니다. 1억 원을 연 4%로 빌릴 때 20년이면 총이자가 약 4,544만 원, 30년이면 약 7,187만 원입니다.</p></details>
+<details><summary>은행 앱의 상환액과 조금 다른 이유는 무엇인가요?</summary><p>은행은 달마다 실제 날짜 수로 이자를 계산하고, 원 단위 처리 방식도 다릅니다. 변동금리라면 금리가 바뀐 시점부터 상환액도 달라집니다. 이 계산기는 매달 같은 월 금리를 적용한 값입니다.</p></details>
+<details><summary>거치기간을 두는 것이 좋은가요?</summary><p>거치기간에는 이자만 내서 당장 부담은 적지만, 그만큼 원금 상환이 늦어져 총이자가 늘고 거치기간이 끝난 뒤 월 상환액도 커집니다. 꼭 필요한 기간만 두는 것이 좋습니다.</p></details>
+</section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
 <ul><li><a href="https://lifecube.kr/youth-jeonse-loan-interest-support/">청년 전세대출 이자지원 조건, 버팀목 한도·금리와 서울시 신청 방법</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li></ul>
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/" aria-current="page">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/" aria-current="page">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

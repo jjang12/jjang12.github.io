@@ -39,7 +39,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="물타기 계산기 · 주식 평단가 계산기 - 평균 단가, 수익률, 목표 평단">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/stock-avg.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"물타기 · 평단가 계산기","url":"https://jjangtool.com/stock-avg/","description":"주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"물타기 · 평단가 계산기","item":"https://jjangtool.com/stock-avg/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물타기와 불타기는 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"물타기는 산 값보다 내렸을 때 더 사서 평단을 낮추는 것, 불타기는 오를 때 더 사서 수량을 늘리는 것입니다. 계산 방법은 같습니다."}},{"@type":"Question","name":"목표 평단까지 몇 주 사야 하는지 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"필요 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격). 살 가격이 목표 평단보다 낮아야 계산됩니다."}},{"@type":"Question","name":"코인도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 수량에 0.0234처럼 소수점을 넣으면 됩니다. 가격도 소수점까지 됩니다."}},{"@type":"Question","name":"증권사 앱 평단과 조금 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"증권사는 매수 수수료를 평단에 넣기도 하고 빼기도 합니다. 「수수료·세금」 칸에 수수료율(예: 0.015)을 넣으면 앱과 비슷해집니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"물타기 · 평단가 계산기","url":"https://jjangtool.com/stock-avg/","description":"주식·코인을 여러 번 나눠 산 평균 매수 단가(평단가)를 계산합니다. 추가 매수(물타기·불타기) 후 평단, 현재가 기준 수익률과 평가손익, 목표 평단을 만들려면 몇 주를 더 사야 하는지도 알려 줍니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"물타기 · 평단가 계산기","item":"https://jjangtool.com/stock-avg/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물타기와 불타기는 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"물타기는 산 값보다 내렸을 때 더 사서 평단을 낮추는 것, 불타기는 오를 때 더 사서 수량을 늘리는 것입니다. 계산 방법은 같습니다."}},{"@type":"Question","name":"목표 평단까지 몇 주 사야 하는지 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"필요 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격). 살 가격이 목표 평단보다 낮아야 계산됩니다."}},{"@type":"Question","name":"코인도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 수량에 0.0234처럼 소수점을 넣으면 됩니다. 가격도 소수점까지 됩니다."}},{"@type":"Question","name":"증권사 앱 평단과 조금 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"증권사는 매수 수수료를 평단에 넣기도 하고 빼기도 합니다. 「수수료·세금」 칸에 수수료율(예: 0.015)을 넣으면 앱과 비슷해집니다."}},{"@type":"Question","name":"물타기를 하면 손실이 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"손실 금액 자체는 그대로입니다. 평단이 낮아져 본전까지 필요한 상승 폭이 줄어들 뿐이고, 더 산 만큼 주가가 더 내리면 손실도 커집니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -64,17 +64,62 @@
 </div>
 <div class="out" id="o2" style="font-size:20px; font-weight:800"></div><div class="note" id="o2s"></div>
 </div>
-<div class="note"><p>평단가 = 총 매수 금액 ÷ 총 수량. 수수료를 넣으면 매수 금액에 그만큼 더해서 계산합니다(매도 때 세금은 따로). 주가 판단을 돕는 계산일 뿐, 투자 권유가 아닙니다.</p></div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>평균 단가(평단가)는 지금까지 산 주식 전체를 한 주에 얼마씩 산 셈인지 보여 주는 값입니다. 가격별로 산 금액을 모두 더한 뒤 전체 수량으로 나누면 됩니다. 단순히 매수 가격들을 평균 내는 것이 아니라, 많이 산 가격에 더 큰 무게가 실리는 가중 평균이라는 점이 중요합니다.</p>
+<div class="formula">총 매수 금액 = Σ (매수가 × 수량 × (1 + 수수료율))<br>평균 단가 = 총 매수 금액 ÷ 총 수량<br>평가 손익 = 현재가 × 총 수량 − 총 매수 금액<br>수익률 = 평가 손익 ÷ 총 매수 금액 × 100<br>목표 평단까지 더 살 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격)</div>
+<ol>
+<li>매수한 가격과 수량을 줄마다 적습니다. 「+ 매수 추가」로 줄을 늘릴 수 있습니다.</li>
+<li>현재가를 넣으면 평가 금액, 손익, 수익률, 본전까지 몇 % 올라야 하는지가 나옵니다.</li>
+<li>수수료율을 넣으면 매수 금액에 수수료를 더해서 평단을 계산합니다. 증권사 앱이 수수료를 평단에 넣는 방식이라면 이렇게 해야 숫자가 맞습니다.</li>
+<li>「목표 평단 만들기」에 원하는 평단과 추가로 살 가격을 넣으면 몇 주를 더 사야 하는지, 돈이 얼마 드는지 계산합니다.</li>
+</ol>
+<p>목표 평단 공식은 「산 뒤 총 금액 ÷ 산 뒤 총 수량 = 목표 평단」을 추가 수량에 대해 풀어서 얻습니다. 평단을 낮추려면 목표 평단보다 싸게, 높이려면 목표 평단보다 비싸게 사야만 답이 나옵니다.</p>
+
+<h2>2026년 주식 거래 비용 참고표</h2>
+<p>평단 계산에 직접 들어가지는 않지만, 팔 때 드는 비용까지 생각해야 실제 본전을 알 수 있습니다. 2026년 1월 1일 이후 양도분부터 증권거래세율이 아래처럼 바뀌었습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>시장</th><th>증권거래세</th><th>농어촌특별세</th><th>팔 때 합계</th></tr></thead>
+<tbody>
+<tr><td>코스피</td><td>0.05%</td><td>0.15%</td><td>0.20%</td></tr>
+<tr><td>코스닥, K-OTC</td><td>0.20%</td><td>없음</td><td>0.20%</td></tr>
+</tbody></table></div>
+<p>거래세는 팔 때만 붙고, 증권사 매매 수수료는 살 때와 팔 때 모두 붙습니다. 수수료율은 증권사와 계좌 종류(비대면, 이벤트 등)에 따라 달라서 이 계산기에서는 직접 넣도록 했습니다.</p>
+
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>72,000원에 10주, 61,000원에 10주를 산 경우</b><br>총 매수 금액 = 720,000원 + 610,000원 = 1,330,000원<br>평균 단가 = 1,330,000원 ÷ 20주 = 66,500원<br>현재가가 52,000원이면 평가 금액 1,040,000원, 평가 손익 −290,000원, 수익률 −21.80%입니다.<br>본전까지는 66,500 ÷ 52,000 − 1 = 약 27.88% 올라야 합니다.</p></div>
+<div class="ex"><p><b>위 상태에서 평단을 60,000원으로 낮추고 싶을 때 (52,000원에 추가 매수)</b><br>더 살 수량 = 20 × (66,500 − 60,000) ÷ (60,000 − 52,000) = 20 × 6,500 ÷ 8,000 = 16.25주<br>주식은 한 주 단위로 사므로 17주를 사면 평단이 60,000원 아래로 내려갑니다.<br>필요한 돈은 16.25주 기준 약 845,000원, 17주면 884,000원입니다.</p></div>
+<div class="ex"><p><b>수수료 0.015%를 넣는 경우</b><br>100,000원에 10주를 사면 1,000,000원 × 1.00015 = 1,000,150원<br>평균 단가 = 1,000,150원 ÷ 10주 = 100,015원<br>수수료를 넣지 않으면 평단은 100,000원으로 나옵니다.</p></div>
+
+<h2>주의할 점</h2>
+<ul>
+<li>물타기로 평단이 낮아져도 이미 생긴 손실 금액이 줄어드는 것은 아닙니다. 더 산 만큼 투자금과 위험이 함께 커집니다.</li>
+<li>평단이 낮아지면 본전까지 필요한 상승률은 줄지만, 주가가 더 떨어지면 손실 금액도 더 빠르게 커집니다.</li>
+<li>본전을 정확히 따지려면 팔 때 증권거래세(2026년 0.20%)와 매도 수수료까지 감안해야 합니다. 이 계산기의 「본전까지」는 매도 비용을 빼지 않은 값입니다.</li>
+<li>일부를 판 뒤에는 증권사마다 평단 계산 방식(이동평균법, 선입선출법)이 달라 앱 숫자와 차이가 날 수 있습니다. 이 계산기는 산 기록만으로 계산합니다.</li>
+<li>해외 주식은 환율이 함께 움직이므로 원화 기준 손익은 따로 계산해야 합니다.</li>
+<li>이 계산기는 숫자 계산을 돕는 도구일 뿐, 특정 종목의 매수나 매도를 권하는 것이 아닙니다.</li>
+</ul>
+
+<h2>용어 풀이</h2>
+<ul>
+<li><b>물타기</b>: 산 가격보다 내렸을 때 더 사서 평단을 낮추는 것입니다.</li>
+<li><b>불타기</b>: 오를 때 더 사서 수량을 늘리는 것입니다. 평단은 올라갑니다.</li>
+<li><b>평가 손익</b>: 아직 팔지 않은 상태에서 지금 가격으로 따진 손익입니다. 팔아야 실제 손익이 됩니다.</li>
+</ul>
+<p class="src">기준: 기획재정부 2025년 세법 개정(증권거래세 탄력세율, 2026년 1월 1일 양도분부터), 2026년 12월 확인</p>
+</section>
 <section class="faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>물타기와 불타기는 뭐가 다른가요?</summary><p>물타기는 산 값보다 내렸을 때 더 사서 평단을 낮추는 것, 불타기는 오를 때 더 사서 수량을 늘리는 것입니다. 계산 방법은 같습니다.</p></details>
 <details><summary>목표 평단까지 몇 주 사야 하는지 어떻게 구하나요?</summary><p>필요 수량 = 지금 수량 × (지금 평단 − 목표 평단) ÷ (목표 평단 − 살 가격). 살 가격이 목표 평단보다 낮아야 계산됩니다.</p></details>
 <details><summary>코인도 계산되나요?</summary><p>네. 수량에 0.0234처럼 소수점을 넣으면 됩니다. 가격도 소수점까지 됩니다.</p></details>
 <details><summary>증권사 앱 평단과 조금 다른 이유는?</summary><p>증권사는 매수 수수료를 평단에 넣기도 하고 빼기도 합니다. 「수수료·세금」 칸에 수수료율(예: 0.015)을 넣으면 앱과 비슷해집니다.</p></details>
+<details><summary>물타기를 하면 손실이 줄어드나요?</summary><p>손실 금액 자체는 그대로입니다. 평단이 낮아져 본전까지 필요한 상승 폭이 줄어들 뿐이고, 더 산 만큼 주가가 더 내리면 손실도 커집니다.</p></details>
 </section>
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/" aria-current="page">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/" aria-current="page">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="퇴직금 계산기 2026 - 평균임금·퇴직소득세·세후 실수령액">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/severance.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"퇴직금 계산기","url":"https://jjangtool.com/severance/","description":"입사일, 마지막 근무일, 최근 3개월 급여를 넣으면 1일 평균임금과 퇴직금, 퇴직소득세·지방소득세, 세후 실수령액을 계산합니다. 상여금·연차수당도 반영합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기","item":"https://jjangtool.com/severance/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"퇴직금 계산기","url":"https://jjangtool.com/severance/","description":"입사일, 마지막 근무일, 최근 3개월 급여를 넣으면 1일 평균임금과 퇴직금, 퇴직소득세·지방소득세, 세후 실수령액을 계산합니다. 상여금·연차수당도 반영합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기","item":"https://jjangtool.com/severance/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 1년에서 하루만 모자라도 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"법정 퇴직금은 계속근로기간이 1년 이상이어야 생깁니다. 마지막 근무일 다음 날이 입사 1년이 되는 날이어야 하므로 날짜를 꼭 확인하세요."}},{"@type":"Question","name":"상여금과 연차수당도 퇴직금에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"정기적으로 받는 상여금과 퇴직 전 1년 동안 생긴 연차수당은 1년치의 3/12만큼 3개월 임금에 더합니다. 이 계산기의 칸에 1년 총액을 넣으면 자동으로 반영됩니다."}},{"@type":"Question","name":"퇴직금에도 세금을 내나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직소득세와 그 10%인 지방소득세를 냅니다. 근속연수공제와 환산급여공제가 커서 일반 월급보다 세율이 훨씬 낮습니다."}},{"@type":"Question","name":"퇴직금은 언제까지 받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"회사는 퇴직일부터 14일 안에 지급해야 합니다. 특별한 사정이 있으면 당사자 합의로 늦출 수 있고, 받지 못하면 고용노동부에 진정을 낼 수 있습니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -50,20 +50,75 @@
 <table class="kv" id="tbl"></table>
 <h2>퇴직금별 세금 표 (근속 10년 기준)</h2>
 <div class="tbl-wrap"><table class="list" id="list"><thead><tr><th>퇴직금</th><th>퇴직소득세</th><th>지방소득세</th><th>세후 받는 돈</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p><b>퇴직금</b> = 1일 평균임금 × 30일 × (재직일수 ÷ 365). 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액(상여금·연차수당은 1년치의 3/12을 더함)을 그 3개월의 날짜 수로 나눈 값입니다. 평균임금이 통상임금보다 적으면 통상임금으로 계산합니다.</p>
-  <p>퇴직금은 같은 회사에서 1년 이상, 주 15시간 이상 일했을 때 받을 수 있습니다. 퇴직일은 마지막 근무일의 다음 날입니다.</p>
-  <p><b>퇴직소득세</b>(2023년 이후 기준): 퇴직금에서 근속연수공제를 빼고 12배 해 근속연수로 나눈 환산급여에 환산급여공제를 적용한 뒤, 기본세율로 낸 세액을 다시 12로 나누고 근속연수를 곱합니다. 지방소득세는 퇴직소득세의 10%입니다. 근속연수는 1년 미만 기간을 1년으로 올려 셉니다.</p>
-  <p>퇴직연금(DC형)·IRP로 받거나 회사 규정이 다르면 금액이 달라질 수 있습니다. 정확한 금액은 회사 급여 담당자나 고용노동부 퇴직금 계산기로 확인하세요.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>퇴직금은 회사를 그만둘 때 계속 일한 기간 1년마다 30일분 이상의 평균임금을 받는 돈입니다. 이 계산기는 법정 퇴직금 공식대로 계산하고, 퇴직소득세까지 빼서 손에 쥐는 금액을 보여 줍니다.</p>
+<div class="formula">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</div>
+<div class="formula">1일 평균임금 = (퇴직 전 3개월 임금 총액 + 1년 상여금 × 3/12 + 1년 연차수당 × 3/12) ÷ 그 3개월의 날짜 수</div>
+<ol>
+<li>퇴직일은 마지막 근무일의 다음 날입니다. 입사일부터 퇴직일 전날까지가 재직일수입니다.</li>
+<li>퇴직일 전 3개월 동안의 날짜 수(보통 89~92일)로 임금 총액을 나눠 1일 평균임금을 구합니다.</li>
+<li>1일 평균임금에 30일과 재직일수 ÷ 365를 곱해 세전 퇴직금을 구합니다.</li>
+<li>퇴직금에서 근속연수공제를 빼고, 12배 해 근속연수로 나눈 환산급여를 구합니다.</li>
+<li>환산급여에서 환산급여공제를 뺀 과세표준에 기본세율을 적용하고, 12로 나눈 뒤 근속연수를 곱해 퇴직소득세를 냅니다. 지방소득세는 그 10%입니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<tr><th>근속연수</th><th>근속연수공제</th></tr>
+<tr><td>5년 이하</td><td>100만 원 × 근속연수</td></tr>
+<tr><td>10년 이하</td><td>500만 원 + 200만 원 × (근속연수 − 5)</td></tr>
+<tr><td>20년 이하</td><td>1,500만 원 + 250만 원 × (근속연수 − 10)</td></tr>
+<tr><td>20년 초과</td><td>4,000만 원 + 300만 원 × (근속연수 − 20)</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>환산급여</th><th>환산급여공제</th></tr>
+<tr><td>800만 원 이하</td><td>전액</td></tr>
+<tr><td>7,000만 원 이하</td><td>800만 원 + 800만 원 초과분의 60%</td></tr>
+<tr><td>1억 원 이하</td><td>4,520만 원 + 7,000만 원 초과분의 55%</td></tr>
+<tr><td>3억 원 이하</td><td>6,170만 원 + 1억 원 초과분의 45%</td></tr>
+<tr><td>3억 원 초과</td><td>1억 5,170만 원 + 3억 원 초과분의 35%</td></tr>
+</table></div>
+<p>기본세율은 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1억 5,000만 원 이하 35%이며 그 위로 38~45%입니다. 근속연수는 1년 미만 기간을 1년으로 올려 셉니다.</p>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>2016년 12월 1일 입사, 2026년 11월 30일 마지막 근무, 3개월 급여 900만 원</b></p>
+<p>퇴직일은 12월 1일, 재직일수 3,652일, 근속연수 10년입니다. 3개월 날짜 수는 91일이라 1일 평균임금은 98,901원입니다. 98,901원 × 30 × 3,652 ÷ 365 = 29,686,587원입니다. 근속연수공제 1,500만 원을 빼고 환산하면 환산급여 17,623,904원, 환산급여공제 13,774,342원, 과세표준 3,849,561원입니다.</p>
+<p>결과: 퇴직소득세 192,470원, 지방소득세 19,240원, 세후 약 29,474,870원입니다.</p></div>
+<div class="ex"><p><b>2023년 3월 2일 입사, 2026년 11월 30일 마지막 근무, 3개월 급여 1,200만 원, 1년 상여금 600만 원</b></p>
+<p>상여금 600만 원 × 3/12 = 150만 원을 더해 3개월 임금은 1,350만 원, 1일 평균임금 148,351원입니다. 재직일수 1,370일을 넣으면 퇴직금은 16,704,802원입니다. 근속연수는 3년 9개월이라 4년으로 셉니다.</p>
+<p>결과: 퇴직소득세 240,910원, 지방소득세 24,090원, 세후 약 16,439,800원입니다.</p></div>
+<div class="ex"><p><b>퇴직금 1억 원, 근속 20년</b></p>
+<p>근속연수공제 4,000만 원을 빼면 6,000만 원, 12배 해 20으로 나누면 환산급여 3,600만 원입니다. 환산급여공제 2,480만 원을 빼면 과세표준 1,120만 원입니다.</p>
+<p>결과: 퇴직소득세 112만 원, 지방소득세 112,000원으로 세금은 약 1.2%입니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>퇴직금은 같은 회사에서 1년 이상 계속 일하고, 4주 평균 1주 소정근로시간이 15시간 이상이어야 받을 수 있습니다.</li>
+<li>회사는 퇴직일부터 14일 안에 퇴직금을 줘야 하며, 당사자가 합의하면 기한을 늘릴 수 있습니다.</li>
+<li>평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다. 휴업이나 육아휴직 기간이 3개월 안에 있으면 그 기간을 빼고 계산하므로 금액이 달라집니다.</li>
+<li>퇴직연금(DB형, DC형)에 가입된 회사는 규약에 따라 금액이 정해집니다. DC형은 운용 수익에 따라 받는 돈이 달라집니다.</li>
+<li>55세 미만은 원칙적으로 개인형 퇴직연금(IRP) 계좌로 받습니다. IRP에서 연금으로 나눠 받으면 퇴직소득세를 30%(연금 수령 10년 초과분은 40%) 덜 냅니다.</li>
+</ul>
+<h2>용어 풀이</h2>
+<ul>
+<li><b>평균임금</b>: 퇴직 전 3개월 동안 받은 임금 총액을 그 기간 날짜 수로 나눈 하루치 임금입니다.</li>
+<li><b>통상임금</b>: 정해진 근로에 대해 정기적, 일률적으로 주기로 한 임금입니다.</li>
+<li><b>환산급여</b>: 근속연수가 다른 사람끼리 세금을 고르게 매기려고 퇴직금을 1년치로 바꿔 12배 한 값입니다.</li>
+</ul>
+<p class="src">기준: 고용노동부(근로자퇴직급여 보장법, 평균임금 산정), 국세청(퇴직소득세 근속연수공제·환산급여공제·기본세율), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>퇴직금은 1년에서 하루만 모자라도 못 받나요?</summary><p>법정 퇴직금은 계속근로기간이 1년 이상이어야 생깁니다. 마지막 근무일 다음 날이 입사 1년이 되는 날이어야 하므로 날짜를 꼭 확인하세요.</p></details>
+<details><summary>상여금과 연차수당도 퇴직금에 들어가나요?</summary><p>정기적으로 받는 상여금과 퇴직 전 1년 동안 생긴 연차수당은 1년치의 3/12만큼 3개월 임금에 더합니다. 이 계산기의 칸에 1년 총액을 넣으면 자동으로 반영됩니다.</p></details>
+<details><summary>퇴직금에도 세금을 내나요?</summary><p>퇴직소득세와 그 10%인 지방소득세를 냅니다. 근속연수공제와 환산급여공제가 커서 일반 월급보다 세율이 훨씬 낮습니다.</p></details>
+<details><summary>퇴직금은 언제까지 받아야 하나요?</summary><p>회사는 퇴직일부터 14일 안에 지급해야 합니다. 특별한 사정이 있으면 당사자 합의로 늦출 수 있고, 받지 못하면 고용노동부에 진정을 낼 수 있습니다.</p></details>
+</section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
 <ul><li><a href="https://lifecube.kr/severance-interim-payment-conditions/">퇴직금 중간정산 조건 9가지, 주택 구입·전세금·의료비 기준 정리</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li><li><a href="https://lifecube.kr/retirement-pay-external-reserve-mandate/">퇴직금 사외적립 의무화 언제부터? 2028년 단계 시행, 내 회사는 어떻게 되나</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li></ul>
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/" aria-current="page">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/" aria-current="page">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

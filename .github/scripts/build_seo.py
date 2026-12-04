@@ -288,7 +288,7 @@ def main():
             f.write_text(s2, encoding='utf-8')
             changed += 1
     urls = ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{git_date(str(f.relative_to(ROOT)))}</lastmod></url>\n'
-                   for p, f, _ in pages + [(p, f, None) for p, f, _ in news_pages()] if f.exists())
+                   for p, f, _ in pages if f.exists())   # 12-04 뉴스픽(남의 기사 링크 모음)은 noindex·사이트맵 제외 — 애드센스 「가치 없는 콘텐츠」 대응
     sm = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
     if (ROOT / 'sitemap.xml').read_text(encoding='utf-8') != sm:
         (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')

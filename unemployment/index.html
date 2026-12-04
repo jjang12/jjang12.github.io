@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="실업급여 계산기 2026 - 구직급여 하루 금액·받는 기간·총액">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/unemployment.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실업급여 계산기","url":"https://jjangtool.com/unemployment/","description":"퇴사 전 3개월 급여와 나이, 고용보험 가입기간을 넣으면 2026년 기준(1일 상한 68,100원·하한 66,048원) 구직급여 하루 금액과 받는 일수, 총 수령액을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"실업급여 계산기","item":"https://jjangtool.com/unemployment/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실업급여 계산기","url":"https://jjangtool.com/unemployment/","description":"퇴사 전 3개월 급여와 나이, 고용보험 가입기간을 넣으면 2026년 기준(1일 상한 68,100원·하한 66,048원) 구직급여 하루 금액과 받는 일수, 총 수령액을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"실업급여 계산기","item":"https://jjangtool.com/unemployment/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 실업급여 최대 금액은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"하루 상한액은 68,100원입니다. 50세 이상이고 가입기간이 10년 이상이면 270일을 받아 최대 18,387,000원입니다."}},{"@type":"Question","name":"월급이 적어도 실업급여를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"평균임금의 60%가 하한액보다 적으면 하한액을 받습니다. 하루 8시간 근무자는 2026년 하루 66,048원입니다."}},{"@type":"Question","name":"자진퇴사해도 실업급여가 나오나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로는 받을 수 없습니다. 다만 임금 체불, 통근이 어려워진 이사, 질병, 직장 내 괴롭힘 같은 정당한 사유가 증빙되면 고용센터 판단으로 받을 수 있습니다."}},{"@type":"Question","name":"실업급여는 언제부터 언제까지 받나요?","acceptedAnswer":{"@type":"Answer","text":"수급 자격을 인정받고 대기기간 7일이 지난 뒤부터 소정급여일수만큼 받습니다. 모든 지급은 퇴사 다음 날부터 12개월 안에 끝나야 합니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -50,19 +50,74 @@
 <table class="kv" id="kv"></table>
 <h2>받는 기간 (소정급여일수)</h2>
 <div class="tbl-wrap"><table class="list" id="days"><thead><tr><th>고용보험 가입기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p><b>하루 금액</b> = 퇴사 전 3개월 1일 평균임금 × 60%. 다만 하루 <b>68,100원</b>을 넘으면 68,100원, 하한액(2026년 최저임금 10,320원 × 80% × 하루 소정근로시간, 8시간이면 <b>66,048원</b>)보다 적으면 하한액을 줍니다. 평균임금은 3개월 급여 합계를 그 기간의 날짜 수(89~92일)로 나눈 값입니다.</p>
-  <p><b>받을 수 있는 조건</b>: 퇴사 전 18개월 동안 고용보험 가입 일수(피보험단위기간)가 180일 이상이고, 권고사직·계약 만료·폐업처럼 본인 뜻이 아닌 이유로 그만뒀으며, 일할 의사와 능력이 있어 적극적으로 구직활동을 해야 합니다. 자발적 퇴사는 원칙적으로 받을 수 없지만 임금 체불·통근 곤란 등 정당한 사유가 인정되면 받을 수 있습니다.</p>
-  <p>구직급여는 퇴사 다음 날부터 12개월 안에 받아야 하므로, 퇴사 뒤 바로 고용24에서 구직 등록과 수급 자격 신청을 하세요. 처음 7일은 대기기간이라 지급되지 않습니다. 최종 금액은 고용센터에서 정합니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>실업급여 가운데 가장 중심이 되는 구직급여는 퇴사 전 평균임금의 60%를 하루 금액으로 정하고, 나이와 고용보험 가입기간에 따라 정해진 날수만큼 줍니다. 이 계산기는 2026년 1월 1일 이후 퇴사한 경우를 기준으로 합니다.</p>
+<div class="formula">하루 구직급여 = 1일 평균임금 × 60% (하한액 이상, 상한액 68,100원 이하)<br>총 수령액 = 하루 구직급여 × 소정급여일수</div>
+<ol>
+<li>퇴사일(마지막 근무일 다음 날) 전 3개월 동안 받은 세전 임금 총액을 그 기간의 날짜 수(89~92일)로 나눠 1일 평균임금을 구합니다.</li>
+<li>1일 평균임금에 60%를 곱합니다.</li>
+<li>그 금액이 상한액 68,100원보다 많으면 68,100원, 하한액보다 적으면 하한액을 줍니다.</li>
+<li>하한액은 최저임금 × 80% × 하루 소정근로시간입니다. 2026년 8시간 근무자는 10,320원 × 80% × 8 = 66,048원입니다.</li>
+<li>퇴사 당시 나이와 고용보험 가입기간으로 소정급여일수를 찾아 곱합니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th>2026년 값</th></tr>
+<tr><td>하루 상한액</td><td>68,100원 (2026년 1월 1일 이후 퇴사자)</td></tr>
+<tr><td>하루 하한액(8시간)</td><td>66,048원</td></tr>
+<tr><td>하루 하한액(4시간)</td><td>33,024원</td></tr>
+<tr><td>30일 기준 상한</td><td>약 204만 3,000원</td></tr>
+<tr><td>30일 기준 하한(8시간)</td><td>약 198만 1,440원</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>고용보험 가입기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr>
+<tr><td>1년 미만</td><td>120일</td><td>120일</td></tr>
+<tr><td>1년 이상 3년 미만</td><td>150일</td><td>180일</td></tr>
+<tr><td>3년 이상 5년 미만</td><td>180일</td><td>210일</td></tr>
+<tr><td>5년 이상 10년 미만</td><td>210일</td><td>240일</td></tr>
+<tr><td>10년 이상</td><td>240일</td><td>270일</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>월급 300만 원(3개월 900만 원), 8시간 근무, 45세, 가입 4년</b></p>
+<p>2026년 11월 30일 마지막 근무라면 3개월 날짜 수는 91일입니다. 900만 원 ÷ 91일 = 98,901원, 60%는 59,340원입니다. 하한액 66,048원보다 적으므로 하한액을 받습니다. 소정급여일수는 180일입니다.</p>
+<p>결과: 하루 66,048원 × 180일 = 총 11,888,640원입니다.</p></div>
+<div class="ex"><p><b>월급 500만 원(3개월 1,500만 원), 8시간 근무, 52세, 가입 12년</b></p>
+<p>1,500만 원 ÷ 91일 = 164,835원, 60%는 98,901원입니다. 상한액 68,100원을 넘으므로 68,100원을 받습니다. 소정급여일수는 270일입니다.</p>
+<p>결과: 하루 68,100원 × 270일 = 총 18,387,000원입니다.</p></div>
+<div class="ex"><p><b>월급 100만 원(3개월 300만 원), 하루 4시간 근무, 30세, 가입 2년</b></p>
+<p>300만 원 ÷ 91일 = 32,967원, 60%는 19,780원입니다. 4시간 근무자의 하한액은 10,320원 × 80% × 4 = 33,024원이므로 하한액을 받습니다. 소정급여일수는 150일입니다.</p>
+<p>결과: 하루 33,024원 × 150일 = 총 4,953,600원입니다.</p></div>
+<h2>받을 수 있는 조건</h2>
+<ul>
+<li>퇴사 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 합니다. 피보험단위기간은 임금을 받은 날을 세므로 보통 주말 무급휴일은 빠집니다.</li>
+<li>권고사직, 계약 만료, 폐업, 경영상 해고처럼 본인 뜻과 상관없이 그만둬야 합니다. 자발적 퇴사는 원칙적으로 받을 수 없지만, 임금 체불, 통근 곤란, 질병 등 정당한 사유가 인정되면 받을 수 있습니다.</li>
+<li>일할 의사와 능력이 있고, 재취업을 위해 적극적으로 구직활동을 해야 합니다.</li>
+</ul>
+<h2>주의할 점</h2>
+<ul>
+<li>구직급여는 퇴사 다음 날부터 12개월 안에만 받을 수 있습니다. 늦게 신청하면 남은 날수를 다 받지 못할 수 있으니 퇴사 뒤 바로 고용24에서 구직 등록과 수급 자격 신청을 하세요.</li>
+<li>수급 자격 인정 뒤 처음 7일은 대기기간이라 돈이 나오지 않습니다.</li>
+<li>받는 동안 정해진 날에 실업 인정을 받아야 하며, 일하거나 소득이 생기면 반드시 신고해야 합니다. 숨기면 부정수급으로 반환과 추가 징수 대상이 됩니다.</li>
+<li>2025년 12월 31일 이전에 퇴사했다면 상한액이 66,000원입니다.</li>
+<li>최종 금액과 날수는 고용센터가 확정합니다. 이 계산기는 예상값입니다.</li>
+</ul>
+<p class="src">기준: 고용노동부·고용24(구직급여 상한액·하한액, 소정급여일수, 수급 요건), 최저임금위원회(2026년 최저임금), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>2026년 실업급여 최대 금액은 얼마인가요?</summary><p>하루 상한액은 68,100원입니다. 50세 이상이고 가입기간이 10년 이상이면 270일을 받아 최대 18,387,000원입니다.</p></details>
+<details><summary>월급이 적어도 실업급여를 받을 수 있나요?</summary><p>평균임금의 60%가 하한액보다 적으면 하한액을 받습니다. 하루 8시간 근무자는 2026년 하루 66,048원입니다.</p></details>
+<details><summary>자진퇴사해도 실업급여가 나오나요?</summary><p>원칙적으로는 받을 수 없습니다. 다만 임금 체불, 통근이 어려워진 이사, 질병, 직장 내 괴롭힘 같은 정당한 사유가 증빙되면 고용센터 판단으로 받을 수 있습니다.</p></details>
+<details><summary>실업급여는 언제부터 언제까지 받나요?</summary><p>수급 자격을 인정받고 대기기간 7일이 지난 뒤부터 소정급여일수만큼 받습니다. 모든 지급은 퇴사 다음 날부터 12개월 안에 끝나야 합니다.</p></details>
+</section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
 <ul><li><a href="https://lifecube.kr/unemployment-benefit-voluntary-quit-reasons/">실업급여 자진퇴사 인정 사유 13가지, 통근 왕복 3시간 기준과 증빙</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li></ul>
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/" aria-current="page">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/" aria-current="page">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="시급 계산기 · 주휴수당 계산기 2026 - 최저임금 월급 환산">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/hourly.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"시급 · 주휴수당 계산기","url":"https://jjangtool.com/hourly/","description":"시급과 하루 근무시간, 주 근무일수를 넣으면 주휴수당과 주급, 월급(209시간 기준), 연봉 환산액을 계산합니다. 2026년 최저임금 10,320원, 2027년 10,700원 반영.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"시급 · 주휴수당 계산기","item":"https://jjangtool.com/hourly/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"시급 · 주휴수당 계산기","url":"https://jjangtool.com/hourly/","description":"시급과 하루 근무시간, 주 근무일수를 넣으면 주휴수당과 주급, 월급(209시간 기준), 연봉 환산액을 계산합니다. 2026년 최저임금 10,320원, 2027년 10,700원 반영.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"시급 · 주휴수당 계산기","item":"https://jjangtool.com/hourly/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 최저임금 월급은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"주 40시간 근무, 월 209시간 기준으로 2,156,880원입니다. 2027년에는 시급 10,700원, 월 2,236,300원으로 오릅니다."}},{"@type":"Question","name":"주휴수당은 어떤 조건이면 받나요?","acceptedAnswer":{"@type":"Answer","text":"1주 소정근로시간이 15시간 이상이고, 그 주에 정해진 근무일을 모두 나오면 받습니다. 아르바이트와 단시간 근로자도 같은 조건입니다."}},{"@type":"Question","name":"주 15시간 미만이면 주휴수당이 전혀 없나요?","acceptedAnswer":{"@type":"Answer","text":"네, 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴일과 주휴수당, 퇴직금, 연차휴가 규정이 적용되지 않습니다."}},{"@type":"Question","name":"주휴수당이 월급에 포함돼 있는지 어떻게 아나요?","acceptedAnswer":{"@type":"Answer","text":"월급을 (주 근무시간 + 주휴시간) × 4.345로 나눈 값이 최저시급 이상이면 주휴수당을 포함해 최저임금을 지킨 것입니다. 근로계약서에 시급과 주휴수당이 따로 적혀 있는지도 확인하세요."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="kkultiplab">
@@ -51,12 +51,58 @@
 <table class="kv" id="kv"></table>
 <h2>최저임금 기준 주 근무시간별 월급</h2>
 <div class="tbl-wrap"><table class="list" id="list"><thead><tr><th>주 근무시간</th><th>주휴시간</th><th>2026년 월급</th><th>2027년 월급</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p><b>주휴수당</b>은 1주 소정근로시간이 15시간 이상이고 그 주를 개근하면 받습니다. 주휴시간 = 주 근무시간 ÷ 40 × 8시간(최대 8시간), 주휴수당 = 주휴시간 × 시급입니다.</p>
-  <p><b>월급</b>은 (주 근무시간 + 주휴시간) × 한 달 평균 주 수(365 ÷ 7 ÷ 12 ≈ 4.345주) × 시급으로 계산합니다. 주 40시간이면 월 209시간입니다. 2026년 최저임금 월급은 2,156,880원, 2027년은 2,236,300원입니다.</p>
-  <p>연장·야간·휴일근로 가산수당(50%)과 4대보험·소득세 공제는 넣지 않았습니다. 5인 미만 사업장은 가산수당 규정이 다르게 적용됩니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>시급제로 일하면 실제 일한 시간에 대한 임금에 더해, 1주 소정근로시간이 15시간 이상이고 그 주를 개근하면 하루치 유급휴일 수당인 주휴수당을 받습니다. 이 계산기는 주휴수당을 포함한 주급, 월급, 연봉 환산액을 구합니다.</p>
+<div class="formula">주휴시간 = 주 근무시간 ÷ 40 × 8시간 (최대 8시간)<br>주휴수당 = 주휴시간 × 시급<br>월급 = (주 근무시간 + 주휴시간) × 4.345주 × 시급</div>
+<ol>
+<li>하루 근무시간 × 주 근무일수로 주 근무시간을 구합니다.</li>
+<li>주 근무시간이 15시간 이상이면 주휴시간을 계산합니다. 15시간 미만이면 주휴수당이 없습니다.</li>
+<li>주 근무시간과 주휴시간을 더해 한 달 평균 주 수(365 ÷ 7 ÷ 12 ≈ 4.345주)를 곱하고, 반올림한 시간에 시급을 곱해 월급을 구합니다.</li>
+<li>3.3%를 체크하면 사업소득 원천징수(소득세 3%, 지방소득세 0.3%)를 뺀 금액을 보여 줍니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<tr><th>구분</th><th>2026년</th><th>2027년</th></tr>
+<tr><td>최저시급</td><td>10,320원</td><td>10,700원</td></tr>
+<tr><td>주 40시간 월 환산(209시간)</td><td>2,156,880원</td><td>2,236,300원</td></tr>
+<tr><td>주 40시간 주휴수당(8시간)</td><td>82,560원</td><td>85,600원</td></tr>
+<tr><td>전년 대비 인상</td><td>290원(2.9%)</td><td>380원(3.7%)</td></tr>
+</table></div>
+<p>2027년 최저임금은 2026년 7월 14일 최저임금위원회가 의결해 고시됐고, 2027년 1월 1일부터 적용됩니다. 2026년 12월 31일까지는 10,320원이 기준입니다.</p>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>시급 10,320원, 하루 8시간, 주 5일</b></p>
+<p>주 근무시간 40시간, 주휴시간 8시간, 주휴수당 82,560원, 주급 495,360원입니다. 월 시간은 48 × 4.345 ≈ 209시간입니다.</p>
+<p>결과: 월급 2,156,880원, 연봉 환산 25,882,560원입니다.</p></div>
+<div class="ex"><p><b>시급 10,320원, 하루 5시간, 주 4일, 3.3% 공제</b></p>
+<p>주 근무시간 20시간이라 주휴시간은 20 ÷ 40 × 8 = 4시간, 주휴수당 41,280원입니다. 월 시간은 24 × 4.345 ≈ 104시간, 월급은 1,073,280원입니다. 3.3% 원천징수 35,410원을 빼면 1,037,870원입니다.</p>
+<p>결과: 손에 받는 월급 약 1,037,870원입니다.</p></div>
+<div class="ex"><p><b>시급 10,320원, 하루 3시간, 주 4일</b></p>
+<p>주 근무시간이 12시간으로 15시간 미만이라 주휴수당이 없습니다. 월 시간은 12 × 4.345 ≈ 52시간입니다.</p>
+<p>결과: 월급 536,640원입니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>주휴수당은 약속한 근무일을 모두 나와야 받습니다. 지각이나 조퇴는 결근이 아니지만, 무단결근이 있는 주는 주휴수당이 없습니다.</li>
+<li>연장, 야간(밤 10시~오전 6시), 휴일근로는 통상임금의 50%를 더 받습니다. 다만 상시 근로자 5인 미만 사업장은 이 가산수당 규정이 적용되지 않습니다. 이 계산기에는 가산수당을 넣지 않았습니다.</li>
+<li>4대보험에 가입한 근로자는 3.3% 대신 국민연금, 건강보험, 고용보험료와 근로소득세를 뗍니다.</li>
+<li>수습 3개월 동안은 1년 이상 계약한 경우에 한해 최저임금의 90%까지 줄 수 있지만, 단순노무직은 감액할 수 없습니다.</li>
+<li>월 시간을 반올림하므로 회사 계산과 몇백 원 차이가 날 수 있습니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>아르바이트 공고의 시급이 월급으로 얼마인지 볼 때</li>
+<li>월급을 시간으로 나눠 최저임금 위반인지 확인할 때</li>
+<li>주 15시간을 넘길지 고민될 때 주휴수당 차이를 볼 때</li>
+</ul>
+<p class="src">기준: 고용노동부·최저임금위원회(2026년·2027년 최저임금 고시, 근로기준법 주휴일·가산수당), 국세청(사업소득 원천징수 3.3%), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>2026년 최저임금 월급은 얼마인가요?</summary><p>주 40시간 근무, 월 209시간 기준으로 2,156,880원입니다. 2027년에는 시급 10,700원, 월 2,236,300원으로 오릅니다.</p></details>
+<details><summary>주휴수당은 어떤 조건이면 받나요?</summary><p>1주 소정근로시간이 15시간 이상이고, 그 주에 정해진 근무일을 모두 나오면 받습니다. 아르바이트와 단시간 근로자도 같은 조건입니다.</p></details>
+<details><summary>주 15시간 미만이면 주휴수당이 전혀 없나요?</summary><p>네, 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴일과 주휴수당, 퇴직금, 연차휴가 규정이 적용되지 않습니다.</p></details>
+<details><summary>주휴수당이 월급에 포함돼 있는지 어떻게 아나요?</summary><p>월급을 (주 근무시간 + 주휴시간) × 4.345로 나눈 값이 최저시급 이상이면 주휴수당을 포함해 최저임금을 지킨 것입니다. 근로계약서에 시급과 주휴수당이 따로 적혀 있는지도 확인하세요.</p></details>
+</section>
 <!-- yearly:list -->
 <h2>연도별 최저임금</h2>
 <p><a href="/hourly/minimum-wage/">2027년 최저시급 10,700원과 연도별 최저임금·월급 환산표 보기</a></p>
@@ -67,7 +113,7 @@
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/" aria-current="page">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/" aria-current="page">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

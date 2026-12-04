@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="학점 계산기 - 평점 평균(4.5·4.3 만점), 전공 평점, 목표 학점">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/gpa.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"학점 계산기","url":"https://jjangtool.com/gpa/","description":"과목별 학점과 성적을 넣으면 4.5·4.3·4.0 만점 평점 평균과 전공 평점, 이수 학점을 계산합니다. P/F 과목은 빼고, 목표 평점까지 남은 학기에 필요한 평점도 알려 줍니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"학점 계산기","item":"https://jjangtool.com/gpa/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"학점 계산기","url":"https://jjangtool.com/gpa/","description":"과목별 학점과 성적을 넣으면 4.5·4.3·4.0 만점 평점 평균과 전공 평점, 이수 학점을 계산합니다. P/F 과목은 빼고, 목표 평점까지 남은 학기에 필요한 평점도 알려 줍니다.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"학점 계산기","item":"https://jjangtool.com/gpa/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"P/F 과목은 평점에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"대부분의 학교에서 P(통과)는 졸업에 필요한 이수 학점에는 들어가지만 평점 계산에서는 빠집니다. 그래서 P 과목이 많아도 평점은 오르지도 내리지도 않습니다. NP는 학점도 인정되지 않습니다."}},{"@type":"Question","name":"F를 받으면 평점이 얼마나 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"F는 0점으로 평점에 들어가고 학점은 인정되지 않습니다. 예를 들어 15학점 평균 4.0인 학기에 3학점 F가 하나 더 있으면 60 ÷ 18 = 3.33으로 크게 떨어집니다. 재수강으로 회복할 수 있는지는 학교 학칙을 확인합니다."}},{"@type":"Question","name":"4.3 만점 학점을 4.5 만점으로 바꾸려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"회사나 학교가 정한 환산표가 있으면 그것을 따릅니다. 따로 없으면 평점 ÷ 4.3 × 4.5처럼 단순 비례로 어림하기도 하지만, 등급 점수가 서로 달라 정확한 환산은 아닙니다. 지원서에는 원래 평점과 만점을 함께 적는 것이 안전합니다."}},{"@type":"Question","name":"성적표 평점과 계산 결과가 조금 달라요.","acceptedAnswer":{"@type":"Answer","text":"소수점을 버리는지 반올림하는지, 재수강 전 성적이나 F가 평점에서 빠지는지가 학교마다 달라서 생기는 차이입니다. 학교 포털의 성적 계산 기준이나 학사 규정을 확인해 같은 방식으로 맞춰 보세요."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="jisik_plus">
@@ -59,14 +59,67 @@
 </div>
 <div class="panel"><div class="big" id="tMain"></div><div class="note" id="tSub" style="margin-top:6px"></div></div>
 
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>평점 평균 = Σ(과목 학점 × 성적 점수) ÷ 성적이 나오는 과목의 학점 합. P(통과)·NP·S·U 과목은 이수 학점에는 들어가지만 평점에는 넣지 않고, F는 평점에 0점으로 들어가며 이수 학점에서는 빠집니다.</p>
-  <p>4.5 만점과 4.3 만점의 점수표, 재수강 처리, 백분율 환산식은 학교마다 다릅니다(예: 4.5 만점 백분율 = 평점 × 20 + 10 처럼 학교 학칙으로 정함). 정확한 값은 학교 학사 규정을 확인하세요. 다른 만점으로 바꾼 값은 단순 비례(평점 ÷ 만점 × 새 만점)로 참고용입니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>학점 평점은 과목마다 받은 성적 점수에 그 과목의 학점을 곱해 모두 더한 뒤, 성적이 매겨진 과목의 학점 합으로 나눈 가중 평균입니다. 3학점 과목은 1학점 과목보다 평점에 세 배 더 크게 반영됩니다.</p>
+<div class="formula">평점 평균 = Σ(과목 학점 × 성적 점수) ÷ 평점에 반영되는 과목의 학점 합<br>필요 평점 = (목표 평점 × (지금까지 학점 + 앞으로 들을 학점) − 지금 평점 × 지금까지 학점) ÷ 앞으로 들을 학점</div>
+<ol>
+<li>만점 기준(4.5, 4.3, 4.0)을 고릅니다. 학교 성적표에 적힌 A+ 점수를 보면 알 수 있습니다.</li>
+<li>과목마다 학점과 성적을 고르고, 전공 과목이면 전공 칸에 표시합니다.</li>
+<li>P(통과)는 이수 학점에만 더하고 평점에는 넣지 않습니다. NP는 둘 다 넣지 않습니다.</li>
+<li>F는 0점으로 평점에 들어가지만 이수 학점에서는 빠집니다.</li>
+<li>평점은 소수 셋째 자리에서 버려 둘째 자리까지 보여 주고, 전공 과목만 따로 모아 전공 평점도 계산합니다.</li>
+</ol>
+<h2>만점별 성적 점수표</h2>
+<p>우리나라 대학은 4.5 만점과 4.3 만점을 주로 씁니다. 4.3 만점은 A−, B− 같은 마이너스 등급이 있어 등급이 더 잘게 나뉩니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>등급</th><th>4.5 만점</th><th>4.3 만점</th><th>4.5 만점 학교의 흔한 점수 구간</th></tr></thead>
+<tbody>
+<tr><td>A+</td><td>4.5</td><td>4.3</td><td>95 ~ 100점</td></tr>
+<tr><td>A0</td><td>4.0</td><td>4.0</td><td>90 ~ 94점</td></tr>
+<tr><td>A−</td><td>없음</td><td>3.7</td><td>-</td></tr>
+<tr><td>B+</td><td>3.5</td><td>3.3</td><td>85 ~ 89점</td></tr>
+<tr><td>B0</td><td>3.0</td><td>3.0</td><td>80 ~ 84점</td></tr>
+<tr><td>B−</td><td>없음</td><td>2.7</td><td>-</td></tr>
+<tr><td>C+</td><td>2.5</td><td>2.3</td><td>75 ~ 79점</td></tr>
+<tr><td>C0</td><td>2.0</td><td>2.0</td><td>70 ~ 74점</td></tr>
+<tr><td>C−</td><td>없음</td><td>1.7</td><td>-</td></tr>
+<tr><td>D+</td><td>1.5</td><td>1.3</td><td>65 ~ 69점</td></tr>
+<tr><td>D0</td><td>1.0</td><td>1.0</td><td>60 ~ 64점</td></tr>
+<tr><td>D−</td><td>없음</td><td>0.7</td><td>-</td></tr>
+<tr><td>F</td><td>0</td><td>0</td><td>60점 미만</td></tr>
+</tbody></table></div>
+<p>4.5 만점 점수표는 명지대학교 학사 안내, 4.3 만점 점수표는 서울대학교 학업성적 처리 규정과 같습니다. 점수 구간은 한양대학교, 아주대학교, 전남대학교 학칙에 공통으로 나오는 구간이며, 상대평가 비율과 구간은 학교마다 다를 수 있습니다.</p>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>예시 1.</b> 4.5 만점, 전공필수 3학점 A+, 교양 2학점 B+, 전공선택 3학점 A0, 실습 1학점 P</p><p>3 × 4.5 + 2 × 3.5 + 3 × 4.0 = 13.5 + 7 + 12 = 32.5입니다. P 과목을 뺀 8학점으로 나누면 32.5 ÷ 8 = 4.0625, 화면에는 4.06으로 나옵니다. 이수 학점은 P를 더해 9학점이고, 전공 평점은 (13.5 + 12) ÷ 6 = 4.25입니다.</p></div>
+<div class="ex"><p><b>예시 2.</b> 4.3 만점, 3학점 A+, 3학점 B0, 2학점 A−, 3학점 F</p><p>3 × 4.3 + 3 × 3.0 + 2 × 3.7 + 3 × 0 = 12.9 + 9 + 7.4 + 0 = 29.3입니다. F도 평점에 들어가므로 11학점으로 나눠 29.3 ÷ 11 = 2.663…, 2.66입니다. 이수 학점은 F를 뺀 8학점입니다.</p></div>
+<div class="ex"><p><b>예시 3.</b> 지금 평점 3.5(60학점), 앞으로 18학점, 목표 3.7</p><p>(3.7 × 78 − 3.5 × 60) ÷ 18 = (288.6 − 210) ÷ 18 = 4.37입니다. 남은 18학점을 평균 4.37 이상으로 받아야 합니다. 모두 A+를 받으면 (210 + 4.5 × 18) ÷ 78 = 3.73까지 올릴 수 있습니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>소수점 처리는 학교마다 다릅니다. 이 계산기는 셋째 자리에서 버리지만, 셋째 자리에서 반올림하는 학교도 있어 0.01 차이가 날 수 있습니다.</li>
+<li>재수강, 학점 포기, 계절학기, 다른 학교에서 딴 학점을 평점에 어떻게 넣는지는 학칙으로 정합니다. 재수강하면 이전 성적을 지우고 새 성적만 넣는 학교가 많지만, 받을 수 있는 최고 등급을 제한하는 곳도 있습니다.</li>
+<li>백분율(100점) 환산식도 학교 학칙으로 정합니다. 이 계산기의 백분율은 평점 ÷ 만점 × 100으로 구한 단순 비례 값이라 성적증명서의 환산 점수와 다를 수 있습니다.</li>
+<li>4.3 만점과 4.5 만점 사이 환산은 등급 구조가 달라 단순 비례로 바꾸지 않는 경우가 많습니다. 화면의 바꾼 값은 참고용으로만 씁니다.</li>
+<li>입력한 과목은 이 브라우저에만 저장되므로 다른 기기에서는 다시 넣어야 합니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>학기 성적이 나오기 전에 예상 평점을 미리 계산할 때</li>
+<li>장학금, 복수전공, 교환학생 지원에 필요한 평점 기준을 넘는지 확인할 때</li>
+<li>졸업 전까지 목표 평점을 맞추려면 남은 학기에 몇 점이 필요한지 알고 싶을 때</li>
+</ul>
+<p class="src">기준: 서울대학교 학업성적 처리 규정(별표 1), 명지대학교 평점과 평점평균 계산법 안내, 한양대학교·아주대학교·전남대학교 성적 평가 기준, 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>P/F 과목은 평점에 들어가나요?</summary><p>대부분의 학교에서 P(통과)는 졸업에 필요한 이수 학점에는 들어가지만 평점 계산에서는 빠집니다. 그래서 P 과목이 많아도 평점은 오르지도 내리지도 않습니다. NP는 학점도 인정되지 않습니다.</p></details>
+<details><summary>F를 받으면 평점이 얼마나 떨어지나요?</summary><p>F는 0점으로 평점에 들어가고 학점은 인정되지 않습니다. 예를 들어 15학점 평균 4.0인 학기에 3학점 F가 하나 더 있으면 60 ÷ 18 = 3.33으로 크게 떨어집니다. 재수강으로 회복할 수 있는지는 학교 학칙을 확인합니다.</p></details>
+<details><summary>4.3 만점 학점을 4.5 만점으로 바꾸려면 어떻게 하나요?</summary><p>회사나 학교가 정한 환산표가 있으면 그것을 따릅니다. 따로 없으면 평점 ÷ 4.3 × 4.5처럼 단순 비례로 어림하기도 하지만, 등급 점수가 서로 달라 정확한 환산은 아닙니다. 지원서에는 원래 평점과 만점을 함께 적는 것이 안전합니다.</p></details>
+<details><summary>성적표 평점과 계산 결과가 조금 달라요.</summary><p>소수점을 버리는지 반올림하는지, 재수강 전 성적이나 F가 평점에서 빠지는지가 학교마다 달라서 생기는 차이입니다. 학교 포털의 성적 계산 기준이나 학사 규정을 확인해 같은 방식으로 맞춰 보세요.</p></details>
+</section>
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/" aria-current="page">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/" aria-current="page">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

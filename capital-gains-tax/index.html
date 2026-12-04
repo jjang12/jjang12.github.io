@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>양도소득세 계산기 - 부동산 양도세, 1세대 1주택 비과세·장기보유특별공제 어림 계산 | 짱툴</title>
+<meta name="description" content="양도가액, 취득가액, 필요경비, 보유·거주 기간을 넣으면 주택 양도소득세와 지방소득세를 어림 계산합니다. 1세대 1주택 12억 비과세와 초과분 안분, 장기보유특별공제 표1·표2, 기본공제 250만 원, 6~45% 누진세율, 단기 보유 세율까지 반영합니다.">
+<meta name="keywords" content="양도소득세 계산기, 양도세 계산기, 부동산 양도세, 1세대 1주택 비과세, 장기보유특별공제, 고가주택 양도세, 아파트 양도세 계산">
+<meta property="og:title" content="양도소득세 계산기 - 부동산 양도세, 1세대 1주택 비과세·장기보유특별공제 어림 계산">
+<meta property="og:description" content="양도가액, 취득가액, 필요경비, 보유·거주 기간을 넣으면 주택 양도소득세와 지방소득세를 어림 계산합니다. 1세대 1주택 12억 비과세와 초과분 안분, 장기보유특별공제 표1·표2까지 반영합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/capital-gains-tax/">
+<link rel="canonical" href="https://jjangtool.com/capital-gains-tax/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.chk{display:flex; gap:8px; align-items:center; margin:4px 0 12px}
+.warn{background:var(--soft); border-radius:12px; padding:10px 14px; margin:10px 0; font-size:14.5px}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/capital-gains-tax.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="양도소득세 계산기 - 부동산 양도세, 1세대 1주택 비과세·장기보유특별공제 어림 계산">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/capital-gains-tax.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"양도소득세 계산기 (주택)","url":"https://jjangtool.com/capital-gains-tax/","description":"양도가액, 취득가액, 필요경비, 보유·거주 기간을 넣으면 주택 양도소득세와 지방소득세를 어림 계산합니다. 1세대 1주택 12억 비과세와 초과분 안분, 장기보유특별공제 표1·표2, 기본공제 250만 원, 6~45% 누진세율, 단기 보유 세율까지 반영합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"양도소득세 계산기 (주택)","item":"https://jjangtool.com/capital-gains-tax/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1세대 1주택이면 양도세를 안 내나요?","acceptedAnswer":{"@type":"Answer","text":"2년 이상 보유(취득 때 조정대상지역이면 2년 거주도)를 채우고 양도가액이 12억 원 이하면 내지 않습니다. 12억 원을 넘으면 넘는 비율만큼의 이익에는 세금이 붙고, 대신 장기보유특별공제 표2로 최대 80%까지 깎아 줍니다."}},{"@type":"Question","name":"장기보유특별공제 80%는 어떻게 받나요?","acceptedAnswer":{"@type":"Answer","text":"1세대 1주택으로 10년 이상 보유하고 10년 이상 거주하면 보유 40%와 거주 40%를 합해 80%가 됩니다. 거주 기간이 2년보다 짧으면 표2가 아니라 표1이 적용되어 15년을 가져도 30%까지만 받습니다."}},{"@type":"Question","name":"필요경비에는 무엇을 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"취득할 때 낸 취득세, 중개보수, 법무사 비용, 그리고 발코니 확장이나 섀시 교체처럼 집의 가치를 높인 공사비를 넣을 수 있습니다. 도배, 장판, 보일러 수리 같은 유지 보수 비용은 인정되지 않습니다."}},{"@type":"Question","name":"다주택자 양도세 중과는 2026년에 어떻게 되었나요?","acceptedAnswer":{"@type":"Answer","text":"중과 유예가 2026년 5월 9일로 끝나, 5월 10일 이후 조정대상지역 주택을 팔면 기본세율에 2주택은 20%p, 3주택 이상은 30%p가 더해집니다. 이 계산기는 중과를 계산하지 않으니 해당하면 홈택스 모의계산이나 세무사 확인을 받으세요."}},{"@type":"Question","name":"양도세 신고는 언제 하나요?","acceptedAnswer":{"@type":"Answer","text":"판 날(잔금일)이 속한 달의 말일부터 2개월 안에 예정신고와 납부를 합니다. 비과세라도 12억 원 초과 고가주택은 신고 대상입니다."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="aicoinlab">
+<main>
+<h1>양도소득세 계산기 (주택)</h1>
+<p class="lead">주택을 팔 때 내는 양도소득세를 어림 계산합니다. 2026년 시행 세법 기준이며, 1세대 1주택 비과세와 장기보유특별공제, 기본공제, 누진세율, 지방소득세까지 넣었습니다.</p>
+<div class="seg" role="group" aria-label="주택 수" id="house">
+  <button type="button" data-v="one" aria-pressed="true">1세대 1주택</button>
+  <button type="button" data-v="multi" aria-pressed="false">그 밖의 경우 (다주택 등)</button>
+</div>
+<div class="row">
+  <div class="field"><label for="sale">양도가액 (판 가격, 원)</label><input id="sale" type="text" inputmode="numeric" value="1,500,000,000"></div>
+  <div class="field"><label for="acq">취득가액 (산 가격, 원)</label><input id="acq" type="text" inputmode="numeric" value="700,000,000"></div>
+</div>
+<div class="row">
+  <div class="field"><label for="exp">필요경비 (취득세·중개보수·수리비 등, 원)</label><input id="exp" type="text" inputmode="numeric" value="20,000,000"></div>
+  <div class="field"><label for="hold">보유 기간 (만 연수, 1년 미만은 0)</label><input id="hold" type="number" inputmode="numeric" min="0" max="60" value="10"></div>
+</div>
+<div class="row">
+  <div class="field"><label for="res">거주 기간 (만 연수)</label><input id="res" type="number" inputmode="numeric" min="0" max="60" value="10"></div>
+  <div class="field"><label>&nbsp;</label><label class="note chk"><input type="checkbox" id="adj"> 취득할 때 조정대상지역이었음 (비과세에 2년 거주 필요)</label></div>
+</div>
+<div class="panel"><div class="big" id="main"></div><div class="note" id="sub" style="margin-top:6px"></div></div>
+<div class="warn" id="multiNote" hidden>다주택자 중과는 반영하지 않았습니다. 2026년 5월 10일 이후 조정대상지역 주택을 팔면 2주택은 기본세율에 20%p, 3주택 이상은 30%p가 더해지고 장기보유특별공제도 받지 못합니다. 아래 결과는 중과가 없는 경우(비조정지역 주택 등)의 일반 세율 계산입니다.</div>
+<table class="kv" id="kv"></table>
+<p class="note">정확한 세액은 홈택스 양도소득세 모의계산이나 세무사 확인을 거치세요. 이 결과는 신고용이 아닌 어림값입니다.</p>
+
+<section class="guide">
+<h2>계산 방법</h2>
+<p>양도소득세는 판 값에서 산 값과 경비를 뺀 이익(양도차익)에 매깁니다. 이익에서 오래 가진 만큼 깎아 주고(장기보유특별공제), 한 해 한 번 250만 원을 더 뺀 다음 세율을 곱합니다. 이 계산기는 아래 순서를 그대로 따릅니다.</p>
+<ol>
+<li>양도차익 = 양도가액 − 취득가액 − 필요경비</li>
+<li>1세대 1주택이고 비과세 요건(2년 보유, 취득 때 조정대상지역이면 2년 거주)을 채웠다면, 양도가액 12억 원 이하는 전액 비과세입니다. 12억 원을 넘으면 넘는 비율만큼만 과세합니다.</li>
+<li>장기보유특별공제: 3년 이상 보유한 경우 과세 대상 양도차익에 공제율을 곱해 뺍니다.</li>
+<li>양도소득금액에서 기본공제 250만 원을 빼면 과세표준입니다.</li>
+<li>과세표준에 세율을 곱해 양도소득세를 구하고, 그 10%를 지방소득세로 더합니다.</li>
+</ol>
+<div class="formula">12억 초과 고가주택 과세 양도차익 = 양도차익 × (양도가액 − 12억 원) ÷ 양도가액<br>과세표준 = 과세 양도차익 − 장기보유특별공제 − 기본공제 250만 원<br>총 낼 세금 = 양도소득세 + 지방소득세(양도소득세 × 10%)</div>
+<p>금액은 모두 원 단위로 계산하고, 1원 미만은 버립니다. 보유·거주 기간은 만으로 채운 해만 셉니다. 예를 들어 9년 11개월은 9년으로 넣으세요.</p>
+
+<h2>2026년 기준표</h2>
+<h3>기본세율 (2년 이상 보유)</h3>
+<div class="tbl"><table>
+<thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+<tbody>
+<tr><td>1,400만 원 이하</td><td>6%</td><td>없음</td></tr>
+<tr><td>1,400만 원 초과 5,000만 원 이하</td><td>15%</td><td>126만 원</td></tr>
+<tr><td>5,000만 원 초과 8,800만 원 이하</td><td>24%</td><td>576만 원</td></tr>
+<tr><td>8,800만 원 초과 1억 5천만 원 이하</td><td>35%</td><td>1,544만 원</td></tr>
+<tr><td>1억 5천만 원 초과 3억 원 이하</td><td>38%</td><td>1,994만 원</td></tr>
+<tr><td>3억 원 초과 5억 원 이하</td><td>40%</td><td>2,594만 원</td></tr>
+<tr><td>5억 원 초과 10억 원 이하</td><td>42%</td><td>3,594만 원</td></tr>
+<tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+</tbody></table></div>
+<h3>주택 단기 보유 세율</h3>
+<div class="tbl"><table>
+<thead><tr><th>보유 기간</th><th>세율</th></tr></thead>
+<tbody><tr><td>1년 미만</td><td>70%</td></tr><tr><td>1년 이상 2년 미만</td><td>60%</td></tr><tr><td>2년 이상</td><td>기본세율 6~45%</td></tr></tbody></table></div>
+<h3>장기보유특별공제율</h3>
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>공제율</th><th>한도</th></tr></thead>
+<tbody>
+<tr><td>표1 (일반)</td><td>3년 보유 6%, 1년마다 2%p 더함</td><td>15년 이상 30%</td></tr>
+<tr><td>표2 (1세대 1주택, 2년 이상 거주)</td><td>보유: 3년 12%, 1년마다 4%p<br>거주: 2년 8%(3년 이상 보유한 경우), 3년 12%, 1년마다 4%p</td><td>보유 40% + 거주 40%, 합계 80%</td></tr>
+</tbody></table></div>
+<p>1세대 1주택이라도 거주 기간이 2년이 안 되면 표2가 아니라 표1이 적용됩니다. 이 계산기도 그렇게 계산합니다.</p>
+
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>예시 1. 1세대 1주택, 15억 원에 팔고 10년 보유·10년 거주</b></p>
+<p>취득가 7억 원, 필요경비 2,000만 원이면 양도차익은 7억 8,000만 원입니다. 12억 원을 넘는 부분의 비율은 3억 ÷ 15억 = 20%라서 과세 양도차익은 1억 5,600만 원입니다. 표2로 보유 40%와 거주 40%, 합계 80%인 1억 2,480만 원을 빼면 3,120만 원이 남고, 기본공제 250만 원을 빼면 과세표준은 2,870만 원입니다. 15% 구간이라 2,870만 원 × 15% − 126만 원 = 304만 5,000원, 지방소득세 30만 4,500원을 더해 약 334만 9,500원입니다.</p></div>
+<div class="ex"><p><b>예시 2. 1주택이 아닌 경우, 8억 원에 팔고 5년 보유</b></p>
+<p>취득가 5억 원, 필요경비 1,000만 원이면 양도차익은 2억 9,000만 원입니다. 표1로 5년 보유 10%인 2,900만 원을 빼면 2억 6,100만 원, 기본공제 뒤 과세표준은 2억 5,850만 원입니다. 38% 구간이라 2억 5,850만 원 × 38% − 1,994만 원 = 7,829만 원이고, 지방소득세 782만 9,000원을 더하면 약 8,611만 9,000원입니다. 조정대상지역 주택이라 중과 대상이면 이보다 훨씬 많아집니다.</p></div>
+<div class="ex"><p><b>예시 3. 1년이 안 돼서 판 경우</b></p>
+<p>4억 5,000만 원에 사서 필요경비 500만 원을 쓰고 5억 원에 팔면 양도차익은 4,500만 원입니다. 3년 미만이라 장기보유특별공제는 없고, 기본공제 뒤 과세표준 4,250만 원에 70%를 곱해 2,975만 원, 지방소득세를 더하면 3,272만 5,000원입니다. 이익의 70% 넘게 세금으로 나가는 셈이라, 단기 매도 전에는 꼭 계산해 보는 것이 좋습니다.</p></div>
+
+<h2>주의할 점</h2>
+<ul>
+<li>다주택자 중과는 계산에 넣지 않았습니다. 2022년 5월부터 이어진 중과 유예는 2026년 5월 9일로 끝나, 5월 10일 이후 조정대상지역 주택을 팔면 2주택 20%p, 3주택 이상 30%p 중과와 장기보유특별공제 배제가 적용됩니다. 계약 시점에 따른 경과조치가 있으니 세무사와 확인하세요.</li>
+<li>일시적 2주택, 상속주택, 농어촌주택처럼 1세대 1주택으로 보는 특례는 요건이 까다롭습니다. 특례에 해당하는지는 국세청 상담이나 세무사 확인이 필요합니다.</li>
+<li>보유 기간은 보통 취득일(잔금일 또는 등기 접수일 중 빠른 날)부터 양도일까지입니다. 거주 기간은 실제로 주민등록을 두고 산 기간입니다.</li>
+<li>필요경비로 인정되는 것은 취득세, 중개보수, 법무사 비용, 확장·섀시 같은 자본적 지출 등이고, 도배·장판 같은 수선비는 빠집니다. 영수증 같은 증빙이 있어야 합니다.</li>
+<li>분양권·조합원입주권, 토지, 상가는 세율과 공제가 다릅니다. 이 계산기는 주택만 다룹니다.</li>
+<li>양도일이 속한 달의 말일부터 2개월 안에 예정신고를 해야 합니다. 늦으면 가산세가 붙습니다.</li>
+<li>2026년 8월 정부 세제개편안에 장기보유특별공제를 거주 중심으로 바꾸는 내용이 들어 있어, 2027년 이후 양도분은 기준이 달라질 수 있습니다.</li>
+</ul>
+
+<h2>용어 풀이</h2>
+<ul>
+<li><b>1세대 1주택</b>: 양도일 현재 부부와 함께 사는 가족을 한 세대로 보고, 그 세대가 국내에 주택 한 채만 가진 경우입니다.</li>
+<li><b>고가주택</b>: 양도가액이 12억 원을 넘는 주택입니다. 1세대 1주택이어도 12억 원 초과분 이익에는 세금이 붙습니다.</li>
+<li><b>조정대상지역</b>: 집값 과열로 국토교통부가 지정한 지역입니다. 이곳에서 취득한 주택은 비과세를 받으려면 2년 이상 거주해야 합니다.</li>
+</ul>
+<p class="src">기준: 국세청 양도소득세 세율·장기보유특별공제율 안내, 소득세법·소득세법 시행령, 재정경제부 다주택 중과 유예 종료 발표(2026년 2월), 2026년 12월 확인</p>
+</section>
+
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>1세대 1주택이면 양도세를 안 내나요?</summary><p>2년 이상 보유(취득 때 조정대상지역이면 2년 거주도)를 채우고 양도가액이 12억 원 이하면 내지 않습니다. 12억 원을 넘으면 넘는 비율만큼의 이익에는 세금이 붙고, 대신 장기보유특별공제 표2로 최대 80%까지 깎아 줍니다.</p></details>
+<details><summary>장기보유특별공제 80%는 어떻게 받나요?</summary><p>1세대 1주택으로 10년 이상 보유하고 10년 이상 거주하면 보유 40%와 거주 40%를 합해 80%가 됩니다. 거주 기간이 2년보다 짧으면 표2가 아니라 표1이 적용되어 15년을 가져도 30%까지만 받습니다.</p></details>
+<details><summary>필요경비에는 무엇을 넣을 수 있나요?</summary><p>취득할 때 낸 취득세, 중개보수, 법무사 비용, 그리고 발코니 확장이나 섀시 교체처럼 집의 가치를 높인 공사비를 넣을 수 있습니다. 도배, 장판, 보일러 수리 같은 유지 보수 비용은 인정되지 않습니다.</p></details>
+<details><summary>다주택자 양도세 중과는 2026년에 어떻게 되었나요?</summary><p>중과 유예가 2026년 5월 9일로 끝나, 5월 10일 이후 조정대상지역 주택을 팔면 기본세율에 2주택은 20%p, 3주택 이상은 30%p가 더해집니다. 이 계산기는 중과를 계산하지 않으니 해당하면 홈택스 모의계산이나 세무사 확인을 받으세요.</p></details>
+<details><summary>양도세 신고는 언제 하나요?</summary><p>판 날(잔금일)이 속한 달의 말일부터 2개월 안에 예정신고와 납부를 합니다. 비과세라도 12억 원 초과 고가주택은 신고 대상입니다.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/" aria-current="page">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+['sale','acq','exp'].forEach(id => commaInput($(id)));
+
+const LIMIT = 1200000000, BASIC = 2500000;
+// 기본세율: [상한, 세율, 누진공제]
+const BR = [[14000000, 6, 0], [50000000, 15, 1260000], [88000000, 24, 5760000], [150000000, 35, 15440000],
+  [300000000, 38, 19940000], [500000000, 40, 25940000], [1000000000, 42, 35940000], [Infinity, 45, 65940000]];
+const progTax = b => { const r = BR.find(x => b <= x[0]); return Math.floor(b * r[1] / 100) - r[2]; };
+const pct = v => v + '%';
+
+const getHouse = segInit('house', calc);
+function calc(){
+  const one = getHouse() === 'one';
+  const sale = Math.floor(num($('sale').value)), acq = Math.floor(num($('acq').value)), exp = Math.floor(num($('exp').value));
+  const hold = Math.max(0, Math.floor(num($('hold').value))), res = Math.min(Math.max(0, Math.floor(num($('res').value))), hold);
+  const adj = $('adj').checked;
+  $('multiNote').hidden = one;
+  const gain = sale - acq - exp;
+  const rows = [];
+  rows.push(`<tr><th>양도차익</th><td>${fmt(gain)}원</td></tr>`);
+  if (sale <= 0 || gain <= 0){
+    $('main').innerHTML = '낼 양도소득세 <b>0</b>원'; $('sub').textContent = '양도차익이 없어 세금이 붙지 않습니다.';
+    $('kv').innerHTML = rows.join(''); return;
+  }
+  const exemptOk = one && hold >= 2 && (!adj || res >= 2);
+  let taxable = gain;
+  if (exemptOk){
+    if (sale <= LIMIT){
+      $('main').innerHTML = '1세대 1주택 비과세, 세금 <b>0</b>원';
+      $('sub').textContent = '양도가액이 12억 원 이하라 양도차익 전액이 비과세입니다.';
+      $('kv').innerHTML = rows.join('') + `<tr><th>비과세 양도차익</th><td>${fmt(gain)}원 (전액)</td></tr>`; return;
+    }
+    taxable = Number(BigInt(gain) * BigInt(sale - LIMIT) / BigInt(sale)); // 큰 수 곱셈 오차 방지
+    rows.push(`<tr><th>12억 초과분 과세 양도차익</th><td>${fmt(taxable)}원 (${((sale - LIMIT) / sale * 100).toFixed(1)}%만 과세)</td></tr>`);
+  } else if (one){
+    rows.push(`<tr><th>비과세</th><td>요건 미충족 (${hold < 2 ? '보유 2년 미만' : '조정대상지역 취득, 거주 2년 미만'})</td></tr>`);
+  }
+  // 장기보유특별공제
+  let rate = 0, label = '없음 (보유 3년 미만)';
+  if (hold >= 3){
+    if (exemptOk && res >= 2){
+      const hr = Math.min(hold, 10) * 4, rr = Math.min(res, 10) * 4;
+      rate = Math.min(hr + rr, 80); label = `표2: 보유 ${pct(hr)} + 거주 ${pct(rr)} = ${pct(rate)}`;
+    } else { rate = Math.min(hold, 15) * 2; label = `표1: ${pct(rate)}`; }
+  }
+  const ltd = Math.floor(taxable * rate / 100);
+  const income = taxable - ltd, base = Math.max(0, income - BASIC);
+  let tax, rlabel;
+  if (hold < 1){ tax = Math.floor(base * 70 / 100); rlabel = '단기 보유 70% (1년 미만)'; }
+  else if (hold < 2){ tax = Math.floor(base * 60 / 100); rlabel = '단기 보유 60% (2년 미만)'; }
+  else { tax = progTax(base); const r = BR.find(x => base <= x[0]); rlabel = `기본세율 ${r[1]}% 구간`; }
+  const local = Math.floor(tax / 10), total = tax + local;
+  rows.push(`<tr><th>장기보유특별공제</th><td>${fmt(ltd)}원 (${label})</td></tr>`,
+    `<tr><th>양도소득금액</th><td>${fmt(income)}원</td></tr>`,
+    `<tr><th>기본공제</th><td>${fmt(Math.min(BASIC, income))}원</td></tr>`,
+    `<tr><th>과세표준</th><td>${fmt(base)}원</td></tr>`,
+    `<tr><th>적용 세율</th><td>${rlabel}</td></tr>`,
+    `<tr><th>양도소득세</th><td>${fmt(tax)}원</td></tr>`,
+    `<tr><th>지방소득세 (10%)</th><td>${fmt(local)}원</td></tr>`,
+    `<tr><th>합계</th><td><b>${fmt(total)}원</b></td></tr>`);
+  $('main').innerHTML = `낼 세금 약 <b>${fmt(total)}</b>원`;
+  $('sub').textContent = `양도소득세 ${fmt(tax)}원 + 지방소득세 ${fmt(local)}원` + (gain ? ` · 양도차익 대비 ${(total / gain * 100).toFixed(1)}%` : '');
+  $('kv').innerHTML = rows.join('');
+}
+['sale','acq','exp','hold','res','adj'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

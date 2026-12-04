@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="평수 계산기 - ㎡ 평 변환, 아파트 전용면적 평수">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/pyeong.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"평수 계산기","url":"https://jjangtool.com/pyeong/","description":"제곱미터(㎡)와 평을 양방향으로 변환하고, 59㎡·84㎡ 등 아파트 전용면적별 평수를 표로 보여 줍니다. 1평 = 3.3058㎡.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"평수 계산기","item":"https://jjangtool.com/pyeong/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1평은 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"1평 = 400/121㎡, 약 3.3058㎡입니다. 거꾸로 1㎡는 0.3025평입니다."}},{"@type":"Question","name":"84㎡ 아파트는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 84㎡는 약 25.4평입니다. 흔히 「34평형」이라고 부르는 것은 계단·복도 같은 공용면적을 더한 공급면적 기준이라 숫자가 더 큽니다."}},{"@type":"Question","name":"전용면적·공급면적·계약면적은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적은 현관 안 실제 집, 공급면적은 전용면적에 계단·복도 같은 주거공용면적을 더한 것, 계약면적은 여기에 주차장·관리사무소 같은 기타공용면적까지 더한 넓이입니다."}},{"@type":"Question","name":"평을 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"2007년부터 법정 계량 단위는 제곱미터(㎡)라 광고·계약서에는 ㎡를 써야 합니다. 평은 생활에서 참고로만 씁니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"평수 계산기","url":"https://jjangtool.com/pyeong/","description":"제곱미터(㎡)와 평을 양방향으로 변환하고, 59㎡·84㎡ 등 아파트 전용면적별 평수를 표로 보여 줍니다. 1평 = 3.3058㎡.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"평수 계산기","item":"https://jjangtool.com/pyeong/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1평은 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"1평 = 400/121㎡, 약 3.3058㎡입니다. 거꾸로 1㎡는 0.3025평입니다."}},{"@type":"Question","name":"84㎡ 아파트는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 84㎡는 약 25.4평입니다. 흔히 「34평형」이라고 부르는 것은 계단·복도 같은 공용면적을 더한 공급면적 기준이라 숫자가 더 큽니다."}},{"@type":"Question","name":"전용면적·공급면적·계약면적은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적은 현관 안 실제 집, 공급면적은 전용면적에 계단·복도 같은 주거공용면적을 더한 것, 계약면적은 여기에 주차장·관리사무소 같은 기타공용면적까지 더한 넓이입니다."}},{"@type":"Question","name":"평을 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"2007년부터 법정 계량 단위는 제곱미터(㎡)라 광고·계약서에는 ㎡를 써야 합니다. 평은 생활에서 참고로만 씁니다."}},{"@type":"Question","name":"평당 가격을 ㎡당 가격으로 바꾸려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"1평이 약 3.3058㎡이므로 평당 가격을 3.3058로 나누면 ㎡당 가격이 됩니다. 거꾸로 ㎡당 가격에 3.3058을 곱하면 평당 가격입니다. 분양가의 평당 가격은 보통 공급면적 기준이라는 점도 함께 확인하세요."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -44,21 +44,68 @@
 <div class="panel"><div class="big" id="main"></div></div>
 <h2>아파트 전용면적별 평수</h2>
 <div class="tbl-wrap"><table class="list" id="tbl"><thead><tr><th>전용면적</th><th>전용 평수</th><th>흔히 부르는 평형 (공급면적)</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>1평은 400/121㎡(약 3.3058㎡)이고, 1㎡는 0.3025평입니다. 이 값으로 소수점까지 정확히 계산합니다.</p>
-  <p>「84㎡ = 34평형」처럼 부르는 평형은 계단·복도 같은 공용면적을 더한 공급면적 기준이라 단지마다 다릅니다. 표의 평형은 흔히 쓰는 대략적인 값입니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>평은 옛날부터 쓰던 넓이 단위로, 가로세로 6자(약 1.818m)인 정사각형 넓이입니다. 1자를 10/33m로 정해 두었기 때문에 1평은 (60/33)² = 3600/1089 = 400/121㎡가 됩니다. 소수로 쓰면 약 3.3058㎡이고, 거꾸로 1㎡는 정확히 0.3025평입니다. 이 계산기는 반올림한 3.3이 아니라 400/121을 그대로 써서 소수점까지 정확하게 바꿉니다.</p>
+<div class="formula">평 = ㎡ × 0.3025 (= ㎡ ÷ 3.3058)<br>㎡ = 평 × 3.3058 (= 평 × 400 ÷ 121)<br>공급면적 = 전용면적 + 주거공용면적<br>계약면적 = 공급면적 + 기타공용면적</div>
+<ol>
+<li>㎡ 칸이나 평 칸 중 아는 쪽에 숫자를 넣습니다.</li>
+<li>다른 칸이 바로 바뀌고, 위쪽에 「○㎡ = ○평」으로 크게 나옵니다.</li>
+<li>아파트라면 입력한 값이 전용면적인지 공급면적인지 먼저 확인하세요. 같은 집도 어떤 면적을 쓰느냐에 따라 평수가 8~10평 넘게 차이 납니다.</li>
+</ol>
+<p>간단히 어림할 때는 「㎡에 0.3을 곱한다」거나 「평에 3.3을 곱한다」고 외우면 편합니다. 다만 100㎡가 넘으면 오차가 1평 가까이 생기므로, 정확한 값이 필요하면 계산기를 쓰세요.</p>
+
+<h2>자주 쓰는 넓이 바로 보기</h2>
+<div class="tbl"><table>
+<thead><tr><th>제곱미터</th><th>평</th><th>평</th><th>제곱미터</th></tr></thead>
+<tbody>
+<tr><td>10㎡</td><td>3.025평</td><td>1평</td><td>3.31㎡</td></tr>
+<tr><td>20㎡</td><td>6.05평</td><td>5평</td><td>16.53㎡</td></tr>
+<tr><td>33㎡</td><td>9.98평</td><td>10평</td><td>33.06㎡</td></tr>
+<tr><td>50㎡</td><td>15.125평</td><td>20평</td><td>66.12㎡</td></tr>
+<tr><td>100㎡</td><td>30.25평</td><td>30평</td><td>99.17㎡</td></tr>
+<tr><td>165㎡</td><td>49.91평</td><td>50평</td><td>165.29㎡</td></tr>
+<tr><td>330㎡</td><td>99.83평</td><td>100평</td><td>330.58㎡</td></tr>
+</tbody></table></div>
+
+<h2>면적 용어 풀이</h2>
+<div class="tbl"><table>
+<thead><tr><th>용어</th><th>들어가는 곳</th><th>쓰이는 곳</th></tr></thead>
+<tbody>
+<tr><td>전용면적</td><td>현관 안쪽, 우리 집만 쓰는 넓이 (방, 거실, 주방, 화장실)</td><td>국민주택 규모(85㎡) 판단, 세금·대출 기준</td></tr>
+<tr><td>주거공용면적</td><td>계단, 복도, 엘리베이터, 현관 로비</td><td>공급면적 계산</td></tr>
+<tr><td>공급면적</td><td>전용면적 + 주거공용면적</td><td>분양 광고의 「○평형」, 평당 분양가</td></tr>
+<tr><td>기타공용면적</td><td>지하 주차장, 관리사무소, 경로당 등</td><td>계약면적 계산</td></tr>
+<tr><td>계약면적</td><td>공급면적 + 기타공용면적</td><td>분양 계약서</td></tr>
+<tr><td>서비스면적</td><td>발코니 (면적 계산에서 빠짐)</td><td>확장하면 실제 쓰는 공간이 넓어짐</td></tr>
+</tbody></table></div>
+
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>전용 84㎡ 아파트</b><br>84 × 0.3025 = 25.41평입니다.<br>주거공용면적이 27㎡라고 하면 공급면적은 111㎡, 111 × 0.3025 = 33.58평이라 흔히 「34평형」이라고 부릅니다.<br>결과: 실제 우리 집 넓이는 약 25평입니다.</p></div>
+<div class="ex"><p><b>전용 59㎡ 아파트</b><br>59 × 0.3025 = 17.85평입니다.<br>공급면적 기준으로는 보통 24~25평형으로 부릅니다.</p></div>
+<div class="ex"><p><b>원룸 8평이 몇 ㎡인지</b><br>8 × 400 ÷ 121 = 26.45㎡입니다.<br>매물 정보에 「전용 26.4㎡」라고 나와 있다면 약 8평입니다.</p></div>
+
+<h2>주의할 점</h2>
+<ul>
+<li>2007년 7월부터 계량에 관한 법률에 따라 평은 법정 단위가 아닙니다. 광고, 계약서, 등기부에는 ㎡로 적혀 있으니 계약 전에는 ㎡ 숫자를 기준으로 확인하세요.</li>
+<li>「○평형」은 공급면적 기준이라 같은 34평형이라도 단지마다 전용면적이 다를 수 있습니다. 집 크기를 비교할 때는 전용면적끼리 비교해야 정확합니다.</li>
+<li>오피스텔은 계약면적이나 분양면적을 크게 적는 경우가 많아, 같은 「평」이라도 아파트보다 실제 공간이 좁게 느껴질 수 있습니다.</li>
+<li>발코니 확장 여부에 따라 실제 쓰는 공간이 크게 달라지지만, 확장한 발코니는 전용면적에 들어가지 않습니다.</li>
+<li>땅(토지)은 대지 면적, 건물은 연면적 등 쓰는 기준이 따로 있으니 어떤 면적인지 먼저 확인하세요.</li>
+</ul>
+<p class="src">기준: 계량에 관한 법률(산업통상자원부 국가기술표준원 법정계량단위), 주택공급에 관한 규칙(국토교통부) 면적 산정 기준, 2026년 12월 확인</p>
+</section>
 <section class="faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>1평은 몇 제곱미터인가요?</summary><p>1평 = 400/121㎡, 약 3.3058㎡입니다. 거꾸로 1㎡는 0.3025평입니다.</p></details>
 <details><summary>84㎡ 아파트는 몇 평인가요?</summary><p>전용면적 84㎡는 약 25.4평입니다. 흔히 「34평형」이라고 부르는 것은 계단·복도 같은 공용면적을 더한 공급면적 기준이라 숫자가 더 큽니다.</p></details>
 <details><summary>전용면적·공급면적·계약면적은 무엇이 다른가요?</summary><p>전용면적은 현관 안 실제 집, 공급면적은 전용면적에 계단·복도 같은 주거공용면적을 더한 것, 계약면적은 여기에 주차장·관리사무소 같은 기타공용면적까지 더한 넓이입니다.</p></details>
 <details><summary>평을 써도 되나요?</summary><p>2007년부터 법정 계량 단위는 제곱미터(㎡)라 광고·계약서에는 ㎡를 써야 합니다. 평은 생활에서 참고로만 씁니다.</p></details>
+<details><summary>평당 가격을 ㎡당 가격으로 바꾸려면 어떻게 하나요?</summary><p>1평이 약 3.3058㎡이므로 평당 가격을 3.3058로 나누면 ㎡당 가격이 됩니다. 거꾸로 ㎡당 가격에 3.3058을 곱하면 평당 가격입니다. 분양가의 평당 가격은 보통 공급면적 기준이라는 점도 함께 확인하세요.</p></details>
 </section>
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/" aria-current="page">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/" aria-current="page">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

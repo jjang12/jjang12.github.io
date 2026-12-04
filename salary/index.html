@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="연봉 실수령액 계산기 2026 - 4대보험·소득세 공제 내역">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/salary.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"연봉 실수령액 계산기","url":"https://jjangtool.com/salary/","description":"2026년 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9% 반영. 연봉을 넣으면 월 실수령액과 공제 항목을 계산하고 연봉별 실수령액 표를 보여 줍니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"연봉 실수령액 계산기","item":"https://jjangtool.com/salary/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"연봉 실수령액 계산기","url":"https://jjangtool.com/salary/","description":"2026년 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9% 반영. 연봉을 넣으면 월 실수령액과 공제 항목을 계산하고 연봉별 실수령액 표를 보여 줍니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"연봉 실수령액 계산기","item":"https://jjangtool.com/salary/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연봉 4,000만 원이면 월급 실수령액은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"비과세 식대 월 20만 원, 본인 1명 기준으로 2026년 월 약 292만 원입니다. 공제 합계는 약 41만 원입니다."}},{"@type":"Question","name":"계산기 금액과 급여명세서가 왜 다른가요?","acceptedAnswer":{"@type":"Answer","text":"회사는 국세청 간이세액표로 소득세를 떼고, 회사마다 비과세 항목과 상여금 지급 방식이 다릅니다. 4대보험은 거의 같고 소득세에서 주로 차이가 납니다."}},{"@type":"Question","name":"부양가족 수에는 누구를 넣나요?","acceptedAnswer":{"@type":"Answer","text":"본인을 포함해 연말정산 기본공제를 받을 수 있는 가족 수를 넣습니다. 소득 요건과 나이 요건을 갖춘 배우자, 부모, 자녀 등이 해당합니다."}},{"@type":"Question","name":"퇴직금 포함 연봉은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"연봉을 13으로 나눠 12개월은 월급, 1개월분은 퇴직금으로 보는 방식입니다. 체크하면 같은 연봉이라도 월급이 줄어듭니다."}},{"@type":"Question","name":"2026년 국민연금은 얼마나 올랐나요?","acceptedAnswer":{"@type":"Answer","text":"보험료율이 9%에서 9.5%로 올라 근로자 부담은 4.5%에서 4.75%가 됐습니다. 2026년 7월부터 기준소득월액 상한은 659만 원, 하한은 41만 원입니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -47,19 +47,79 @@
 <table class="kv" id="tbl"></table>
 <h2>연봉별 실수령액 표 (본인 1명, 비과세 월 20만원)</h2>
 <div class="tbl-wrap"><table class="list" id="list"><thead><tr><th>연봉</th><th>월 세전</th><th>공제 합계</th><th>월 실수령액</th></tr></thead><tbody></tbody></table></div>
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>4대보험 근로자 부담: 국민연금 4.75%(기준소득월액 41만~659만원, 2026.7~2027.6), 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%. 각 보험료는 10원 미만을 버립니다.</p>
-  <p>소득세는 연간 총급여에서 근로소득공제, 인적공제(1인 150만원), 연금·보험료 공제를 빼고 세율을 적용한 뒤 근로소득세액공제와 표준세액공제(13만원)를 반영해 12로 나눈 값입니다. 지방소득세는 소득세의 10%입니다.</p>
-  <p>회사가 매달 떼는 소득세는 국세청 간이세액표를 쓰기 때문에 실제 명세서와 월 몇천 원 정도 차이 날 수 있으며, 20세 이하 자녀 공제는 반영하지 않았습니다. 정확한 세금은 연말정산에서 확정됩니다.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>연봉 실수령액은 세전 월급에서 4대보험 근로자 부담분과 소득세, 지방소득세를 빼고 남은 금액입니다. 이 계산기는 아래 순서로 계산합니다.</p>
+<div class="formula">월 실수령액 = 월 세전 급여 − (국민연금 + 건강보험 + 장기요양보험 + 고용보험 + 소득세 + 지방소득세)</div>
+<ol>
+<li>연봉을 12로 나눠 월 세전 급여를 구합니다. 퇴직금 포함 연봉이면 13으로 나눕니다.</li>
+<li>월 급여에서 식대 같은 비과세액을 빼 과세 대상 월급을 구합니다.</li>
+<li>과세 대상 월급에 보험별 요율을 곱해 4대보험료를 냅니다. 국민연금은 기준소득월액 상한과 하한 안에서 계산하고, 장기요양보험은 건강보험료에 비율을 곱합니다. 각 보험료는 10원 미만을 버립니다.</li>
+<li>1년 총급여에서 근로소득공제를 빼 근로소득금액을 구하고, 다시 인적공제(1명당 150만 원)와 연금·보험료 공제를 빼 과세표준을 구합니다.</li>
+<li>과세표준에 기본세율을 적용한 뒤 근로소득세액공제와 표준세액공제 13만 원을 빼 1년 소득세를 구하고, 12로 나눠 월 소득세로 봅니다. 지방소득세는 소득세의 10%입니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th>근로자 부담</th><th>참고</th></tr>
+<tr><td>국민연금</td><td>4.75%</td><td>전체 9.5%를 회사와 절반씩 냅니다. 기준소득월액 41만~659만 원(2026년 7월~2027년 6월)</td></tr>
+<tr><td>건강보험</td><td>3.595%</td><td>전체 7.19%</td></tr>
+<tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td>소득 대비 0.9448%</td></tr>
+<tr><td>고용보험</td><td>0.9%</td><td>실업급여 몫</td></tr>
+<tr><td>지방소득세</td><td>소득세의 10%</td><td></td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr>
+<tr><td>1,400만 원 이하</td><td>6%</td><td>없음</td></tr>
+<tr><td>5,000만 원 이하</td><td>15%</td><td>126만 원</td></tr>
+<tr><td>8,800만 원 이하</td><td>24%</td><td>576만 원</td></tr>
+<tr><td>1억 5,000만 원 이하</td><td>35%</td><td>1,544만 원</td></tr>
+<tr><td>3억 원 이하</td><td>38%</td><td>1,994만 원</td></tr>
+<tr><td>5억 원 이하</td><td>40%</td><td>2,594만 원</td></tr>
+<tr><td>10억 원 이하</td><td>42%</td><td>3,594만 원</td></tr>
+<tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+</table></div>
+<p>근로소득세액공제는 산출세액 130만 원까지 55%, 넘는 부분은 30%이며, 총급여에 따라 한도가 있습니다. 총급여 3,300만 원 이하는 74만 원, 7,000만 원 이하는 66만~74만 원, 1억 2,000만 원 이하는 50만~66만 원, 그보다 많으면 20만~50만 원입니다.</p>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>연봉 4,000만 원, 비과세 월 20만 원, 본인 1명</b></p>
+<p>월 세전 3,333,333원에서 비과세 20만 원을 빼면 과세 대상 3,133,333원입니다. 국민연금 148,810원, 건강보험 112,640원, 장기요양 14,800원, 고용보험 28,200원입니다. 1년 총급여 3,760만 원에서 근로소득공제 1,089만 원을 빼면 2,671만 원, 여기서 인적공제와 보험료 공제를 빼면 과세표준 약 2,156만 원입니다. 산출세액 1,973,490원에서 세액공제 703,200원과 13만 원을 빼면 1년 1,140,290원, 월 소득세는 95,020원, 지방소득세 9,500원입니다.</p>
+<p>결과: 공제 합계 408,970원, 월 실수령액 약 2,924,360원입니다.</p></div>
+<div class="ex"><p><b>같은 연봉 4,000만 원, 부양가족 3명(본인 포함)</b></p>
+<p>인적공제가 450만 원으로 늘어 과세표준이 300만 원 줄어듭니다. 월 소득세가 57,520원, 지방소득세가 5,750원으로 내려갑니다.</p>
+<p>결과: 월 실수령액 약 2,965,610원으로, 1명일 때보다 한 달에 약 41,000원 많습니다.</p></div>
+<div class="ex"><p><b>연봉 6,000만 원, 비과세 월 20만 원, 본인 1명</b></p>
+<p>월 세전 500만 원, 국민연금 228,000원, 건강보험 172,560원, 장기요양 22,670원, 고용보험 43,200원, 소득세 302,570원, 지방소득세 30,250원입니다.</p>
+<p>결과: 공제 합계 799,250원, 월 실수령액 4,200,750원입니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>회사는 매달 국세청 근로소득 간이세액표로 소득세를 떼므로, 명세서와 이 계산기의 소득세가 월 몇천 원 정도 다를 수 있습니다. 1년 세금은 연말정산에서 확정됩니다.</li>
+<li>8세 이상 20세 이하 자녀 세액공제, 신용카드·보험료·의료비 같은 연말정산 공제는 넣지 않았습니다.</li>
+<li>식대 비과세는 월 20만 원까지입니다. 회사가 비과세로 처리하지 않으면 비과세액 칸을 0으로 넣으세요.</li>
+<li>국민연금 기준소득월액은 매년 7월에 바뀌고, 보험료율은 2026년 9.5%에서 해마다 0.5%포인트씩 올라 2033년 13%가 됩니다.</li>
+<li>연장근로수당이나 상여금이 있는 달은 그만큼 공제액도 늘어납니다.</li>
+</ul>
+<h2>이럴 때 쓰세요</h2>
+<ul>
+<li>이직이나 연봉 협상 때 제시받은 연봉이 한 달에 실제로 얼마인지 알고 싶을 때</li>
+<li>퇴직금 포함 연봉과 별도 연봉을 비교할 때</li>
+<li>부양가족을 올렸을 때 매달 세금이 얼마나 줄어드는지 볼 때</li>
+</ul>
+<p class="src">기준: 국세청(근로소득공제·종합소득세율·세액공제), 국민연금공단·보건복지부(보험료율·기준소득월액), 국민건강보험공단(건강·장기요양보험료율), 고용노동부(고용보험료율), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>연봉 4,000만 원이면 월급 실수령액은 얼마인가요?</summary><p>비과세 식대 월 20만 원, 본인 1명 기준으로 2026년 월 약 292만 원입니다. 공제 합계는 약 41만 원입니다.</p></details>
+<details><summary>계산기 금액과 급여명세서가 왜 다른가요?</summary><p>회사는 국세청 간이세액표로 소득세를 떼고, 회사마다 비과세 항목과 상여금 지급 방식이 다릅니다. 4대보험은 거의 같고 소득세에서 주로 차이가 납니다.</p></details>
+<details><summary>부양가족 수에는 누구를 넣나요?</summary><p>본인을 포함해 연말정산 기본공제를 받을 수 있는 가족 수를 넣습니다. 소득 요건과 나이 요건을 갖춘 배우자, 부모, 자녀 등이 해당합니다.</p></details>
+<details><summary>퇴직금 포함 연봉은 어떻게 계산하나요?</summary><p>연봉을 13으로 나눠 12개월은 월급, 1개월분은 퇴직금으로 보는 방식입니다. 체크하면 같은 연봉이라도 월급이 줄어듭니다.</p></details>
+<details><summary>2026년 국민연금은 얼마나 올랐나요?</summary><p>보험료율이 9%에서 9.5%로 올라 근로자 부담은 4.5%에서 4.75%가 됐습니다. 2026년 7월부터 기준소득월액 상한은 659만 원, 하한은 41만 원입니다.</p></details>
+</section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
 <ul><li><a href="https://lifecube.kr/isa-year-end-tax-settlement/">ISA 연말정산, 납입액은 공제 안 돼요: 만기 연금계좌 이체 10% 세액공제 정리</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li><li><a href="https://lifecube.kr/credit-card-income-deduction-limit-rate/">연말정산 신용카드 소득공제 한도와 공제율, 계산 방법 순서대로 정리</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li><li><a href="https://lifecube.kr/yearend-tax-correction-claim-5years/">연말정산 경정청구 방법, 놓친 공제 5년 안에 홈택스로 돌려받는 순서</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li></ul>
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/" aria-current="page">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/" aria-current="page">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

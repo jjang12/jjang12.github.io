@@ -38,6 +38,12 @@ const SITE = {
       {p: '/hourly/', t: '시급·주휴수당', i: 'clock'},
       {p: '/unemployment/', t: '실업급여', i: 'hand-coins'},
       {p: '/vat/', t: '부가세', i: 'calculator'},
+      {p: '/annual-leave/', t: '연차수당', i: 'calendar-days'},
+      {p: '/year-end-tax/', t: '연말정산 환급', i: 'receipt'},
+      {p: '/acquisition-tax/', t: '취득세', i: 'house'},
+      {p: '/capital-gains-tax/', t: '양도소득세', i: 'trending-down'},
+      {p: '/jongbu-tax/', t: '종부세', i: 'landmark'},
+      {p: '/gift-tax/', t: '증여세', i: 'handshake'},
     ]},
     {name: '대출·금융', icon: 'landmark', tone: 'teal', items: [
       {p: '/loan/', t: '대출 이자', i: 'percent'},

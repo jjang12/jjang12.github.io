@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="부가세 계산기 - 공급가액·부가세 10% 역산, 간이과세자 납부세액">
 <meta name="twitter:image" content="https://jjangtool.com/assets/og/vat.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"부가세 계산기","url":"https://jjangtool.com/vat/","description":"공급가액에 부가세 10%를 더하거나, 부가세 포함 합계금액에서 공급가액과 부가세를 역산합니다. 간이과세자 업종별 부가가치율로 납부세액도 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"부가세 계산기","item":"https://jjangtool.com/vat/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"부가세 계산기","url":"https://jjangtool.com/vat/","description":"공급가액에 부가세 10%를 더하거나, 부가세 포함 합계금액에서 공급가액과 부가세를 역산합니다. 간이과세자 업종별 부가가치율로 납부세액도 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"부가세 계산기","item":"https://jjangtool.com/vat/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부가세 포함 금액에서 부가세는 어떻게 빼나요?","acceptedAnswer":{"@type":"Answer","text":"합계금액을 11로 나눈 값이 부가세에 가깝고, 정확히는 합계 × 10 ÷ 11로 공급가액을 구한 뒤 합계에서 빼면 부가세입니다. 11만 원이면 공급가액 10만 원, 부가세 1만 원입니다."}},{"@type":"Question","name":"간이과세자는 부가세를 얼마나 내나요?","acceptedAnswer":{"@type":"Answer","text":"공급대가에 업종별 부가가치율(15~40%)과 10%를 곱하므로 매출의 1.5~4% 정도입니다. 여기서 매입 세금계산서 공급대가의 0.5%를 뺍니다."}},{"@type":"Question","name":"매출이 4,800만 원 미만이면 부가세를 안 내나요?","acceptedAnswer":{"@type":"Answer","text":"간이과세자는 해당 과세기간 공급대가가 4,800만 원 미만이면 납부 의무가 면제됩니다. 일반과세자는 매출과 상관없이 냅니다."}},{"@type":"Question","name":"세금계산서 부가세는 버림인가요, 반올림인가요?","acceptedAnswer":{"@type":"Answer","text":"법으로 정해진 방식은 없지만 실무에서는 원 미만을 버리는 경우가 많습니다. 거래처와 같은 방식을 쓰면 됩니다."}}]}]}</script>
 <!-- /seo:head -->
 </head>
 <body data-blog="aicoinlab">
@@ -53,18 +53,74 @@
 <p class="note">간이과세자는 공급대가(부가세 포함 매출)에 업종별 부가가치율과 10%를 곱해 냅니다. 위 금액을 공급대가로 보고 계산합니다.</p>
 <div class="tbl-wrap"><table class="list" id="simple"><thead><tr><th>업종</th><th>부가가치율</th><th>납부세액</th></tr></thead><tbody></tbody></table></div>
 
-<h2>계산 기준 안내</h2>
-<div class="note">
-  <p>일반과세자 부가가치세는 공급가액의 10%이고, 합계금액(공급대가) = 공급가액 + 부가세입니다. 부가세가 포함된 금액에서 나눌 때는 공급가액 = 합계 ÷ 1.1, 부가세 = 합계 − 공급가액으로 계산합니다. 세금계산서에서는 보통 원 미만을 버립니다.</p>
-  <p>간이과세자 납부세액 = 공급대가 × 업종별 부가가치율 × 10%이고, 여기서 매입 세금계산서 공급대가의 0.5% 등을 공제합니다. 해당 과세기간 공급대가가 4,800만 원 미만이면 납부 의무가 면제됩니다. 실제 신고는 홈택스에서 하세요.</p>
-</div>
+<section class="guide">
+<h2>계산 방법</h2>
+<p>부가가치세는 물건이나 서비스를 팔 때 붙는 세금입니다. 일반과세자는 공급가액의 10%를 부가세로 받아 신고하고 내며, 간이과세자는 업종별 부가가치율을 적용해 더 적게 냅니다.</p>
+<div class="formula">공급가액 → 합계: 부가세 = 공급가액 × 10%, 합계 = 공급가액 + 부가세</div>
+<div class="formula">합계 → 나누기: 공급가액 = 합계 × 10 ÷ 11, 부가세 = 합계 − 공급가액</div>
+<div class="formula">간이과세자 납부세액 = 공급대가 × 업종별 부가가치율 × 10%</div>
+<ol>
+<li>견적서처럼 세전 금액을 알면 공급가액 → 합계를 골라 10%를 더합니다.</li>
+<li>영수증처럼 부가세가 포함된 금액만 알면 합계 → 나누기를 골라 11로 나눠 공급가액을 구합니다. 1.1로 나누면 소수 오차가 생길 수 있어 10을 곱하고 11로 나눕니다.</li>
+<li>원 미만은 버림과 반올림 중에서 고릅니다. 세금계산서는 보통 원 미만을 버립니다.</li>
+<li>간이과세자 표는 입력한 합계금액을 공급대가로 보고 업종별로 납부세액을 보여 줍니다.</li>
+</ol>
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<tr><th>간이과세 업종</th><th>부가가치율</th><th>실제 세 부담</th></tr>
+<tr><td>소매업, 재생용 재료수집·판매업, 음식점업</td><td>15%</td><td>공급대가의 1.5%</td></tr>
+<tr><td>제조업, 농·임·어업, 소화물 전문 운송업</td><td>20%</td><td>2%</td></tr>
+<tr><td>숙박업</td><td>25%</td><td>2.5%</td></tr>
+<tr><td>건설업, 운수·창고업, 정보통신업, 그 밖의 서비스업</td><td>30%</td><td>3%</td></tr>
+<tr><td>금융·보험 관련 서비스업, 전문·과학·기술 서비스업, 사업시설관리·사업지원·임대 서비스업, 부동산 관련 서비스업, 부동산임대업</td><td>40%</td><td>4%</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>구분</th><th>기준</th></tr>
+<tr><td>일반과세자 세율</td><td>공급가액의 10%</td></tr>
+<tr><td>간이과세자 기준</td><td>직전 연도 공급대가 1억 400만 원 미만</td></tr>
+<tr><td>간이과세자 납부 면제</td><td>해당 과세기간 공급대가 4,800만 원 미만</td></tr>
+<tr><td>간이과세자 매입 공제</td><td>매입 세금계산서 등 공급대가의 0.5%</td></tr>
+</table></div>
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>공급가액 1,000,000원짜리 견적</b></p>
+<p>부가세는 1,000,000 × 10% = 100,000원입니다.</p>
+<p>결과: 세금계산서 합계금액은 1,100,000원입니다.</p></div>
+<div class="ex"><p><b>부가세 포함 1,234,567원 결제</b></p>
+<p>1,234,567 × 10 ÷ 11 = 1,122,333.6원이고, 원 미만을 버리면 공급가액은 1,122,333원입니다. 부가세는 1,234,567 − 1,122,333 = 112,234원입니다.</p>
+<p>결과: 공급가액 1,122,333원, 부가세 112,234원입니다.</p></div>
+<div class="ex"><p><b>음식점 간이과세자, 한 해 매출(공급대가) 6,000만 원</b></p>
+<p>6,000만 원 × 15% × 10% = 900,000원입니다. 매입 세금계산서 공급대가가 2,000만 원이면 그 0.5%인 100,000원을 빼 800,000원을 냅니다. 매출이 4,800만 원 미만이었다면 납부 의무가 면제됩니다.</p>
+<p>결과: 납부세액 약 800,000원입니다.</p></div>
+<h2>주의할 점</h2>
+<ul>
+<li>쌀, 채소 같은 가공되지 않은 식료품, 의료·교육 용역 등은 부가세가 면제되는 품목입니다. 면세 품목에는 10%를 더하지 않습니다.</li>
+<li>일반과세자가 실제로 내는 부가세는 매출세액에서 매입세액을 뺀 금액입니다. 이 계산기는 매출 한 건의 부가세만 계산합니다.</li>
+<li>일반과세자는 1월과 7월에 확정신고하고, 개인 일반과세자는 4월과 10월에 예정고지된 세액을 냅니다. 간이과세자는 1년에 한 번, 다음 해 1월에 신고합니다.</li>
+<li>간이과세자 납부 면제 대상이어도 신고는 해야 합니다.</li>
+<li>실제 신고와 납부는 홈택스나 손택스에서 하고, 업종 판정이 애매하면 국세상담센터(126)에 물어보세요.</li>
+</ul>
+<h2>용어 풀이</h2>
+<ul>
+<li><b>공급가액</b>: 부가세를 빼고 판 물건이나 서비스의 값입니다.</li>
+<li><b>공급대가</b>: 공급가액에 부가세를 더한 금액으로, 소비자가 실제로 내는 돈입니다.</li>
+<li><b>부가가치율</b>: 간이과세자 매출 가운데 부가가치로 보는 비율로, 업종마다 다릅니다.</li>
+</ul>
+<p class="src">기준: 국세청(부가가치세법, 간이과세자 업종별 부가가치율·기준금액·납부 면제), 2026년 12월 확인</p>
+</section>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>부가세 포함 금액에서 부가세는 어떻게 빼나요?</summary><p>합계금액을 11로 나눈 값이 부가세에 가깝고, 정확히는 합계 × 10 ÷ 11로 공급가액을 구한 뒤 합계에서 빼면 부가세입니다. 11만 원이면 공급가액 10만 원, 부가세 1만 원입니다.</p></details>
+<details><summary>간이과세자는 부가세를 얼마나 내나요?</summary><p>공급대가에 업종별 부가가치율(15~40%)과 10%를 곱하므로 매출의 1.5~4% 정도입니다. 여기서 매입 세금계산서 공급대가의 0.5%를 뺍니다.</p></details>
+<details><summary>매출이 4,800만 원 미만이면 부가세를 안 내나요?</summary><p>간이과세자는 해당 과세기간 공급대가가 4,800만 원 미만이면 납부 의무가 면제됩니다. 일반과세자는 매출과 상관없이 냅니다.</p></details>
+<details><summary>세금계산서 부가세는 버림인가요, 반올림인가요?</summary><p>법으로 정해진 방식은 없지만 실무에서는 원 미만을 버리는 경우가 많습니다. 거래처와 같은 방식을 쓰면 됩니다.</p></details>
+</section>
 <!-- wp-guides -->
 <h2>📖 함께 보면 좋은 가이드</h2>
 <ul><li><a href="https://lifecube.kr/overseas-direct-purchase-return-duty-refund/">해외직구 반품·환불 거부 대처와 관부가세 환급 받는 법, 6개월 기한</a> <span style="color:#667085;font-size:.9em">· 라이프큐브</span></li></ul>
 <!-- /wp-guides -->
 </main>
 <!-- seo:nav -->
-<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/" aria-current="page">부가세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/" aria-current="page">부가세 계산기</a></li><li><a href="/annual-leave/">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
 <!-- /seo:nav -->
 <script src="/assets/site.js"></script>
 <script>

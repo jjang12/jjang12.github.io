@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연차수당 계산기 - 발생 연차 개수, 미사용 연차수당, 회계연도·입사일 기준 비교 | 짱툴</title>
+<meta name="description" content="입사일과 기준일을 넣으면 근로기준법 제60조에 따라 발생한 연차 개수를 입사일 기준과 회계연도 기준으로 함께 보여 주고, 통상임금으로 미사용 연차수당을 계산합니다.">
+<meta name="keywords" content="연차수당 계산기, 연차 계산기, 연차 개수 계산, 미사용 연차수당, 회계연도 연차 계산, 입사일 기준 연차, 연차 발생 기준, 퇴사 연차수당">
+<meta property="og:title" content="연차수당 계산기 - 발생 연차 개수, 미사용 연차수당, 회계연도·입사일 기준 비교">
+<meta property="og:description" content="입사일과 기준일을 넣으면 근로기준법 제60조에 따라 발생한 연차 개수를 입사일 기준과 회계연도 기준으로 함께 보여 주고, 통상임금으로 미사용 연차수당을 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjangtool.com/annual-leave/">
+<link rel="canonical" href="https://jjangtool.com/annual-leave/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+details.sched summary{cursor:pointer; font-weight:700; margin:10px 0}
+</style>
+<!-- seo:head -->
+<meta name="google-adsense-account" content="ca-pub-3888057764486686">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3157E0">
+<link rel="alternate" type="application/rss+xml" title="짱툴" href="https://jjangtool.com/rss.xml">
+<meta property="og:site_name" content="짱툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjangtool.com/assets/og/annual-leave.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연차수당 계산기 - 발생 연차 개수, 미사용 연차수당, 회계연도·입사일 기준 비교">
+<meta name="twitter:image" content="https://jjangtool.com/assets/og/annual-leave.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"연차수당 계산기","url":"https://jjangtool.com/annual-leave/","description":"입사일과 기준일을 넣으면 근로기준법 제60조에 따라 발생한 연차 개수를 입사일 기준과 회계연도 기준으로 함께 보여 주고, 통상임금으로 미사용 연차수당을 계산합니다.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"모든 기기 (웹 브라우저)","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"짱툴","url":"https://jjangtool.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"짱툴","item":"https://jjangtool.com/"},{"@type":"ListItem","position":2,"name":"연차수당 계산기","item":"https://jjangtool.com/annual-leave/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"입사 1년 차에 받는 연차는 몇 개인가요?","acceptedAnswer":{"@type":"Answer","text":"1년이 되기 전에는 1개월 개근할 때마다 1일씩, 최대 11일이 생깁니다. 1년을 채운 다음 날에는 15일이 따로 생기므로 처음 2년 동안 최대 26일을 받습니다."}},{"@type":"Question","name":"연차수당은 언제 받나요?","acceptedAnswer":{"@type":"Answer","text":"연차는 생긴 날부터 1년 안에 써야 하고, 그 기간이 끝난 뒤 남은 일수만큼 수당으로 받습니다. 퇴사하면 남은 연차를 마지막 급여나 퇴직 정산 때 함께 받습니다."}},{"@type":"Question","name":"회계연도 기준이 입사일 기준보다 불리하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"회계연도 기준으로 운영하는 것 자체는 허용됩니다. 다만 퇴사할 때 입사일 기준으로 계산한 연차보다 적게 받았다면 그 차이만큼 더 주어야 한다는 것이 고용노동부 해석입니다."}},{"@type":"Question","name":"연차수당 계산에 쓰는 209시간은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"주 40시간 일하는 사람의 한 달 유급 근로시간입니다. 주 40시간에 주휴 8시간을 더한 48시간에 한 달 평균 주 수(약 4.345주)를 곱해 나온 값입니다."}},{"@type":"Question","name":"연차수당도 세금을 떼나요?","acceptedAnswer":{"@type":"Answer","text":"네. 연차수당은 근로소득이라 소득세와 4대 보험료가 붙습니다. 이 계산기는 세전 금액을 보여 줍니다."}}]}]}</script>
+<!-- /seo:head -->
+</head>
+<body data-blog="aicoinlab">
+<main>
+<h1>연차수당 계산기</h1>
+<p class="lead">입사일과 기준일로 지금까지 생긴 연차 개수를 세고, 남은 연차를 돈으로 바꾸면 얼마인지 계산합니다. 근로기준법 제60조 기준입니다.</p>
+<div class="seg" id="mode" role="group" aria-label="연차 계산 방식">
+  <button type="button" data-v="hire" aria-pressed="true">입사일 기준</button>
+  <button type="button" data-v="fiscal" aria-pressed="false">회계연도 기준 (1월 1일)</button>
+</div>
+<div class="row">
+  <div class="field"><label for="hire">입사일</label><input id="hire" type="date" value="2024-03-02"></div>
+  <div class="field"><label for="base">기준일 (오늘 또는 마지막 근무일)</label><input id="base" type="date"></div>
+</div>
+<div class="row">
+  <div class="field"><label for="wage">월 통상임금 (원)</label><input id="wage" type="text" inputmode="numeric" value="3,000,000"></div>
+  <div class="field"><label for="mh">월 소정근로시간 (시간)</label><input id="mh" type="number" inputmode="numeric" value="209" min="1"></div>
+</div>
+<div class="row">
+  <div class="field"><label for="dh">1일 소정근로시간 (시간)</label><input id="dh" type="number" inputmode="decimal" step="0.5" value="8" min="0"></div>
+  <div class="field"><label for="left">남은(미사용) 연차 일수</label><input id="left" type="number" inputmode="decimal" step="0.5" value="5" min="0"></div>
+</div>
+<div class="panel"><div class="big" id="main"></div><div class="note" id="sub" style="margin-top:6px"></div></div>
+<table class="kv" id="kv"></table>
+<details class="sched" open><summary>연차 발생 내역 보기</summary>
+<div class="tbl-wrap"><table class="list" id="sch"><thead><tr><th>발생일</th><th>내용</th><th>일수</th></tr></thead><tbody></tbody></table></div>
+</details>
+<p class="note">출근율 80% 이상, 1개월 개근을 채웠다고 보고 계산합니다. 정확한 연차와 수당은 회사 취업규칙과 근로계약서, 고용노동부 상담(국번 없이 1350)으로 확인하세요.</p>
+
+<section class="guide">
+<h2>계산 방법</h2>
+<p>연차유급휴가는 근로기준법 제60조에 정해진 휴가입니다. 상시 근로자 5명 이상 사업장에 적용되고, 일을 시작한 첫해와 그 뒤의 계산 방식이 다릅니다. 이 계산기는 아래 순서로 셉니다.</p>
+<ol>
+<li><b>입사 후 1년 미만</b>: 1개월 동안 개근하면 다음 날 1일이 생깁니다. 입사 후 11개월까지 최대 11일입니다(제60조 제2항).</li>
+<li><b>1년 근무(출근율 80% 이상)</b>: 1년을 채운 다음 날 15일이 생깁니다(제60조 제1항). 1년 미만 때 생긴 최대 11일과는 따로 셉니다.</li>
+<li><b>3년차부터 가산</b>: 처음 1년을 넘긴 뒤 매 2년마다 1일씩 더해집니다. 근속 3년에 16일, 5년에 17일 식으로 늘고, 최대 25일입니다(제60조 제4항).</li>
+<li><b>연차수당</b>: 쓰지 못하고 사용 기간(보통 1년)이 끝난 연차는 통상임금으로 바꿔 받습니다.</li>
+</ol>
+<div class="formula">통상시급 = 월 통상임금 ÷ 월 소정근로시간(주 40시간이면 209시간)<br>1일 통상임금 = 통상시급 × 1일 소정근로시간(보통 8시간)<br>미사용 연차수당 = 1일 통상임금 × 남은 연차 일수</div>
+<p>회계연도 기준은 회사가 모든 직원의 연차를 1월 1일에 한꺼번에 주는 방식입니다. 입사한 해의 근무 일수만큼 15일을 나눠 다음 해 1월 1일에 주고(15일 × 입사한 해 근무 일수 ÷ 365), 그다음 해부터는 1월 1일마다 15일, 16일 순으로 줍니다. 1년 미만 때 1개월 개근으로 생기는 1일은 회계연도 기준에서도 그대로 생깁니다. 계산은 원 단위에서 반올림하고, 회계연도 비례 연차는 소수 첫째 자리까지 보여 줍니다.</p>
+
+<h2>2026년 기준표</h2>
+<div class="tbl"><table>
+<thead><tr><th>근속 기간</th><th>발생 연차</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>1년 미만</td><td>1개월 개근마다 1일, 최대 11일</td><td>제60조 제2항</td></tr>
+<tr><td>1년, 2년</td><td>15일</td><td>제60조 제1항</td></tr>
+<tr><td>3년, 4년</td><td>16일</td><td>제60조 제4항</td></tr>
+<tr><td>5년, 6년</td><td>17일</td><td>제60조 제4항</td></tr>
+<tr><td>11년, 12년</td><td>20일</td><td>제60조 제4항</td></tr>
+<tr><td>21년 이상</td><td>25일 (상한)</td><td>제60조 제4항</td></tr>
+</tbody></table></div>
+<p>2026년 현재 위 기준은 2018년 5월 29일 시행된 개정 내용 그대로입니다. 그 개정으로 1년 미만 때 쓴 연차를 다음 해 15일에서 빼던 규정이 없어져, 입사 후 2년 동안 최대 26일을 받을 수 있게 되었습니다.</p>
+
+<h2>예시로 계산해 보기</h2>
+<div class="ex"><p><b>예시 1. 2024년 3월 2일 입사, 2026년 12월 4일 기준, 입사일 기준</b></p>
+<p>2024년 4월 2일부터 2025년 2월 2일까지 매달 1일씩 11일이 생깁니다. 2025년 3월 2일에 15일, 2026년 3월 2일에 15일이 더해집니다. 지금까지 생긴 연차는 모두 41일입니다.</p></div>
+<div class="ex"><p><b>예시 2. 같은 사람을 회계연도 기준으로 계산</b></p>
+<p>2024년 근무 일수는 3월 2일부터 12월 31일까지 305일입니다. 2025년 1월 1일에 15 × 305 ÷ 365 = 약 12.5일, 2026년 1월 1일에 15일을 받습니다. 1개월 개근분 11일을 더하면 약 38.5일로, 입사일 기준보다 2.5일 적습니다. 퇴사할 때 입사일 기준보다 적게 받았다면 그 차이만큼 정산하는 것이 고용노동부 행정해석입니다.</p></div>
+<div class="ex"><p><b>예시 3. 월 통상임금 300만 원, 남은 연차 5일</b></p>
+<p>통상시급은 3,000,000 ÷ 209 = 약 14,354원, 1일 통상임금은 14,354 × 8 = 약 114,833원입니다. 연차수당은 114,833 × 5 = 약 574,163원입니다.</p></div>
+
+<h2>주의할 점</h2>
+<ul>
+<li>통상임금은 정해진 날 정기적으로 모든 직원에게 주는 임금입니다. 기본급 외에 정기 상여금이나 고정 수당이 들어갈 수 있어, 급여명세서를 보고 넣는 것이 좋습니다. 2024년 12월 대법원 전원합의체 판결로 재직 조건이 붙은 정기 상여금도 통상임금에 들어갈 수 있게 되었습니다.</li>
+<li>회사가 근로기준법 제61조의 연차 사용 촉진(서면으로 사용 시기 지정 요청 등)을 제대로 했다면 남은 연차에 대한 수당을 주지 않아도 됩니다.</li>
+<li>딱 1년(365일)만 일하고 그만두면 15일은 생기지 않습니다. 1년을 채운 다음 날까지 근로관계가 있어야 15일이 생긴다는 것이 2021년 대법원 판결과 고용노동부 행정해석입니다. 이 계산기는 기준일이 그 다음 날 이후일 때만 15일을 넣습니다.</li>
+<li>상시 근로자 4명 이하 사업장은 연차 규정이 적용되지 않습니다.</li>
+<li>육아휴직, 산재 휴업 기간 등은 출근한 것으로 봅니다. 결근이 많아 출근율이 80%에 못 미치면 15일 대신 개근한 달마다 1일만 생깁니다. 이 계산기는 출근율을 따로 반영하지 않습니다.</li>
+<li>주 소정근로시간이 짧은 단시간 근로자는 통상 근로자 시간에 비례해 연차를 계산합니다. 주 15시간 미만이면 연차가 없습니다.</li>
+</ul>
+
+<h2>이럴 때 쓰세요</h2>
+<p>퇴사를 앞두고 남은 연차를 돈으로 얼마 받을 수 있는지 미리 볼 때, 회사가 회계연도 기준으로 연차를 줄 때 입사일 기준과 얼마나 차이 나는지 볼 때, 올해 몇 개가 새로 생겼는지 확인할 때 쓰면 됩니다. 퇴직금도 함께 보려면 짱툴의 퇴직금 계산기를 함께 쓰세요.</p>
+<p class="src">기준: 근로기준법 제60조·제61조(법제처 국가법령정보센터), 고용노동부 연차유급휴가 안내와 행정해석, 2026년 12월 확인</p>
+</section>
+
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>입사 1년 차에 받는 연차는 몇 개인가요?</summary><p>1년이 되기 전에는 1개월 개근할 때마다 1일씩, 최대 11일이 생깁니다. 1년을 채운 다음 날에는 15일이 따로 생기므로 처음 2년 동안 최대 26일을 받습니다.</p></details>
+<details><summary>연차수당은 언제 받나요?</summary><p>연차는 생긴 날부터 1년 안에 써야 하고, 그 기간이 끝난 뒤 남은 일수만큼 수당으로 받습니다. 퇴사하면 남은 연차를 마지막 급여나 퇴직 정산 때 함께 받습니다.</p></details>
+<details><summary>회계연도 기준이 입사일 기준보다 불리하면 어떻게 되나요?</summary><p>회계연도 기준으로 운영하는 것 자체는 허용됩니다. 다만 퇴사할 때 입사일 기준으로 계산한 연차보다 적게 받았다면 그 차이만큼 더 주어야 한다는 것이 고용노동부 해석입니다.</p></details>
+<details><summary>연차수당 계산에 쓰는 209시간은 무엇인가요?</summary><p>주 40시간 일하는 사람의 한 달 유급 근로시간입니다. 주 40시간에 주휴 8시간을 더한 48시간에 한 달 평균 주 수(약 4.345주)를 곱해 나온 값입니다.</p></details>
+<details><summary>연차수당도 세금을 떼나요?</summary><p>네. 연차수당은 근로소득이라 소득세와 4대 보험료가 붙습니다. 이 계산기는 세전 금액을 보여 줍니다.</p></details>
+</section>
+</main>
+<!-- seo:nav -->
+<nav class="static-nav" id="static-nav" aria-label="짱툴 전체 도구"><p><a href="/">짱툴 전체 도구</a></p><h2>글자·단어</h2><ul><li><a href="/hanbang/">끝말잇기 한방단어 검색기</a></li><li><a href="/wordchain/">끝말잇기 컴퓨터 대결</a></li><li><a href="/symbols/">특수문자 모음</a></li><li><a href="/count/">글자수 세기</a></li><li><a href="/typo/">한영 타자 변환기</a></li><li><a href="/romanize/">여권 영문 이름 변환기</a></li><li><a href="/fonts/">인스타 글씨체 변환기</a></li><li><a href="/tts/">TTS 텍스트 음성 변환</a></li></ul><h2>이미지·PDF</h2><ul><li><a href="/image/">이미지 변환·압축·크기 조절</a></li><li><a href="/heic/">HEIC JPG 변환</a></li><li><a href="/img2pdf/">이미지 PDF 변환</a></li><li><a href="/pdf-merge/">PDF 합치기</a></li><li><a href="/pdf2img/">PDF JPG 변환</a></li><li><a href="/qr/">QR 코드 만들기</a></li><li><a href="/barcode/">바코드 생성기</a></li></ul><h2>날짜·시간</h2><ul><li><a href="/age/">만 나이 계산기</a></li><li><a href="/dday/">날짜 계산기 · D-day 계산기</a></li><li><a href="/lunar/">음력 양력 변환기</a></li><li><a href="/holidays/">공휴일 달력</a></li><li><a href="/timer/">타이머 · 스톱워치</a></li><li><a href="/time-calc/">시간 계산기</a></li><li><a href="/49jae/">49재 계산기 (사십구재 날짜)</a></li></ul><h2>월급·세금</h2><ul><li><a href="/salary/">연봉 실수령액 계산기</a></li><li><a href="/severance/">퇴직금 계산기</a></li><li><a href="/hourly/">시급 · 주휴수당 계산기</a></li><li><a href="/unemployment/">실업급여 계산기</a></li><li><a href="/vat/">부가세 계산기</a></li><li><a href="/annual-leave/" aria-current="page">연차수당 계산기</a></li><li><a href="/year-end-tax/">연말정산 환급 계산기</a></li><li><a href="/acquisition-tax/">부동산 취득세 계산기</a></li><li><a href="/capital-gains-tax/">양도소득세 계산기 (주택)</a></li><li><a href="/jongbu-tax/">종부세 계산기 (종합부동산세, 주택분)</a></li><li><a href="/gift-tax/">증여세 계산기</a></li></ul><h2>대출·금융</h2><ul><li><a href="/loan/">대출 이자 계산기</a></li><li><a href="/savings/">예금·적금 이자 계산기</a></li><li><a href="/dsr/">DSR·LTV 계산기</a></li><li><a href="/exchange/">환율 계산기</a></li><li><a href="/customs/">관세 계산기 (해외직구)</a></li><li><a href="/money/">금액 한글 변환기</a></li><li><a href="/liquidation/">청산가·펀딩비 계산기</a></li><li><a href="/car-loan/">자동차 할부 계산기</a></li><li><a href="/prepayment/">중도상환수수료 계산기</a></li><li><a href="/stock-avg/">물타기 · 평단가 계산기</a></li></ul><h2>생활</h2><ul><li><a href="/bmi/">BMI 계산기 · 비만도 계산기</a></li><li><a href="/bmr/">기초대사량 계산기 (BMR · 하루 칼로리)</a></li><li><a href="/ovulation/">배란일 계산기</a></li><li><a href="/pregnancy/">임신 주차 · 출산 예정일 계산기</a></li><li><a href="/period/">생리주기 계산기 · 생리 예정일</a></li><li><a href="/pyeong/">평수 계산기</a></li><li><a href="/brokerage/">중개보수 계산기 (복비)</a></li><li><a href="/unit/">단위 변환기</a></li><li><a href="/power/">전기요금 계산기</a></li><li><a href="/parcel/">택배 조회 바로가기</a></li><li><a href="/discount/">할인율 · 퍼센트 계산기</a></li><li><a href="/ratio/">비율 계산기</a></li><li><a href="/gpa/">학점 계산기</a></li><li><a href="/zipcode/">우편번호 찾기 · 영문주소 변환</a></li><li><a href="/myip/">내 아이피 확인</a></li></ul><h2>랜덤·게임</h2><ul><li><a href="/ladder/">사다리게임</a></li><li><a href="/lots/">제비뽑기 · 랜덤 뽑기</a></li><li><a href="/lotto/">로또 번호 생성기 · 로또 당첨번호</a></li><li><a href="/roulette/">룰렛 돌리기 · 돌림판</a></li><li><a href="/reaction/">반응속도 테스트</a></li></ul><h2>짱툴 뉴스픽</h2><ul><li><a href="/news/">인기 뉴스 TOP 20</a></li><li><a href="/news/entertain/">연예가화제 인기 뉴스</a></li><li><a href="/news/humor/">유머/이슈 인기 뉴스</a></li><li><a href="/news/incident/">사건사고 인기 뉴스</a></li><li><a href="/news/kmusic/">K-뮤직 인기 뉴스</a></li><li><a href="/news/life/">생활픽 인기 뉴스</a></li><li><a href="/news/society/">사회 인기 뉴스</a></li><li><a href="/news/story/">스토리 인기 뉴스</a></li><li><a href="/news/tv/">TV연예 인기 뉴스</a></li><li><a href="/news/world-star/">해외연예 인기 뉴스</a></li></ul></nav>
+<!-- /seo:nav -->
+<script src="/assets/site.js"></script>
+<script>
+const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; };
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); return () => g.querySelector('[aria-pressed="true"]').dataset.v; };
+const commaInput = el => el.addEventListener('blur', () => { const v = num(el.value); if (v) el.value = v.toLocaleString('ko-KR'); });
+const W = ['일','월','화','수','목','금','토'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const kd = dt => `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`;
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const diffD = (a, b) => Math.round((b - a) / 86400000);
+// 월 더하기: 해당 달에 같은 날이 없으면 그달 마지막 날
+const addM = (dt, n) => { const y = dt.getFullYear(), m = dt.getMonth() + n, last = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(dt.getDate(), last)); };
+const r1 = x => Math.round(x * 10) / 10;
+const dayTxt = x => (Number.isInteger(x) ? x : x.toFixed(1)) + '일';
+
+commaInput($('wage'));
+$('base').value = ymd(today0());
+
+// 근로기준법 제60조: 1년 미만 월 1일(최대 11일), n년 근속 시 15 + floor((n-1)/2), 최대 25일
+const yearDays = n => Math.min(25, 15 + Math.floor((n - 1) / 2));
+function monthly(hire, base){
+  const out = [];
+  for (let k = 1; k <= 11; k++){ const d = addM(hire, k); if (d > base) break; out.push({d, t: `1년 미만 ${k}개월 개근`, n: 1}); }
+  return out;
+}
+function byHire(hire, base){
+  const out = monthly(hire, base);
+  for (let n = 1; n <= 60; n++){ const d = addM(hire, 12 * n); if (d > base) break; out.push({d, t: `근속 ${n}년`, n: yearDays(n)}); }
+  return out;
+}
+function byFiscal(hire, base){
+  if (hire.getMonth() === 0 && hire.getDate() === 1) return byHire(hire, base);
+  const out = monthly(hire, base), y0 = hire.getFullYear();
+  const worked = diffD(hire, new Date(y0, 11, 31)) + 1;
+  for (let k = 1; k <= 60; k++){ const d = new Date(y0 + k, 0, 1); if (d > base) break;
+    if (k === 1) out.push({d, t: `입사한 해 비례 (15일 × ${worked}일 ÷ 365)`, n: r1(Math.min(15, 15 * worked / 365))});
+    else out.push({d, t: `회계연도 ${k - 1}년차`, n: yearDays(k - 1)}); }
+  return out.sort((a, b) => a.d - b.d);
+}
+let mode = segInit('mode', v => { calc(); });
+function calc(){
+  const hs = $('hire').value, bs = $('base').value;
+  if (!hs || !bs){ $('main').textContent = '입사일과 기준일을 넣어 주세요'; $('sub').textContent = ''; return; }
+  const hire = pd(hs), base = pd(bs);
+  if (base < hire){ $('main').textContent = '기준일이 입사일보다 앞입니다'; $('sub').textContent = ''; $('kv').innerHTML = ''; $('sch').tBodies[0].innerHTML = ''; return; }
+  const wage = num($('wage').value), mh = num($('mh').value) || 209, dh = num($('dh').value), left = Math.max(0, num($('left').value));
+  const hourly = wage / mh, daily = hourly * dh, pay = Math.round(daily * left);
+  $('main').innerHTML = `미사용 연차수당 <b>${fmt(pay)}</b>원`;
+  $('sub').textContent = `1일 통상임금 ${fmt(daily)}원 × 남은 연차 ${dayTxt(left)} (세전)`;
+  const A = byHire(hire, base), F = byFiscal(hire, base), L = mode() === 'hire' ? A : F;
+  const sum = a => r1(a.reduce((s, x) => s + x.n, 0));
+  const days = diffD(hire, base) + 1, yrs = Math.floor(days / 365.25), mos = Math.floor((days - yrs * 365.25) / 30.44);
+  const lastY = [...L].reverse().find(x => !x.t.startsWith('1년 미만'));
+  const nextY = (() => { if (mode() === 'hire'){ for (let n = 1; n <= 60; n++){ const d = addM(hire, 12 * n); if (d > base) return {d, n: yearDays(n)}; } }
+    else { for (let k = 1; k <= 60; k++){ const d = new Date(hire.getFullYear() + k, 0, 1); if (d > base) return {d, n: k === 1 ? null : yearDays(k - 1)}; } } return null; })();
+  $('kv').innerHTML = `<tr><th>재직 기간</th><td>${fmt(days)}일 (약 ${yrs}년 ${mos}개월)</td></tr>
+    <tr><th>통상시급</th><td>${fmt(hourly)}원</td></tr>
+    <tr><th>1일 통상임금</th><td>${fmt(daily)}원</td></tr>
+    <tr><th>가장 최근 생긴 연차</th><td>${lastY ? `${dayTxt(lastY.n)} (${ymd(lastY.d)})` : '아직 없음 (1년 미만 월차만)'}</td></tr>
+    <tr><th>다음 연차 발생</th><td>${nextY ? `${ymd(nextY.d)}${nextY.n ? ' · ' + nextY.n + '일' : ' · 비례 계산'}` : '-'}</td></tr>
+    <tr><th>누적 발생 (입사일 기준)</th><td>${dayTxt(sum(A))}</td></tr>
+    <tr class="total"><th>누적 발생 (회계연도 기준)</th><td>${dayTxt(sum(F))}</td></tr>`;
+  $('sch').tBodies[0].innerHTML = L.length ? L.map(x => `<tr><td>${kd(x.d)}</td><td>${x.t}</td><td>${dayTxt(x.n)}</td></tr>`).join('')
+    : '<tr><td colspan="3">아직 생긴 연차가 없습니다 (입사 후 1개월 개근하면 1일)</td></tr>';
+}
+['hire','base','wage','mh','dh','left'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
