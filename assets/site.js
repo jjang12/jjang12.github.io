@@ -113,11 +113,15 @@ const SITE = {
     /* 12-03 쿠팡 파트너스 배너(짱봇과 같은 캐러셀) — 도구 아래·패밀리 사이트 카드 위. 계산기 위엔 안 둔다(도구 쓰기 방해) */
     /* 12-03 쿠팡 다이내믹 배너 300×250 — 넓은 화면 오른쪽 칸 맨 위(인기 뉴스 위). g.js 는 document.write 라 같은 위젯 iframe 주소로 */
     rail: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061867&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=300&amp;height=250&amp;tsource=" width="300" height="250" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="display:block;border:0"></iframe>',
+    /* 12-04 도구 결과 밑 — 폰 300×250(PC 는 bottom 과 같은 680×140 을 분야별 id 로) */
+    mid: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061867&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=300&amp;height=250&amp;tsource=" width="300" height="250" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="display:block;border:0;margin:0 auto;max-width:100%"></iframe>',
     bottom: '<iframe src="https://ads-partners.coupang.com/widgets.html?id=1061540&amp;template=carousel&amp;trackingCode=AF4811295&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품" style="width:100%;max-width:680px;display:block;border:0"></iframe>',
   },
   /* 12-03 아래 배너를 도구 분야별로 바꿔 끼움(쿠팡 위젯 id, 같은 680×140 캐러셀) — 없는 분야는 banners.bottom 그대로 */
   bottomBy: {'이미지·PDF': 1061878, '월급·세금': 1061880, '대출·금융': 1061880},
   coupang: true,
+  midPc: 1061540,                                   // 12-04 PC 도구 결과 밑 가로 — 분야별 id 없을 때(다이나믹)
+  midSkip: ['/ratio/', '/symbols/', '/holidays/'],  // 첫 제목이 도구 자체이거나 목록이 도구인 곳
   contact: ['jjang1275', 'gmail.com'],  // 문의하기 메일 (아이디, 도메인)
 };
 
@@ -350,7 +354,19 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
       </a>`; }).join('')}</div></div>`;
   main.after(blogs);
   const bBottom = make('bottom', (curGroup && SITE.bottomBy[curGroup.name]) ? SITE.banners.bottom.replace(/id=\d+/, 'id=' + SITE.bottomBy[curGroup.name]) : SITE.banners.bottom); if (bBottom) blogs.before(bBottom);
-  if (SITE.coupang && (SITE.banners.top || SITE.banners.bottom)) {   // 12-03 쿠팡 안내 예시 — 고지 문구는 본문 맨 위(제목 위)에도 필수
+  /* 12-04 도구 결과 바로 아래(첫 설명 제목 앞) — 도구를 다 쓰고 눈이 머무는 자리(사용자: 끝말잇기 결과 밑 「한방 끝 글자 모음」 위).
+     폰: 300×250 다이나믹(관심 기반) · PC: 680×140 가로(도구 분야별 상품) — 계산기·입력칸 위엔 안 둔다 */
+  let bMid = null;
+  const h2 = curItem && SITE.coupang && !SITE.midSkip.includes(curItem.p) ? main.querySelector(':scope > h2') : null;
+  if (h2) {
+    const narrow = matchMedia('(max-width:699px)').matches;
+    const mid = narrow ? SITE.banners.mid
+      : SITE.banners.bottom.replace(/id=\d+/, 'id=' + ((curGroup && SITE.bottomBy[curGroup.name]) || SITE.midPc));
+    bMid = make('mid', mid);
+    bMid.querySelector('.bn-disclosure').outerHTML = '<p class="bn-label">광고 · 쿠팡 추천 상품</p>';
+    h2.before(bMid);
+  }
+  if (SITE.coupang && (SITE.banners.top || SITE.banners.bottom || bMid)) {   // 12-03 쿠팡 안내 예시 — 고지 문구는 본문 맨 위(제목 위)에도 필수
     const cp = document.createElement('p');
     cp.className = 'cp-top';
     cp.textContent = '* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
