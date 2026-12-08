@@ -6,11 +6,13 @@
 매일 0시(KST)에 GitHub Actions(dday.yml)가 돌려 남은 날 수·주말 수·진행률을 HTML 본문에 새로 써 넣는다
 (검색 로봇은 자바스크립트로 그린 숫자를 잘 못 읽어서). 그다음 build_seo.py 가 head·사이트맵·RSS 를 맞춘다.
 보는 사람의 날짜가 만든 날과 다르면 site.js 가 [data-dd] 숫자만 고쳐 보여 준다.
+dday/upcoming.json(행사별 다가오는 날짜)도 같이 쓴다 — site.js 의 오른쪽 칸 「오늘」과 첫 화면 행사 카드가 읽는다(12-08).
 
 설·추석·부처님오신날(음력)은 korean-lunar-calendar(한국천문연구원 기준), 절기는 태양 황경 계산으로 미리 구해 표로 넣었다
 (2025~2035, 절기 시각이 자정 30분 안쪽인 해는 없음). 2035년이 오기 전에 표를 늘릴 것.
 """
 import html
+import json
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -534,6 +536,16 @@ def links(ctxs, skip=None):
         for _, t, ev in items) + '</ul>'
 
 
+def upcoming(today, n=2):
+    """행사마다 오늘부터 가까운 날짜 n개(날짜순) — site.js 의 오른쪽 칸 「오늘」·첫 화면 행사 카드가 읽는다.
+    D-day 숫자는 화면에서 세므로 날짜만 넣는다(행사가 지나갈 때만 파일이 바뀐다). 복날은 초복·중복·말복 이름으로."""
+    out = []
+    for ev in EVENTS:
+        for t, label in [x for x in sorted(ev['dates']()) if x[0] >= today][:n]:
+            out.append({'s': ev['slug'], 't': label.split()[-1] if ev['slug'] == 'boknal' else ev['name'], 'd': t.isoformat()})
+    return sorted(out, key=lambda x: (x['d'], x['s']))
+
+
 def page(ev, c, ctxs):
     t, dd = c['target'], c['dd']
     fill = lambda s: s.format(y=t.year, label=c['label'], date=fmt(t))   # noqa: E731
@@ -625,6 +637,12 @@ def main():
     s2 = re.sub(r'<body([^>]*?)( data-built="[^"]*")?>', lambda m: f'<body{m.group(1)} data-built="{today}">', s2, count=1)
     if s2 != s:
         hub.write_text(s2, encoding='utf-8')
+        changed += 1
+    # 다가오는 날 목록(site.js 가 읽는다). dday/ 안에 둬서 dday.yml 의 `git add -A dday …` 범위에 그대로 실린다
+    up = ROOT / 'dday' / 'upcoming.json'
+    data = json.dumps({'events': upcoming(today)}, ensure_ascii=False, separators=(',', ':'))
+    if not up.exists() or up.read_text(encoding='utf-8') != data:
+        up.write_text(data, encoding='utf-8')
         changed += 1
     print(f'{today} 기준 D-day 페이지 {len(EVENTS)}개 · 바뀐 파일 {changed}개')
 

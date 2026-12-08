@@ -130,6 +130,94 @@ const SITE = {
   /* 12-08 도구 페이지·첫 화면의 뉴스 목록을 껐다 — 오른쪽 「인기 뉴스 TOP 20」, 도구 아래 「추천 뉴스」 5개, 첫 화면 「추천 뉴스」.
      뉴스는 왼쪽 메뉴 「짱툴 뉴스픽」으로 들어간 /news/… 안에서만 보인다. true 로 바꾸면 예전처럼 모든 페이지에 다시 뜬다. */
   newsLists: false,
+  /* 12-08 뉴스 목록이 빠진 세 자리를 도구 쪽 내용으로 채움 — 하나씩 false 로 끌 수 있다.
+     next: 도구 아래 「이어서 쓰면 좋은 도구」 · today: 오른쪽 칸 「오늘」(다가오는 날·환율·로또) · recent: 오른쪽 칸 「최근 쓴 도구」 · season: 첫 화면 「○월에 쓸 일 많은 도구」.
+     오른쪽 칸은 1440px 이상에서만 보이고, 그때만 자료(dday/upcoming.json · assets/rates.json · lotto/latest.json)를 받는다 */
+  fill: {next: true, today: true, recent: true, season: true},
+  /* 이어서 쓰면 좋은 도구: 도구 주소 → [다음 도구 주소, 한 줄 이유] 3개.
+     이유는 그 도구가 실제로 해 주는 일만 적는다(숫자·제도 단정 없이). 도구를 더하거나 빼면 이 표도 같이 고친다 — 표에 없는 도구는 이 칸이 안 뜬다 */
+  next: {
+    '/hanbang/': [['/wordchain/', '찾은 단어로 컴퓨터와 대결'], ['/roulette/', '진 사람 벌칙은 돌림판으로'], ['/ladder/', '순서·벌칙을 사다리로 정하기']],
+    '/wordchain/': [['/hanbang/', '막힐 때 쓸 한방단어 찾기'], ['/reaction/', '한 판 더, 반응속도 겨루기'], ['/roulette/', '진 사람 벌칙은 돌림판으로']],
+    '/symbols/': [['/fonts/', '영어를 꾸밈 글씨체로 바꾸기'], ['/count/', '쓴 글의 글자 수·바이트 세기'], ['/typo/', '한영키 잘못 누른 글 되돌리기']],
+    '/count/': [['/typo/', '한영키 잘못 누른 글 되돌리기'], ['/symbols/', '글에 넣을 특수문자 복사'], ['/tts/', '쓴 글을 소리로 들으며 검토']],
+    '/typo/': [['/count/', '고친 글의 글자 수 세기'], ['/symbols/', '자판에 없는 특수문자 복사'], ['/romanize/', '한글 이름의 영문 표기 확인']],
+    '/romanize/': [['/zipcode/', '해외 배송용 영문 주소 만들기'], ['/exchange/', '여행 전 환전 금액 계산'], ['/customs/', '해외직구 관세·부가세 어림']],
+    '/fonts/': [['/symbols/', '프로필에 넣을 특수문자 복사'], ['/count/', '소개 글 글자 수 맞추기'], ['/qr/', '내 프로필 링크를 QR 코드로']],
+    '/tts/': [['/count/', '읽을 글의 글자 수 세기'], ['/typo/', '한영키 잘못 누른 글 되돌리기'], ['/timer/', '읽는 시간을 스톱워치로 재기']],
+    '/image/': [['/heic/', '아이폰 HEIC 사진을 JPG로'], ['/img2pdf/', '사진 여러 장을 PDF 하나로'], ['/ratio/', '화면 비율에 맞는 크기 계산']],
+    '/heic/': [['/image/', '바꾼 사진 용량·크기 줄이기'], ['/img2pdf/', '사진 여러 장을 PDF 하나로'], ['/pdf-merge/', '만든 PDF를 다른 PDF와 합치기']],
+    '/img2pdf/': [['/pdf-merge/', '만든 PDF를 다른 PDF와 합치기'], ['/image/', '넣기 전에 사진 용량 줄이기'], ['/heic/', '아이폰 HEIC 사진은 먼저 JPG로']],
+    '/pdf-merge/': [['/pdf2img/', '합친 PDF를 페이지별 이미지로'], ['/img2pdf/', '사진·스캔본을 PDF로 만들기'], ['/image/', '첨부할 사진 용량 줄이기']],
+    '/pdf2img/': [['/image/', '꺼낸 이미지 형식·용량 바꾸기'], ['/img2pdf/', '고른 이미지만 다시 PDF로'], ['/pdf-merge/', 'PDF 여러 개를 하나로 합치기']],
+    '/qr/': [['/barcode/', '상품용 바코드 만들기'], ['/image/', 'QR 이미지 형식·크기 바꾸기'], ['/img2pdf/', 'QR 이미지를 인쇄용 PDF로']],
+    '/barcode/': [['/qr/', '링크·글은 QR 코드로'], ['/image/', '바코드 이미지 형식 바꾸기'], ['/vat/', '상품 가격의 공급가액·부가세']],
+    '/age/': [['/dday/', '생일·기념일까지 남은 날 세기'], ['/lunar/', '음력 생일을 양력 날짜로'], ['/bmr/', '나이·키·몸무게로 하루 칼로리']],
+    '/dday/': [['/holidays/', '그 사이 공휴일·연휴 확인'], ['/age/', '만 나이와 다음 생일까지 남은 날'], ['/time-calc/', '시간 단위로 더하고 빼기']],
+    '/lunar/': [['/age/', '연 나이·띠와 다음 생일까지'], ['/dday/', '그 날짜까지 남은 날 세기'], ['/49jae/', '초재부터 막재·첫 기일 날짜']],
+    '/holidays/': [['/annual-leave/', '내 발생 연차 개수 확인'], ['/dday/', '연휴까지 남은 날 세기'], ['/exchange/', '연휴 여행 전 환전 금액 계산']],
+    '/timer/': [['/time-calc/', '잰 시간 더하고 빼기'], ['/lots/', '발표 순서·팀 나누기'], ['/reaction/', '쉬는 김에 반응속도 재 보기']],
+    '/time-calc/': [['/hourly/', '일한 시간으로 주휴수당·월급 환산'], ['/timer/', '남은 시간을 타이머로 맞추기'], ['/dday/', '날짜 단위 차이 계산']],
+    '/49jae/': [['/lunar/', '음력 기일을 양력 날짜로'], ['/dday/', '재 날짜까지 남은 날 세기'], ['/holidays/', '그날이 공휴일·연휴인지 확인']],
+    '/salary/': [['/year-end-tax/', '카드·연금저축 공제로 환급액 어림'], ['/severance/', '지금 그만두면 퇴직금은 얼마'], ['/dsr/', '내 연봉으로 받는 대출 한도']],
+    '/severance/': [['/unemployment/', '퇴사 뒤 받을 실업급여 계산'], ['/annual-leave/', '못 쓴 연차의 수당 계산'], ['/savings/', '퇴직금을 예금하면 이자는']],
+    '/hourly/': [['/salary/', '4대보험 떼고 받는 실수령액'], ['/time-calc/', '일한 시간 합계 내기'], ['/annual-leave/', '발생 연차 개수와 연차수당']],
+    '/unemployment/': [['/severance/', '퇴직금과 세후 금액 계산'], ['/annual-leave/', '못 쓴 연차의 수당 계산'], ['/salary/', '새 연봉의 월 실수령액 확인']],
+    '/vat/': [['/money/', '계약서·영수증용 금액 한글 표기'], ['/discount/', '할인가·증감률 퍼센트 계산'], ['/customs/', '수입 물품 관세·부가세 어림']],
+    '/annual-leave/': [['/holidays/', '연차 붙여 쓰기 좋은 날 찾기'], ['/severance/', '퇴사할 때 받을 퇴직금 계산'], ['/salary/', '월 실수령액과 공제 내역']],
+    '/year-end-tax/': [['/salary/', '월 실수령액과 공제 내역'], ['/savings/', '환급금을 적금하면 이자는'], ['/annual-leave/', '남은 연차의 수당 계산']],
+    '/acquisition-tax/': [['/brokerage/', '같이 드는 중개보수(복비)'], ['/loan/', '주택 대출 월 상환액과 총이자'], ['/dsr/', '받을 수 있는 대출 한도']],
+    '/capital-gains-tax/': [['/brokerage/', '팔 때 드는 중개보수(복비)'], ['/jongbu-tax/', '계속 보유하면 종부세는 얼마'], ['/gift-tax/', '증여하면 세금은 얼마인지']],
+    '/jongbu-tax/': [['/capital-gains-tax/', '팔 경우의 양도소득세 계산'], ['/gift-tax/', '증여할 경우의 증여세 계산'], ['/acquisition-tax/', '한 채 더 살 때의 취득세']],
+    '/gift-tax/': [['/capital-gains-tax/', '집을 팔 경우의 양도소득세'], ['/savings/', '받은 돈을 예금하면 이자는'], ['/money/', '계약서에 쓸 금액 한글 표기']],
+    '/loan/': [['/dsr/', '소득으로 보는 대출 한도(DSR)'], ['/prepayment/', '미리 갚을 때 수수료와 아낄 이자'], ['/car-loan/', '차를 할부로 사면 월 할부금은']],
+    '/savings/': [['/loan/', '대출 이자와 견줘 보기'], ['/year-end-tax/', '연금저축 공제와 환급액 어림'], ['/discount/', '증감률·퍼센트 계산']],
+    '/dsr/': [['/loan/', '그 한도로 빌리면 월 상환액은'], ['/acquisition-tax/', '집 살 때 내는 취득세'], ['/salary/', '연봉의 월 실수령액 확인']],
+    '/exchange/': [['/customs/', '해외직구 관세·부가세 어림'], ['/unit/', '파운드·인치·화씨 단위 환산'], ['/romanize/', '여권 신청 전 이름 로마자 표기']],
+    '/customs/': [['/exchange/', '달러 결제액을 원화로'], ['/zipcode/', '배송지에 쓸 영문 주소 만들기'], ['/parcel/', '송장번호로 배송 조회']],
+    '/money/': [['/vat/', '공급가액과 부가세 나누기'], ['/brokerage/', '계약할 때 중개보수(복비)'], ['/symbols/', '₩·㎡ 같은 특수문자 복사']],
+    '/liquidation/': [['/stock-avg/', '추가 매수 뒤 평단가 계산'], ['/exchange/', '달러 금액을 원화로 환산'], ['/discount/', '증감률·퍼센트 계산']],
+    '/car-loan/': [['/loan/', '은행 대출로 사면 이자는'], ['/prepayment/', '미리 갚을 때 수수료 계산'], ['/dsr/', '할부를 넣은 대출 한도 확인']],
+    '/prepayment/': [['/loan/', '남은 대출의 월 상환액과 총이자'], ['/savings/', '갚는 대신 예금하면 이자는'], ['/dsr/', '갚은 뒤 대출 한도 다시 계산']],
+    '/stock-avg/': [['/discount/', '증감률·퍼센트 계산'], ['/liquidation/', '레버리지 포지션 청산가 계산'], ['/exchange/', '달러 주식 금액을 원화로']],
+    '/bmi/': [['/bmr/', '하루에 쓰는 칼로리 계산'], ['/unit/', '파운드·인치를 kg·cm로'], ['/timer/', '운동·휴식 시간 재기']],
+    '/bmr/': [['/bmi/', '비만도와 정상 체중 범위'], ['/timer/', '운동·휴식 시간 재기'], ['/unit/', '파운드·온스를 kg·g으로']],
+    '/ovulation/': [['/period/', '생리 예정일 6개월치 보기'], ['/pregnancy/', '오늘이 임신 몇 주 며칠인지 확인'], ['/dday/', '예정일까지 남은 날 세기']],
+    '/pregnancy/': [['/lunar/', '예정일의 음력 날짜와 띠'], ['/bmi/', '임신 전 체중의 BMI 확인'], ['/dday/', '검사일까지 남은 날 세기']],
+    '/period/': [['/ovulation/', '배란일·가임기 따로 보기'], ['/pregnancy/', '오늘이 임신 몇 주 며칠인지 확인'], ['/dday/', '예정일까지 남은 날 세기']],
+    '/pyeong/': [['/brokerage/', '계약할 때 중개보수(복비)'], ['/acquisition-tax/', '집 살 때 내는 취득세'], ['/unit/', '길이·넓이 다른 단위 환산']],
+    '/brokerage/': [['/acquisition-tax/', '집 살 때 같이 내는 취득세'], ['/loan/', '주택 대출 월 상환액과 총이자'], ['/pyeong/', '㎡를 평으로 환산']],
+    '/unit/': [['/pyeong/', '㎡와 평만 빠르게 환산'], ['/exchange/', '달러·엔 같은 돈 단위 환산'], ['/ratio/', '비례식·비율 나누기 계산']],
+    '/power/': [['/discount/', '요금 증감률 퍼센트 계산'], ['/ratio/', '요금을 비율대로 나누기'], ['/time-calc/', '가전 사용 시간 합계 내기']],
+    '/parcel/': [['/zipcode/', '보낼 곳 우편번호 찾기'], ['/customs/', '해외직구 관세·부가세 어림'], ['/unit/', '상자 크기·무게 단위 환산']],
+    '/discount/': [['/vat/', '부가세 포함·제외 금액 계산'], ['/ratio/', '비례식·비율로 나누기'], ['/exchange/', '달러 가격을 원화로']],
+    '/ratio/': [['/discount/', '퍼센트·증감률 계산'], ['/unit/', '길이·무게 단위 환산'], ['/image/', '비율에 맞춰 이미지 크기 조절']],
+    '/gpa/': [['/count/', '과제·자기소개서 글자 수 세기'], ['/timer/', '공부 시간 타이머·스톱워치'], ['/dday/', '시험·개강까지 남은 날 세기']],
+    '/zipcode/': [['/parcel/', '보낸 택배 송장 조회'], ['/customs/', '해외직구 관세·부가세 어림'], ['/romanize/', '이름의 영문 표기 확인']],
+    '/myip/': [['/qr/', '링크·와이파이를 QR 코드로'], ['/unit/', 'MB·GB 데이터 단위 환산'], ['/count/', '글의 바이트 수까지 세기']],
+    '/ladder/': [['/lots/', '당첨·꽝 제비를 한 번에 뽑기'], ['/roulette/', '돌림판으로 메뉴·벌칙 정하기'], ['/ratio/', '모임 비용을 비율대로 나누기']],
+    '/lots/': [['/ladder/', '사다리 타기로 정하기'], ['/roulette/', '돌림판 돌려 정하기'], ['/lotto/', '로또 번호 자동으로 뽑기']],
+    '/lotto/': [['/lots/', '이름·숫자 랜덤 뽑기'], ['/savings/', '당첨금을 예금하면 이자는'], ['/gift-tax/', '당첨금을 나누면 증여세는']],
+    '/roulette/': [['/ladder/', '사다리 타기로 정하기'], ['/lots/', '이름 뽑기·순서·팀 나누기'], ['/timer/', '벌칙·게임 시간 재기']],
+    '/reaction/': [['/wordchain/', '컴퓨터와 끝말잇기 한 판'], ['/timer/', '스톱워치로 랩 기록 재기'], ['/roulette/', '진 사람 벌칙은 돌림판으로']],
+  },
+  /* 첫 화면 「○월에 쓸 일 많은 도구」: 달 → [도구 주소, 한 줄 이유] 4개. 앞의 3개는 그 달 내내 보이고,
+     4번째는 40일 안에 다가오는 행사(D-day)가 있으면 그 행사 카드로 바뀐다. 조회 수 순위가 아니라 달력(신고·정산·이사철·명절)에 맞춰 고른 것이다 */
+  season: {
+    1: [['/year-end-tax/', '연말정산 전에 환급액 어림'], ['/holidays/', '올해 연휴와 연차 쓰기 좋은 날'], ['/age/', '해가 바뀐 뒤 연 나이·띠 확인'], ['/vat/', '부가세 신고 전에 세액 계산']],
+    2: [['/year-end-tax/', '이번 연말정산 환급액 어림'], ['/pyeong/', '이사 갈 집 ㎡를 평으로'], ['/lunar/', '음력 생일·제사를 양력으로'], ['/brokerage/', '이사철 중개보수(복비) 확인']],
+    3: [['/count/', '자기소개서 글자 수 맞추기'], ['/brokerage/', '이사철 중개보수(복비) 확인'], ['/acquisition-tax/', '집 살 때 낼 취득세 계산'], ['/gpa/', '새 학기 목표 평점 계산']],
+    4: [['/holidays/', '5월 연휴와 연차 쓰기 좋은 날'], ['/bmr/', '감량·유지 목표 칼로리 계산'], ['/timer/', '시험 공부 타이머·스톱워치'], ['/pyeong/', '이사 갈 집 ㎡를 평으로']],
+    5: [['/holidays/', '이달 연휴와 연차 쓰기 좋은 날'], ['/lunar/', '부모님 음력 생신을 양력으로'], ['/bmi/', '표준체중·정상 체중 범위 확인'], ['/roulette/', '모임 메뉴·벌칙 정하는 돌림판']],
+    6: [['/romanize/', '여권 신청 전 영문 이름 확인'], ['/gpa/', '기말 성적으로 평점 평균 계산'], ['/bmr/', '감량·유지 목표 칼로리 계산'], ['/power/', '에어컨 켜기 전 누진 구간 확인']],
+    7: [['/vat/', '부가세 신고 전에 세액 계산'], ['/power/', '여름 누진 구간 전기요금 어림'], ['/exchange/', '휴가 환전 전에 오늘 환율'], ['/romanize/', '여권 신청 전 영문 이름 확인']],
+    8: [['/power/', '에어컨 쓴 달 전기요금 어림'], ['/exchange/', '휴가 환전 전에 오늘 환율'], ['/unit/', '화씨·파운드·인치 단위 환산'], ['/bmi/', '표준체중·정상 체중 범위 확인']],
+    9: [['/lunar/', '차례·제사 날짜를 양력으로'], ['/parcel/', '명절 선물 택배 송장 조회'], ['/count/', '자기소개서 글자 수 맞추기'], ['/holidays/', '연휴와 연차 쓰기 좋은 날']],
+    10: [['/annual-leave/', '남은 연차와 연차수당 계산'], ['/brokerage/', '이사철 중개보수(복비) 확인'], ['/year-end-tax/', '연말 전에 환급액 미리 어림'], ['/timer/', '시험 대비 타이머·스톱워치']],
+    11: [['/customs/', '해외직구 관세·부가세 어림'], ['/discount/', '중복 할인 적용가 계산'], ['/exchange/', '달러 결제 전에 오늘 환율'], ['/year-end-tax/', '연말 전에 환급액 미리 어림']],
+    12: [['/year-end-tax/', '해 넘기기 전에 환급액 어림'], ['/annual-leave/', '남은 연차와 연차수당 계산'], ['/holidays/', '내년 공휴일·연휴 미리 보기'], ['/age/', '만 나이·연 나이·띠 확인']],
+  },
+  seasonSkip: ['dongji', 'ipchun'],                 // 첫 화면 행사 카드에서는 빼는 행사(절기). 오른쪽 칸 「다가오는 날」에는 나온다
   midPc: 1061540,                                   // 12-04 PC 도구 결과 밑 가로 — 분야별 id 없을 때(다이나믹)
   midSkip: ['/ratio/', '/symbols/', '/holidays/'],  // 첫 제목이 도구 자체이거나 목록이 도구인 곳
   contact: ['jjang1275', 'gmail.com'],  // 문의하기 메일 (아이디, 도메인)
@@ -226,6 +314,21 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
   for (const g of SITE.groups) for (const it of g.items) if (it.p === path) { curGroup = g; curItem = it; }
   /* 도구 아래 하위 페이지(예: /dday/suneung/)는 부모 도구로 본다 */
   if (!curItem) for (const g of SITE.groups) for (const it of g.items) if (path.startsWith(it.p)) { curGroup = g; curItem = it; }
+  const byPath = new Map();   // 도구 주소 → [도구, 묶음]
+  for (const g of SITE.groups) for (const it of g.items) byPath.set(it.p, [it, g]);
+  const toolCard = (p, why) => { const [it, g] = byPath.get(p); return `<li class="tone-${g.tone}"><a href="${p}">${icon(it.i)}<strong>${it.t}</strong><span>${esc(why)}</span></a></li>`; };
+  /* 최근 쓴 도구(12-08): 연 도구 주소를 이 브라우저에만 6개까지 기억한다(localStorage 'jt-recent' — 서버로 보내지 않는다).
+     목록은 넓은 화면(1440px 이상)의 오른쪽 칸에만 보이므로, 그 화면에서 열었을 때만 적는다 */
+  const wide = matchMedia('(min-width:1440px)');
+  let recent = [];
+  if (SITE.fill.recent) {
+    try { recent = JSON.parse(localStorage.getItem('jt-recent') || '[]'); } catch {}
+    recent = Array.isArray(recent) ? [...new Set(recent)].filter(p => byPath.has(p)).slice(0, 6) : [];
+    if (curItem && wide.matches) {
+      recent = [curItem.p, ...recent.filter(p => p !== curItem.p)].slice(0, 6);
+      try { localStorage.setItem('jt-recent', JSON.stringify(recent)); } catch {}
+    }
+  }
   const brand = `<a class="brand" href="/"><span class="brand-mark">${icon('zap')}</span>${SITE.name}<span class="brand-domain">jjangtool.com</span></a>`;
 
   /* 모바일 상단 바 */
@@ -333,16 +436,19 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
   const bTop = make('top', SITE.banners.top); if (bTop) main.before(bTop);
   const bRight = make('right', SITE.banners.right); if (bRight) document.body.append(bRight);
 
-  /* 같은 묶음 도구 (도구 페이지) + 추천 뉴스(12-08 끔 — SITE.newsLists). 블로그 글 목록은 2026-10-31 뺐다(블로그 본문 요약·썸네일을 다른 도메인에 싣지 않으려고) */
+  /* 이어서 쓰면 좋은 도구(12-08 — SITE.next, 추천 뉴스가 빠진 자리) + 같은 묶음 도구 + 추천 뉴스(12-08 끔 — SITE.newsLists).
+     블로그 글 목록은 2026-10-31 뺐다(블로그 본문 요약·썸네일을 다른 도메인에 싣지 않으려고) */
   let rel = null;
   if (curItem) {
-    const sib = curGroup.items.filter(it => it !== curItem);
+    const nx = SITE.fill.next ? (SITE.next[curItem.p] || []).filter(([p]) => byPath.has(p) && p !== curItem.p).slice(0, 3) : [];
+    const sib = curGroup.items.filter(it => it !== curItem && !nx.some(([p]) => p === it.p));   // 위에 이미 나온 도구는 「더 보기」에서 뺀다
     const rec = SITE.newsLists ? `<div class="news-rec" hidden><h2 class="news-h">${icon('newspaper')}추천 뉴스</h2><p class="rel-sub">지금 많이 보는 뉴스입니다. <a href="${SITE.news.p}">인기 뉴스 더 보기</a></p><div class="post-list"></div></div>` : '';
+    const next = nx.length ? `<h2>이어서 쓰면 좋은 도구</h2><ul class="tools next-tools">${nx.map(([p, why]) => toolCard(p, why)).join('')}</ul>` : '';
     const more = sib.length ? `<h2>${curGroup.name} 도구 더 보기</h2><div class="chips tone-${curGroup.tone}">${sib.map(it => `<a href="${it.p}">${icon(it.i)}${it.t}</a>`).join('')}</div>` : '';
-    if (rec || more) {
+    if (rec || next || more) {
       rel = document.createElement('section');
       rel.className = 'rel';
-      rel.innerHTML = rec + more;
+      rel.innerHTML = rec + next + more;
       main.append(rel);
     }
   }
@@ -441,8 +547,85 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     return true;
   }).catch(() => false) : Promise.resolve(false);
 
-  /* 뉴스를 안 띄우는 페이지이거나 뉴스가 없으면 오른쪽 칸은 rail 배너만 둔다(그것도 없으면 칸을 없앤다) */
-  if (bRight && rightNews) newsReady.then(ok => { if (!ok) { if (railAd) { bRight.setAttribute('aria-label', '배너'); bRight.innerHTML = railAd; } else bRight.remove(); } });
+  /* ── 12-08 뉴스 목록이 빠진 자리 채움(SITE.fill) ── */
+  const getJson = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const DOW = '일월화수목금토';
+  /* 다가오는 날: dday/upcoming.json(build_dday.py 가 매일 새로 씀)에는 날짜만 있고, D-day 숫자는 여기서 오늘 기준으로 센다(파일이 며칠 묵어도 숫자는 맞다) */
+  let upcomingP = null;
+  const upcoming = () => upcomingP || (upcomingP = getJson('/dday/upcoming.json').then(d => {
+    const n = new Date(), t0 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()), seen = new Set();
+    return (d.events || []).map(e => {
+      const [y, m, day] = String(e.d).split('-').map(Number);
+      const left = Math.round((Date.UTC(y, m - 1, day) - t0) / 864e5);
+      return {s: String(e.s), t: String(e.t), left, dd: left === 0 ? 'D-day' : `D-${left.toLocaleString('ko-KR')}`, md: `${m}월 ${day}일(${DOW[new Date(y, m - 1, day).getDay()]})`};
+    }).filter(e => e.left >= 0 && /^[a-z0-9-]+$/.test(e.s)).sort((a, b) => a.left - b.left).filter(e => !seen.has(e.s) && seen.add(e.s));   // 행사마다 가장 가까운 날 하나
+  }).catch(() => []));
+
+  /* 오른쪽 칸(1440px 이상): 뉴스픽 페이지가 아니면 배너 아래에 「오늘」(다가오는 날·환율·로또)과 「최근 쓴 도구」를 둔다.
+     뉴스픽 페이지에서 뉴스를 못 받았을 때도 이쪽으로 온다. 넓은 화면이 아니면 자료를 받지 않는다 */
+  const fillRail = () => {
+    const now = new Date();
+    const todayBox = SITE.fill.today ? `<section class="rail-box rail-today" aria-label="오늘">
+      <p class="rail-title">${icon('calendar-days')}오늘<small>${now.getMonth() + 1}월 ${now.getDate()}일 (${DOW[now.getDay()]})</small></p>
+      <div class="rail-sec rail-dd"></div><a class="rail-sec rail-fx" href="/exchange/"></a><a class="rail-sec rail-lotto" href="/lotto/"></a></section>` : '';
+    const rc = recent.filter(p => !curItem || p !== curItem.p).slice(0, 5);
+    const recentBox = rc.length ? `<section class="rail-box rail-recent" aria-label="최근 쓴 도구">
+      <p class="rail-title">${icon('clock')}최근 쓴 도구<button type="button" class="rail-clear">지우기</button></p>
+      ${rc.map(p => { const [it, g] = byPath.get(p); return `<a class="rail-link tone-${g.tone}" href="${p}">${icon(it.i)}<span>${it.t}</span></a>`; }).join('')}
+      <p class="rail-note">이 브라우저에만 기억됩니다.</p></section>` : '';
+    if (!railAd && !todayBox && !recentBox) { bRight.remove(); return; }
+    bRight.setAttribute('aria-label', todayBox || recentBox ? '오늘 정보와 최근 쓴 도구' : '배너');
+    bRight.innerHTML = railAd + todayBox + recentBox;
+    const clr = bRight.querySelector('.rail-clear');
+    if (clr) clr.onclick = () => { try { localStorage.removeItem('jt-recent'); } catch {} clr.closest('.rail-recent').remove(); };
+    const box = bRight.querySelector('.rail-today');
+    if (!box) return;
+    const load = () => {
+      if (box.dataset.on) return;
+      box.dataset.on = '1';
+      const dd = box.querySelector('.rail-dd'), fx = box.querySelector('.rail-fx'), lt = box.querySelector('.rail-lotto');
+      upcoming().then(evs => {
+        if (!evs.length) { dd.hidden = true; return; }
+        dd.innerHTML = '<p class="rail-sub">다가오는 날</p>' + evs.slice(0, 3).map(e => `<a class="rail-row" href="/dday/${e.s}/"><span>${esc(e.t)}<small>${e.md}</small></span><b>${e.dd}</b></a>`).join('');
+      });
+      getJson('/assets/rates.json').then(d => {   // 환율 계산기(/exchange/)와 같은 자료·같은 표시(기준 환율, 소수 둘째 자리까지 · 기준 시각은 rates_at)
+        const R = d.rates || {}, t = d.rates_at ? new Date(d.rates_at) : null;
+        const rows = [['USD', '달러', 1], ['JPY', '엔', 100], ['EUR', '유로', 1]].filter(([c]) => R[c] > 0);
+        if (!rows.length) throw 0;
+        const at = t && !isNaN(t) ? t.toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' 기준' : '';
+        fx.innerHTML = `<span class="rail-sub">환율<small>${at}</small></span>` + rows.map(([c, nm, u]) =>
+          `<span class="rail-row"><span>${nm}<small>${u} ${c}</small></span><b>${(R[c] * u).toLocaleString('ko-KR', {maximumFractionDigits: 2})}원</b></span>`).join('');
+      }).catch(() => { fx.hidden = true; });
+      getJson('/lotto/latest.json').then(d => {   // build_lotto.py 가 매주 새로 씀. 공 색은 로또 페이지와 같은 규칙
+        const nums = (d.nums || []).map(Number), bonus = Number(d.bonus);
+        if (nums.length !== 6 || ![...nums, bonus].every(n => n >= 1 && n <= 45)) throw 0;
+        const ball = n => `<i class="lb lb-${n <= 10 ? 'y' : n <= 20 ? 'b' : n <= 30 ? 'r' : n <= 40 ? 'g' : 'n'}">${n}</i>`;
+        lt.innerHTML = `<span class="rail-sub">로또 ${Number(d.no).toLocaleString('ko-KR')}회 당첨번호<small>${esc(String(d.date || '').slice(5).replace('-', '.'))} 추첨</small></span>
+          <span class="lb-row">${nums.map(ball).join('')}<i class="lb-plus">+</i>${ball(bonus)}</span>`;
+      }).catch(() => { lt.hidden = true; });
+    };
+    if (wide.matches) load(); else if (wide.addEventListener) wide.addEventListener('change', e => { if (e.matches) load(); });
+  };
+  /* 뉴스를 안 띄우는 페이지이거나 뉴스가 없으면 오른쪽 칸을 위의 내용으로 채운다(아무것도 없으면 칸을 없앤다) */
+  if (bRight && rightNews) newsReady.then(ok => { if (!ok) fillRail(); });
+
+  /* 첫 화면 「○월에 쓸 일 많은 도구」(SITE.season) — 검색창 바로 아래. 4번째 칸은 40일 안에 다가오는 행사가 있으면 그 D-day 카드로 바꾼다 */
+  const homeFind = document.getElementById('find');
+  if (SITE.fill.season && path === '/' && homeFind && main) {
+    const mon = new Date().getMonth() + 1;
+    const list = (SITE.season[mon] || []).filter(([p]) => byPath.has(p)).slice(0, 4);
+    if (list.length) {
+      const sec = document.createElement('section');
+      sec.className = 'season';
+      sec.innerHTML = `<h2 class="group-h">${icon('calendar-heart')}${mon}월에 쓸 일 많은 도구</h2><ul class="tools season-tools">${list.map(([p, why]) => toolCard(p, why)).join('')}</ul>`;
+      (document.getElementById('empty') || homeFind.parentElement).after(sec);
+      homeFind.addEventListener('input', () => { sec.hidden = !!homeFind.value.trim(); });   // 검색하는 동안은 숨긴다
+      if (list.length === 4) upcoming().then(evs => {
+        const ev = evs.find(e => !SITE.seasonSkip.includes(e.s) && e.left <= 40);
+        if (ev) sec.querySelector('li:last-child').outerHTML = `<li class="tone-amber"><a href="/dday/${ev.s}/">${icon('calendar-days')}<strong>${esc(ev.t)} ${ev.dd}</strong><span>${ev.left ? `${ev.md}까지 남은 날과 주말 수` : `오늘(${ev.md})입니다`}</span></a></li>`;
+      });
+    }
+  }
 })();
 
 /* data-icon 속성이 있는 요소에 아이콘 넣기 (index.html 카드 등) */

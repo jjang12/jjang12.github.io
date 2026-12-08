@@ -1,4 +1,5 @@
 """짱툴 로또: 동행복권 회차별 당첨번호를 받아 assets/lotto.json 에 쌓고, lotto/index.html 의 당첨번호 표(정적 HTML)를 새로 쓴다.
+마지막 회차만 담은 lotto/latest.json 도 같이 쓴다(12-08 — site.js 오른쪽 칸 「오늘」용).
 
     python3 .github/scripts/build_lotto.py
 
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets' / 'lotto.json'
 PAGE = ROOT / 'lotto' / 'index.html'
+LATEST = ROOT / 'lotto' / 'latest.json'   # 마지막 회차만(12-08) — site.js 오른쪽 칸 「오늘」이 읽는다(95KB 인 lotto.json 을 통째로 받지 않게). lotto/ 안이라 lotto.yml 의 git add 범위에 든다
 API = 'https://www.dhlottery.co.kr/lt645/selectPstLt645InfoNew.do?srchDir=center&srchLtEpsd={}'
 FIRST = date(2002, 12, 7)   # 1회 추첨일
 KST = timezone(timedelta(hours=9))
@@ -149,7 +151,17 @@ def write_page(draws):
         print(f'lotto/index.html 갱신 ({n}회)')
 
 
+def write_latest(draws):
+    """마지막 회차의 번호만 작은 파일로(바뀐 때만 쓴다)."""
+    last = draws[-1]
+    data = json.dumps({'no': last[0], 'date': last[1], 'nums': last[2:8], 'bonus': last[8]}, ensure_ascii=False, separators=(',', ':'))
+    if not LATEST.exists() or LATEST.read_text(encoding='utf-8') != data:
+        LATEST.write_text(data, encoding='utf-8')
+        print(f'lotto/latest.json 갱신 ({last[0]}회)')
+
+
 if __name__ == '__main__':
     draws = update()
     if draws:
         write_page(draws)
+        write_latest(draws)
