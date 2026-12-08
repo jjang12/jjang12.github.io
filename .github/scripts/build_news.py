@@ -7,7 +7,8 @@ news.json 은 맥(blog-pipeline 「뉴스픽」 수집)이 만든다 — 뉴스�
 
 - 자바스크립트 없이 읽히는 정적 목록(검색 로봇용) + canonical·og·구조화 정보(CollectionPage·BreadcrumbList).
 - 기사 링크는 뉴스픽 파트너스 제휴 링크라 rel="nofollow sponsored noopener" 를 붙이고, 페이지에 제휴 안내를 적는다.
-- 메뉴(좌측 「짱툴 뉴스픽」)와 오른쪽 인기 뉴스·도구 페이지 아래 추천 뉴스는 assets/site.js 가 같은 news.json 으로 그린다.
+- 메뉴(좌측 「짱툴 뉴스픽」)와 오른쪽 인기 뉴스는 assets/site.js 가 같은 news.json 으로 그린다. 2026-12-08 부터 오른쪽 인기 뉴스는
+  /news/… 안에서만 뜨고, 도구 페이지 아래·첫 화면의 추천 뉴스는 껐다(site.js 의 SITE.newsLists — true 로 바꾸면 예전대로).
 - 사이트맵은 build_seo.py 가 news/ 아래 페이지를 같이 넣는다.
 """
 import html

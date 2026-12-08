@@ -111,7 +111,8 @@ const SITE = {
       desc: '코인·주식·부동산에 직접 투자하며 공부한 시장 이야기와 금리·재테크 정보를 기록합니다.'},
   },
   /* 배너 HTML. 비워 두면('') 그 위치에는 배너가 나오지 않습니다.
-     'NEWS' 는 인기 뉴스 TOP 20(넓은 화면 오른쪽, news.json 이 없으면 안 보임)입니다. 블로그 글 목록('POSTS')은 2026-10-31 없앴습니다.
+     'NEWS' 는 인기 뉴스 TOP 20(넓은 화면 오른쪽, news.json 이 없으면 안 보임)입니다. 12-08 부터 뉴스픽 페이지(/news/…)에서만 뜨고,
+     그 밖의 페이지 오른쪽 칸에는 rail 배너만 나옵니다(아래 newsLists). 블로그 글 목록('POSTS')은 2026-10-31 없앴습니다.
      쿠팡 파트너스 코드를 넣을 때는 아래 coupang 을 true 로 바꾸면 고지 문구가 함께 표시됩니다. */
   banners: {
     top: '',
@@ -126,6 +127,9 @@ const SITE = {
   /* 12-03 아래 배너를 도구 분야별로 바꿔 끼움(쿠팡 위젯 id, 같은 680×140 캐러셀) — 없는 분야는 banners.bottom 그대로 */
   bottomBy: {'이미지·PDF': 1061878, '월급·세금': 1061880, '대출·금융': 1061880},
   coupang: true,
+  /* 12-08 도구 페이지·첫 화면의 뉴스 목록을 껐다 — 오른쪽 「인기 뉴스 TOP 20」, 도구 아래 「추천 뉴스」 5개, 첫 화면 「추천 뉴스」.
+     뉴스는 왼쪽 메뉴 「짱툴 뉴스픽」으로 들어간 /news/… 안에서만 보인다. true 로 바꾸면 예전처럼 모든 페이지에 다시 뜬다. */
+  newsLists: false,
   midPc: 1061540,                                   // 12-04 PC 도구 결과 밑 가로 — 분야별 id 없을 때(다이나믹)
   midSkip: ['/ratio/', '/symbols/', '/holidays/'],  // 첫 제목이 도구 자체이거나 목록이 도구인 곳
   contact: ['jjang1275', 'gmail.com'],  // 문의하기 메일 (아이디, 도메인)
@@ -329,15 +333,18 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
   const bTop = make('top', SITE.banners.top); if (bTop) main.before(bTop);
   const bRight = make('right', SITE.banners.right); if (bRight) document.body.append(bRight);
 
-  /* 추천 뉴스 + 같은 묶음 도구 (도구 페이지). 블로그 글 목록은 2026-10-31 뺐다(블로그 본문 요약·썸네일을 다른 도메인에 싣지 않으려고) */
+  /* 같은 묶음 도구 (도구 페이지) + 추천 뉴스(12-08 끔 — SITE.newsLists). 블로그 글 목록은 2026-10-31 뺐다(블로그 본문 요약·썸네일을 다른 도메인에 싣지 않으려고) */
   let rel = null;
   if (curItem) {
-    rel = document.createElement('section');
-    rel.className = 'rel';
     const sib = curGroup.items.filter(it => it !== curItem);
-    rel.innerHTML = `<div class="news-rec" hidden><h2 class="news-h">${icon('newspaper')}추천 뉴스</h2><p class="rel-sub">지금 많이 보는 뉴스입니다. <a href="${SITE.news.p}">인기 뉴스 더 보기</a></p><div class="post-list"></div></div>
-      ${sib.length ? `<h2>${curGroup.name} 도구 더 보기</h2><div class="chips tone-${curGroup.tone}">${sib.map(it => `<a href="${it.p}">${icon(it.i)}${it.t}</a>`).join('')}</div>` : ''}`;
-    main.append(rel);
+    const rec = SITE.newsLists ? `<div class="news-rec" hidden><h2 class="news-h">${icon('newspaper')}추천 뉴스</h2><p class="rel-sub">지금 많이 보는 뉴스입니다. <a href="${SITE.news.p}">인기 뉴스 더 보기</a></p><div class="post-list"></div></div>` : '';
+    const more = sib.length ? `<h2>${curGroup.name} 도구 더 보기</h2><div class="chips tone-${curGroup.tone}">${sib.map(it => `<a href="${it.p}">${icon(it.i)}${it.t}</a>`).join('')}</div>` : '';
+    if (rec || more) {
+      rel = document.createElement('section');
+      rel.className = 'rel';
+      rel.innerHTML = rec + more;
+      main.append(rel);
+    }
   }
 
   /* 패밀리 사이트 소개(12-03 — 구글 애드센스가 붙은 팁KR 수익이 낫다는 사용자 판단으로 블로그 대신 큰 카드) */
@@ -403,9 +410,11 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     }
   }
 
-  /* 뉴스 불러오기 (assets/news.json 은 맥이 4시간마다 갱신) */
+  /* 뉴스 불러오기 (assets/news.json 은 맥이 4시간마다 갱신).
+     12-08 뉴스 목록은 뉴스픽 페이지(/news/…)의 오른쪽 칸에서만 — 도구 페이지·첫 화면은 news.json 을 받지도 않는다(SITE.newsLists 가 true 면 예전대로) */
   const home = document.getElementById('home-posts');
-  const railNews = SITE.banners.right === 'NEWS';
+  const rightNews = SITE.banners.right === 'NEWS';                                  // 오른쪽 칸이 뉴스 자리로 잡혀 있는가
+  const railNews = rightNews && (SITE.newsLists || path.startsWith(SITE.news.p));   // 이 페이지에서 실제로 뉴스를 채우는가
   const railAd = SITE.banners.rail ? `<div class="rail-ad">${SITE.banners.rail}</div>` : '';
   const fmtD = d => (d || '').slice(5, 16).replace('-', '.');
   /* 뉴스 한 줄: 링크는 뉴스픽 파트너스 제휴 링크라 새 창 + nofollow sponsored */
@@ -413,17 +422,18 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     <span class="post-body"><b>${esc(n.t)}</b><small>${n.c && !cls.includes('mini') ? `<em class="post-tag news-tag">${esc(n.c)}</em>` : ''}${esc(n.src || '')} · ${fmtD(n.d)}</small></span>
     <span class="thumb">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span></a>`;
   let homeNews = null;
-  if (home) {
+  if (home && SITE.newsLists) {
     homeNews = document.createElement('section'); homeNews.hidden = true; homeNews.className = 'home-news';
     homeNews.innerHTML = `<h2>추천 뉴스</h2><p class="rel-sub">지금 많이 보는 뉴스입니다. <a href="${SITE.news.p}">인기 뉴스 더 보기</a></p><div class="post-list"></div>`;
     home.after(homeNews);
   }
-  const newsReady = (rel || (bRight && railNews) || homeNews) ? fetch('/assets/news.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  const recBox = rel && rel.querySelector('.news-rec');
+  const newsReady = (recBox || (bRight && railNews) || homeNews) ? fetch('/assets/news.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     const top = d.top || [];
     if (!top.length) return false;
     /* 추천 뉴스 5개: 페이지마다 다른 5개가 보이게 주소로 시작 위치를 정한다 */
     const pick5 = () => { let h = 0; for (const ch of path) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const s = h % top.length; return [...top.slice(s), ...top.slice(0, s)].slice(0, 5); };
-    if (rel) { const box = rel.querySelector('.news-rec'); box.querySelector('.post-list').innerHTML = pick5().map(n => ncard(n)).join(''); box.hidden = false; }
+    if (recBox) { recBox.querySelector('.post-list').innerHTML = pick5().map(n => ncard(n)).join(''); recBox.hidden = false; }
     if (homeNews) { homeNews.querySelector('.post-list').innerHTML = pick5().map(n => ncard(n)).join(''); homeNews.hidden = false; }
     if (bRight && railNews) {
       bRight.innerHTML = railAd + `<p class="rail-title">${icon('flame')}인기 뉴스 TOP 20</p>${top.slice(0, 20).map(n => ncard(n, 'post mini')).join('')}<a class="rail-more" href="${SITE.news.p}">분야별 뉴스 더 보기${icon('chevron-right')}</a>`;
@@ -431,8 +441,8 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     return true;
   }).catch(() => false) : Promise.resolve(false);
 
-  /* 뉴스가 없으면 오른쪽 영역은 비워 둔다 */
-  if (bRight && railNews) newsReady.then(ok => { if (!ok) { if (railAd) bRight.innerHTML = railAd; else bRight.remove(); } });
+  /* 뉴스를 안 띄우는 페이지이거나 뉴스가 없으면 오른쪽 칸은 rail 배너만 둔다(그것도 없으면 칸을 없앤다) */
+  if (bRight && rightNews) newsReady.then(ok => { if (!ok) { if (railAd) { bRight.setAttribute('aria-label', '배너'); bRight.innerHTML = railAd; } else bRight.remove(); } });
 })();
 
 /* data-icon 속성이 있는 요소에 아이콘 넣기 (index.html 카드 등) */
