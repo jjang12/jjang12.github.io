@@ -127,6 +127,8 @@ const SITE = {
   /* 12-03 아래 배너를 도구 분야별로 바꿔 끼움(쿠팡 위젯 id, 같은 680×140 캐러셀) — 없는 분야는 banners.bottom 그대로 */
   bottomBy: {'이미지·PDF': 1061878, '월급·세금': 1061880, '대출·금융': 1061880},
   coupang: true,
+  /* 12-21 🔥 핫딜방 그림 배너(카톡 오픈채팅) — 도구 결과 바로 밑(쿠팡 배너 다음), 첫 화면은 패밀리 사이트 위. 끄려면 deal: '' */
+  deal: 'https://open.kakao.com/o/ptsn8h2i',
   /* 12-08 도구 페이지·첫 화면의 뉴스 목록을 껐다 — 오른쪽 「인기 뉴스 TOP 20」, 도구 아래 「추천 뉴스」 5개, 첫 화면 「추천 뉴스」.
      뉴스는 왼쪽 메뉴 「짱툴 뉴스픽」으로 들어간 /news/… 안에서만 보인다. true 로 바꾸면 예전처럼 모든 페이지에 다시 뜬다. */
   newsLists: false,
@@ -484,6 +486,16 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill
     bMid = make('mid', mid);
     bMid.querySelector('.bn-disclosure').outerHTML = '<p class="bn-label">광고 · 쿠팡 추천 상품</p>';
     h2.before(bMid);
+  }
+  if (SITE.deal) {
+    const img = 'https://hugiscan.com/assets/banner/';
+    const dl = document.createElement('a');
+    dl.className = 'deal-ban'; dl.href = SITE.deal; dl.target = '_blank'; dl.rel = 'noopener nofollow';
+    dl.setAttribute('aria-label', '짱팁 오늘의 핫딜 카톡 오픈채팅');
+    dl.style.cssText = 'display:block;margin:24px 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(220,38,38,.18);line-height:0';
+    dl.innerHTML = `<picture><source media="(min-width:640px)" srcset="${img}deal-wide.png" width="1200" height="320"><img src="${img}deal-m.png" width="1080" height="640" loading="lazy" style="display:block;width:100%;height:auto" alt="같은 물건, 아직 비싸게 사세요? 값 내려간 상품 중 후기 좋은 것만 매일 골라 드려요. 카톡으로 무료로 받기"></picture>`;
+    const dh = curItem ? main.querySelector(':scope > h2') : null;
+    if (dh) dh.before(dl); else blogs.before(dl);
   }
   if (SITE.coupang && (SITE.banners.top || SITE.banners.bottom || bMid)) {   // 12-03 쿠팡 안내 예시 — 고지 문구는 본문 맨 위(제목 위)에도 필수
     const cp = document.createElement('p');
